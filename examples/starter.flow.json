@@ -1,0 +1,26 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "First executable workflow",
+  "nodes": [
+    { "id": "idea", "position": { "x": 0, "y": 80 }, "data": {
+      "stepType": "input", "title": "A starting idea",
+      "execution": { "action": "text", "text": "A short film about a robot learning to paint." }
+    } },
+    { "id": "brief", "position": { "x": 280, "y": 80 }, "data": {
+      "stepType": "script", "title": "Prepare a brief",
+      "execution": { "action": "text", "text": "Creative brief\n\nIdea: {{input}}\n\nStyle: warm colors, gentle humor, and an optimistic ending." }
+    } },
+    { "id": "approval", "position": { "x": 560, "y": 80 }, "data": {
+      "stepType": "review", "title": "Approve the brief", "execution": { "action": "review" }
+    } },
+    { "id": "result", "position": { "x": 840, "y": 80 }, "data": {
+      "stepType": "output", "title": "Finished brief", "execution": { "action": "output" }
+    } }
+  ],
+  "edges": [
+    { "id": "idea-brief", "source": "idea", "target": "brief" },
+    { "id": "brief-approval", "source": "brief", "target": "approval" },
+    { "id": "approval-result", "source": "approval", "target": "result" }
+  ]
+}

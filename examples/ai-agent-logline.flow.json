@@ -1,0 +1,69 @@
+{
+  "app": "Flows",
+  "version": 1,
+  "name": "AI agent — logline writer (local)",
+  "nodes": [
+    {
+      "id": "start",
+      "position": { "x": 0, "y": 160 },
+      "data": {
+        "stepType": "start",
+        "title": "Start",
+        "description": "The film idea the agent works on.",
+        "execution": { "variables": [{ "name": "topic", "value": "a lighthouse keeper who finds a message in a bottle" }] }
+      }
+    },
+    {
+      "id": "agent",
+      "position": { "x": 280, "y": 160 },
+      "data": {
+        "stepType": "agent",
+        "title": "Logline agent",
+        "description": "Asks you for the mood, looks up the main character, then writes the logline.",
+        "execution": {
+          "prompt": "Write a one-sentence film logline about {{vars.topic}}. First ask me which mood I want, and look up the main character with the character_notes tool. Then give the final logline.",
+          "agentModel": "ollama:qwen2.5:3b",
+          "agentTools": "ask",
+          "agentMaxSteps": 8
+        }
+      }
+    },
+    {
+      "id": "notes",
+      "position": { "x": 560, "y": 20 },
+      "data": {
+        "stepType": "script",
+        "title": "Character notes",
+        "description": "Returns notes about the main character.",
+        "execution": {
+          "action": "text",
+          "text": "Tom, 64, retired lighthouse keeper, grey beard, yellow raincoat, still climbs the tower every night out of habit."
+        }
+      }
+    },
+    {
+      "id": "approve",
+      "position": { "x": 560, "y": 220 },
+      "data": {
+        "stepType": "review",
+        "title": "Approve the logline",
+        "description": "Check what the agent wrote."
+      }
+    },
+    {
+      "id": "out",
+      "position": { "x": 840, "y": 220 },
+      "data": {
+        "stepType": "output",
+        "title": "Logline",
+        "execution": { "action": "text", "text": "{{input}}" }
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e-start-agent", "source": "start", "target": "agent" },
+    { "id": "e-agent-notes", "source": "agent", "sourceHandle": "tools", "target": "notes" },
+    { "id": "e-agent-approve", "source": "agent", "sourceHandle": "default", "target": "approve" },
+    { "id": "e-approve-out", "source": "approve", "target": "out" }
+  ]
+}

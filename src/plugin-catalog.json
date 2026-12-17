@@ -1,0 +1,778 @@
+{
+  "format": 1,
+  "version": 4,
+  "updated": "2026-11-17",
+  "plugins": {
+    "openai": {
+      "name": "GPT / OpenAI",
+      "host": "api.openai.com",
+      "auth": "bearer",
+      "description": "Text, image and speech generation using your OpenAI API account.",
+      "keyUrl": "https://platform.openai.com/api-keys",
+      "version": 2,
+      "changes": "Speech card: OpenAI voices."
+    },
+    "claude": {
+      "name": "Claude / Anthropic",
+      "host": "api.anthropic.com",
+      "auth": "claude",
+      "description": "Writing and analysis using your Anthropic API account.",
+      "keyUrl": "https://platform.claude.com/settings/keys"
+    },
+    "gemini": {
+      "name": "Gemini / Google",
+      "host": "generativelanguage.googleapis.com",
+      "auth": "gemini",
+      "description": "Google Gemini models through the Gemini API.",
+      "keyUrl": "https://aistudio.google.com/apikey"
+    },
+    "gemini-account": {
+      "name": "Gemini / Google account",
+      "host": "generativelanguage.googleapis.com",
+      "account": true,
+      "hidden": true,
+      "description": ""
+    },
+    "seedance": {
+      "name": "Seedance / BytePlus ModelArk",
+      "host": "ark.ap-southeast.bytepluses.com",
+      "auth": "bearer",
+      "description": "Video generation through BytePlus ModelArk in the Singapore region.",
+      "keyUrl": "https://ai.byteplus.com/ark"
+    },
+    "fal": {
+      "name": "fal (Wan 3.0 video and more)",
+      "host": "queue.fal.run",
+      "auth": "fal",
+      "description": "Wan 3.0 video from a still, and many other models, paid per second of video.",
+      "keyUrl": "https://fal.ai/dashboard/keys"
+    },
+    "replicate": {
+      "name": "Replicate",
+      "host": "api.replicate.com",
+      "auth": "bearer",
+      "description": "Image, video and audio models through Replicate.",
+      "keyUrl": "https://replicate.com/account/api-tokens"
+    },
+    "sarvam": {
+      "name": "Sarvam AI",
+      "host": "api.sarvam.ai",
+      "auth": "sarvam",
+      "description": "English and Indian-language speech with Bulbul, plus text with Sarvam 105B.",
+      "keyUrl": "https://dashboard.sarvam.ai/"
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs (voices and music)",
+      "host": "api.elevenlabs.io",
+      "auth": {
+        "header": "xi-api-key"
+      },
+      "description": "Natural voiceovers in many voices and languages, and music from a description.",
+      "keyUrl": "https://elevenlabs.io/app/settings/api-keys",
+      "version": 2,
+      "changes": "Speech card: write a line, get it spoken."
+    },
+    "openrouter": {
+      "name": "OpenRouter (hundreds of models)",
+      "host": "openrouter.ai",
+      "auth": "bearer",
+      "description": "One key for Claude, GPT, Gemini, Llama, DeepSeek and hundreds more. Pick the model in the step.",
+      "keyUrl": "https://openrouter.ai/settings/keys"
+    },
+    "groq": {
+      "name": "Groq (very fast text)",
+      "host": "api.groq.com",
+      "auth": "bearer",
+      "description": "Open models such as Llama, answered very fast. Good for drafts and quick rewrites.",
+      "keyUrl": "https://console.groq.com/keys"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "host": "api.deepseek.com",
+      "auth": "bearer",
+      "description": "Low-cost writing and reasoning models from DeepSeek.",
+      "keyUrl": "https://platform.deepseek.com/api_keys"
+    },
+    "mistral": {
+      "name": "Mistral AI",
+      "host": "api.mistral.ai",
+      "auth": "bearer",
+      "description": "Writing and analysis with Mistral models, hosted in Europe.",
+      "keyUrl": "https://console.mistral.ai/api-keys"
+    },
+    "xai": {
+      "name": "Grok / xAI",
+      "host": "api.x.ai",
+      "auth": "bearer",
+      "description": "Writing and analysis with xAI Grok models.",
+      "keyUrl": "https://console.x.ai"
+    },
+    "together": {
+      "name": "Together AI",
+      "host": "api.together.xyz",
+      "auth": "bearer",
+      "description": "Many open models (Llama, Qwen, DeepSeek) on one key.",
+      "keyUrl": "https://api.together.ai/settings/api-keys"
+    },
+    "ollama": {
+      "name": "Ollama (local)",
+      "local": true,
+      "description": "Local models on this computer. No cloud API key is needed."
+    },
+    "comfyui": {
+      "name": "ComfyUI (local)",
+      "local": true,
+      "description": "Local image and video workflows. No cloud API key is needed."
+    },
+    "polyhaven": {
+      "name": "Poly Haven",
+      "host": "api.polyhaven.com",
+      "keyless": true,
+      "description": "Browse free 3D models for your scenes.",
+      "version": 1,
+      "keyUrl": "https://polyhaven.com/"
+    }
+  },
+  "generators": [
+    {
+      "key": "sarvam-speech",
+      "label": "Sarvam Bulbul v3 (English / Indian language speech)",
+      "provider": "sarvam",
+      "makes": [
+        "audio"
+      ],
+      "config": {
+        "url": "https://api.sarvam.ai/text-to-speech",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"text\": \"{{input}}\",\n  \"language_code\": \"en-IN\",\n  \"model\": \"bulbul:v3\",\n  \"speaker\": \"shubh\",\n  \"pace\": 1,\n  \"temperature\": 0.6,\n  \"speech_sample_rate\": 24000,\n  \"output_audio_codec\": \"wav\"\n}",
+        "resultTemplate": "data:audio/wav;base64,{{response.audios.0}}"
+      }
+    },
+    {
+      "key": "sarvam-chat",
+      "label": "Sarvam 105B Conversations (text)",
+      "provider": "sarvam",
+      "makes": [
+        "text"
+      ],
+      "config": {
+        "url": "https://api.sarvam.ai/v1/chat/completions",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"model\": \"sarvam-105b-conversations\",\n  \"max_tokens\": 512,\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"{{input}}\"\n    }\n  ]\n}",
+        "resultTemplate": "{{response.choices.0.message.content}}"
+      }
+    },
+    {
+      "key": "elevenlabs-speech",
+      "label": "ElevenLabs voice (speech)",
+      "provider": "elevenlabs",
+      "makes": [
+        "audio"
+      ],
+      "config": {
+        "url": "https://api.elevenlabs.io/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb?output_format=mp3_44100_128",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"text\": \"{{input}}\",\n  \"model_id\": \"eleven_multilingual_v2\"\n}",
+        "resultTemplate": ""
+      }
+    },
+    {
+      "key": "comfyui",
+      "label": "ComfyUI on this PC (images, video, audio)",
+      "provider": "comfyui",
+      "makes": [
+        "image",
+        "video",
+        "audio",
+        "upscale"
+      ],
+      "config": {
+        "url": "http://127.0.0.1:8188/prompt",
+        "method": "POST",
+        "timeout": 60,
+        "body": "{\n  \"prompt\": {\n    \"PASTE_HERE\": \"In ComfyUI choose Workflow > Export (API), paste that JSON in place of this object, and write {{input}} where the prompt text goes\"\n  }\n}",
+        "checkUrl": "http://127.0.0.1:8188/history/{{response.prompt_id}}",
+        "readyPath": "{{response.prompt_id}}.outputs",
+        "checkEvery": 2,
+        "maxWait": 900,
+        "resultTemplate": ""
+      },
+      "byType": {
+        "image": {
+          "resultTemplate": "http://127.0.0.1:8188/view?type=output&filename={{ready.9.images.0.filename}}"
+        }
+      }
+    },
+    {
+      "key": "replicate",
+      "label": "Replicate (thousands of image, video, music models)",
+      "provider": "replicate",
+      "makes": [
+        "image",
+        "video",
+        "audio",
+        "upscale"
+      ],
+      "config": {
+        "url": "https://api.replicate.com/v1/models/OWNER/MODEL/predictions",
+        "method": "POST",
+        "timeout": 60,
+        "body": "{\n  \"input\": { \"prompt\": \"{{input}}\" }\n}",
+        "checkUrl": "{{response.urls.get}}",
+        "readyPath": "output",
+        "checkEvery": 3,
+        "maxWait": 900,
+        "resultTemplate": "{{ready}}"
+      },
+      "byType": {
+        "image": {
+          "url": "https://api.replicate.com/v1/models/black-forest-labs/flux-schnell/predictions"
+        },
+        "video": {
+          "url": "https://api.replicate.com/v1/models/minimax/video-01/predictions"
+        }
+      }
+    },
+    {
+      "key": "openai-image",
+      "label": "OpenAI images",
+      "provider": "openai",
+      "makes": [
+        "image"
+      ],
+      "config": {
+        "url": "https://api.openai.com/v1/images/generations",
+        "method": "POST",
+        "timeout": 180,
+        "body": "{\n  \"model\": \"gpt-image-1\",\n  \"prompt\": \"{{input}}\",\n  \"size\": \"1024x1024\",\n  \"quality\": \"low\"\n}",
+        "resultTemplate": "data:image/png;base64,{{response.data.0.b64_json}}"
+      }
+    },
+    {
+      "key": "openai-speech",
+      "label": "OpenAI voice (speech)",
+      "provider": "openai",
+      "makes": [
+        "audio"
+      ],
+      "config": {
+        "url": "https://api.openai.com/v1/audio/speech",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"model\": \"gpt-4o-mini-tts\",\n  \"voice\": \"onyx\",\n  \"input\": \"{{input}}\",\n  \"response_format\": \"wav\"\n}",
+        "resultTemplate": ""
+      }
+    },
+    {
+      "key": "ollama",
+      "label": "Ollama on this PC (free text AI)",
+      "provider": "ollama",
+      "makes": [
+        "text"
+      ],
+      "config": {
+        "url": "http://localhost:11434/api/generate",
+        "method": "POST",
+        "timeout": 300,
+        "body": "{\n  \"model\": \"\",\n  \"prompt\": \"{{input}}\",\n  \"stream\": false\n}",
+        "resultTemplate": "{{response.response}}"
+      }
+    },
+    {
+      "key": "claude",
+      "label": "Claude / Anthropic (text)",
+      "provider": "claude",
+      "makes": [
+        "text"
+      ],
+      "config": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"model\": \"claude-opus-5-5\",\n  \"max_tokens\": 1024,\n  \"messages\": [{ \"role\": \"user\", \"content\": \"{{input}}\" }]\n}",
+        "resultTemplate": "{{response.content.0.text}}"
+      }
+    },
+    {
+      "key": "gemini",
+      "label": "Gemini / Google (text)",
+      "provider": "gemini",
+      "makes": [
+        "text"
+      ],
+      "config": {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/YOUR_MODEL:generateContent",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"contents\": [{ \"parts\": [{ \"text\": \"{{input}}\" }] }]\n}",
+        "resultTemplate": "{{response.candidates.0.content.parts.0.text}}"
+      }
+    },
+    {
+      "key": "seedance",
+      "label": "Seedance / BytePlus ModelArk (video)",
+      "provider": "seedance",
+      "makes": [
+        "video"
+      ],
+      "config": {
+        "url": "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"model\": \"YOUR_SEEDANCE_MODEL_ID\",\n  \"content\": [{ \"type\": \"text\", \"text\": \"{{input}}\" }]\n}",
+        "checkUrl": "https://ark.ap-southeast.bytepluses.com/api/v3/contents/generations/tasks/{{response.id}}",
+        "readyPath": "content.video_url",
+        "checkEvery": 5,
+        "maxWait": 1800,
+        "resultTemplate": "{{ready}}"
+      }
+    },
+    {
+      "key": "fal-wan3",
+      "label": "Wan 3.0 on fal (video from a still, 720p)",
+      "provider": "fal",
+      "profile": "fal-wan3",
+      "makes": [
+        "video"
+      ],
+      "config": {
+        "url": "https://queue.fal.run/alibaba/wan-3.0/image-to-video",
+        "method": "POST",
+        "timeout": 120,
+        "estimateUsd": "0.5",
+        "body": "{\n  \"prompt\": \"{{input}}\",\n  \"start_image_url\": \"{{details.still}}\",\n  \"resolution\": \"720p\",\n  \"duration\": 5,\n  \"audio\": false,\n  \"enable_prompt_expansion\": false\n}",
+        "checkUrl": "{{response.status_url}}",
+        "checkEvery": 5,
+        "maxWait": 900,
+        "resultTemplate": "{{ready.video.url}}"
+      }
+    },
+    {
+      "key": "fal-wan3-ref",
+      "label": "Wan 3.0 on fal: video from reference pictures (480p)",
+      "provider": "fal",
+      "profile": "fal-wan3-ref",
+      "makes": [
+        "video"
+      ],
+      "config": {
+        "url": "https://queue.fal.run/alibaba/wan-3.0/reference-to-video",
+        "method": "POST",
+        "timeout": 120,
+        "estimateUsd": "0.25",
+        "body": "{\n  \"prompt\": \"{{input}}\",\n  \"reference_image_urls\": [\"{{details.ref1}}\", \"{{details.ref2}}\", \"{{details.ref3}}\", \"{{details.ref4}}\"],\n  \"resolution\": \"480p\",\n  \"duration\": 5,\n  \"audio\": false,\n  \"enable_prompt_expansion\": false\n}",
+        "checkUrl": "{{response.status_url}}",
+        "checkEvery": 5,
+        "maxWait": 900,
+        "resultTemplate": "{{ready.video.url}}"
+      }
+    },
+    {
+      "key": "fal-nano-banana-21",
+      "label": "Nano Banana 2.1 on fal: picture from reference pictures (best value)",
+      "provider": "fal",
+      "profile": "fal-nano-banana-21",
+      "makes": [
+        "image"
+      ],
+      "config": {
+        "url": "https://queue.fal.run/fal-ai/nano-banana-2.1/edit",
+        "method": "POST",
+        "timeout": 120,
+        "estimateUsd": "0.044",
+        "body": "{\n  \"prompt\": \"{{input}}\",\n  \"image_urls\": [\"{{details.ref1}}\", \"{{details.ref2}}\", \"{{details.ref3}}\", \"{{details.ref4}}\", \"{{details.ref5}}\"],\n  \"resolution\": \"1K\",\n  \"aspect_ratio\": \"16:9\",\n  \"num_images\": 1,\n  \"output_format\": \"png\"\n}",
+        "checkUrl": "{{response.status_url}}",
+        "checkEvery": 3,
+        "maxWait": 300,
+        "resultTemplate": "{{ready.images.0.url}}"
+      }
+    },
+    {
+      "key": "fal-nano-banana-pro",
+      "label": "Nano Banana Pro on fal: picture from reference pictures",
+      "provider": "fal",
+      "profile": "fal-nano-banana-pro",
+      "makes": [
+        "image"
+      ],
+      "config": {
+        "url": "https://queue.fal.run/fal-ai/nano-banana-pro/edit",
+        "method": "POST",
+        "timeout": 120,
+        "estimateUsd": "0.15",
+        "body": "{\n  \"prompt\": \"{{input}}\",\n  \"image_urls\": [\"{{details.ref1}}\", \"{{details.ref2}}\", \"{{details.ref3}}\", \"{{details.ref4}}\", \"{{details.ref5}}\"],\n  \"resolution\": \"1K\",\n  \"aspect_ratio\": \"16:9\",\n  \"num_images\": 1,\n  \"output_format\": \"png\"\n}",
+        "checkUrl": "{{response.status_url}}",
+        "checkEvery": 3,
+        "maxWait": 300,
+        "resultTemplate": "{{ready.images.0.url}}"
+      }
+    },
+    {
+      "key": "openai-chat",
+      "label": "OpenAI-compatible chat (text)",
+      "provider": "openai",
+      "makes": [
+        "text"
+      ],
+      "config": {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"model\": \"gpt-4o-mini\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"{{input}}\" }]\n}",
+        "resultTemplate": "{{response.choices.0.message.content}}"
+      }
+    },
+    {
+      "key": "openrouter-chat",
+      "label": "OpenRouter chat (text)",
+      "provider": "openrouter",
+      "makes": [
+        "text"
+      ],
+      "config": {
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"model\": \"openrouter/auto\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"{{input}}\" }]\n}",
+        "resultTemplate": "{{response.choices.0.message.content}}"
+      }
+    },
+    {
+      "key": "groq-chat",
+      "label": "Groq chat (text)",
+      "provider": "groq",
+      "makes": [
+        "text"
+      ],
+      "config": {
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"model\": \"llama-3.3-70b-versatile\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"{{input}}\" }]\n}",
+        "resultTemplate": "{{response.choices.0.message.content}}"
+      }
+    },
+    {
+      "key": "deepseek-chat",
+      "label": "DeepSeek chat (text)",
+      "provider": "deepseek",
+      "makes": [
+        "text"
+      ],
+      "config": {
+        "url": "https://api.deepseek.com/chat/completions",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"model\": \"deepseek-chat\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"{{input}}\" }]\n}",
+        "resultTemplate": "{{response.choices.0.message.content}}"
+      }
+    },
+    {
+      "key": "mistral-chat",
+      "label": "Mistral AI chat (text)",
+      "provider": "mistral",
+      "makes": [
+        "text"
+      ],
+      "config": {
+        "url": "https://api.mistral.ai/v1/chat/completions",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"model\": \"mistral-large-latest\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"{{input}}\" }]\n}",
+        "resultTemplate": "{{response.choices.0.message.content}}"
+      }
+    },
+    {
+      "key": "xai-chat",
+      "label": "Grok / xAI chat (text)",
+      "provider": "xai",
+      "makes": [
+        "text"
+      ],
+      "config": {
+        "url": "https://api.x.ai/v1/chat/completions",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"model\": \"grok-4\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"{{input}}\" }]\n}",
+        "resultTemplate": "{{response.choices.0.message.content}}"
+      }
+    },
+    {
+      "key": "together-chat",
+      "label": "Together AI chat (text)",
+      "provider": "together",
+      "makes": [
+        "text"
+      ],
+      "config": {
+        "url": "https://api.together.xyz/v1/chat/completions",
+        "method": "POST",
+        "timeout": 120,
+        "body": "{\n  \"model\": \"meta-llama/Llama-3.3-70B-Instruct-Turbo\",\n  \"messages\": [{ \"role\": \"user\", \"content\": \"{{input}}\" }]\n}",
+        "resultTemplate": "{{response.choices.0.message.content}}"
+      }
+    }
+  ],
+  "writers": [
+    {
+      "model": "claude:claude-opus-5-5",
+      "label": "Claude (paid, uses your Claude plugin key)",
+      "provider": "claude"
+    },
+    {
+      "model": "gemini:gemini-2.5-pro",
+      "label": "Gemini (paid, uses your Gemini plugin key)",
+      "provider": "gemini"
+    },
+    {
+      "model": "openai:gpt-4o-mini",
+      "label": "OpenAI (paid, uses your OpenAI plugin key)",
+      "provider": "openai"
+    },
+    {
+      "model": "sarvam:sarvam-105b-conversations",
+      "label": "Sarvam (paid, uses your Sarvam plugin key)",
+      "provider": "sarvam"
+    }
+  ],
+  "profiles": {
+    "flows-online-image": {
+      "price": {
+        "usd": 0.104,
+        "per": "image",
+        "text": "$0.104 a picture in credits ($0.044 real price)",
+        "checked": "2026-11-17",
+        "source": "https://fal.ai/models/google/nano-banana-2.1/edit",
+        "note": "Credits add a placeholder margin, and the backend still assumes $0.08 a picture",
+        "realUsd": 0.044
+      },
+      "references": 5,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    },
+    "flows-online-video": {
+      "price": {
+        "usd": 0.65,
+        "per": "clip",
+        "text": "$0.65 a 5-second clip in credits ($0.50 real price)",
+        "checked": "2026-11-17",
+        "source": "https://fal.ai/models/alibaba/wan-3.0/image-to-video",
+        "note": "Credits add a placeholder margin of 30%",
+        "realUsd": 0.5
+      },
+      "references": 0,
+      "endFrame": false,
+      "longestClip": 5,
+      "promptLimit": null
+    },
+    "fal-nano-banana-21": {
+      "price": {
+        "usd": 0.044,
+        "per": "image",
+        "text": "$0.044 a 1K picture from 2 references",
+        "checked": "2026-11-17",
+        "source": "https://fal.ai/models/google/nano-banana-2.1/edit",
+        "note": "Billed by tokens, so it rises with more references or a larger size: about $0.063 at 2K and $0.138 at 4K"
+      },
+      "references": 5,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    },
+    "fal-nano-banana-pro": {
+      "price": {
+        "usd": 0.15,
+        "per": "image",
+        "text": "$0.15 a picture",
+        "checked": "2026-11-17",
+        "source": "https://fal.ai/models/fal-ai/nano-banana-pro/edit",
+        "note": "4K costs double"
+      },
+      "references": 5,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    },
+    "openai-image": {
+      "price": {
+        "usd": null,
+        "per": "",
+        "text": "Price not confirmed",
+        "checked": "2026-11-17",
+        "source": "https://openai.com/api/pricing/",
+        "note": "The price page could not be read automatically"
+      },
+      "references": 0,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    },
+    "fal-wan3": {
+      "price": {
+        "usd": 0.1,
+        "per": "second",
+        "text": "$0.10 a second at 720p",
+        "checked": "2026-11-17",
+        "source": "https://fal.ai/models/alibaba/wan-3.0/image-to-video",
+        "note": "$0.05 at 480p, $0.20 at 1080p"
+      },
+      "references": 0,
+      "endFrame": false,
+      "longestClip": 5,
+      "promptLimit": null
+    },
+    "fal-wan3-ref": {
+      "price": {
+        "usd": 0.05,
+        "per": "second",
+        "text": "$0.05 a second at 480p",
+        "checked": "2026-11-17",
+        "source": "https://fal.ai/models/alibaba/wan-3.0/reference-to-video",
+        "note": "$0.10 at 720p, $0.20 at 1080p"
+      },
+      "references": 4,
+      "endFrame": false,
+      "longestClip": 5,
+      "promptLimit": null
+    },
+    "seedance": {
+      "price": {
+        "usd": null,
+        "per": "",
+        "text": "Price not confirmed",
+        "checked": "2026-11-17",
+        "source": "https://www.byteplus.com/en/product/seedance",
+        "note": "Billed by tokens, and the page shows no rates to read"
+      },
+      "references": null,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    },
+    "replicate": {
+      "price": {
+        "usd": null,
+        "per": "",
+        "text": "Price not confirmed",
+        "checked": "2026-11-17",
+        "source": "https://replicate.com/pricing",
+        "note": "Depends on the model you pick: most are billed by the seconds they run"
+      },
+      "references": null,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    },
+    "claude-opus-5-5": {
+      "price": {
+        "usd": null,
+        "per": "tokens",
+        "text": "$4 in, $20 out, per million tokens",
+        "checked": "2026-11-17",
+        "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "references": null,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    },
+    "gemini-2.5-pro": {
+      "price": {
+        "usd": null,
+        "per": "tokens",
+        "text": "$1.25 in, $10 out, per million tokens",
+        "checked": "2026-11-05",
+        "source": "https://aistudio.google.com/docs/pricing",
+        "note": "Google is retiring this model on 1 Dec 2026"
+      },
+      "references": null,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    },
+    "gpt-4o-mini": {
+      "price": {
+        "usd": null,
+        "per": "",
+        "text": "Price not confirmed",
+        "checked": "2026-11-17",
+        "source": "https://openai.com/api/pricing/",
+        "note": "The price page could not be read automatically"
+      },
+      "references": null,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    },
+    "sarvam-105b": {
+      "price": {
+        "usd": null,
+        "per": "tokens",
+        "text": "₹10 in, ₹25 out, per million tokens",
+        "checked": "2026-11-17",
+        "source": "https://docs.sarvam.ai/api/getting-started/pricing",
+        "note": "Before GST. An introductory price until the end of 2026"
+      },
+      "references": null,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    },
+    "sarvam-bulbul-v3": {
+      "price": {
+        "usd": null,
+        "per": "characters",
+        "text": "₹3 per 1,000 characters",
+        "checked": "2026-11-17",
+        "source": "https://docs.sarvam.ai/api/getting-started/pricing",
+        "note": "Before GST"
+      },
+      "references": null,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    },
+    "elevenlabs-multilingual-v2": {
+      "price": {
+        "usd": null,
+        "per": "characters",
+        "text": "$0.08 per 1,000 characters",
+        "checked": "2026-11-17",
+        "source": "https://elevenlabs.io/pricing/api",
+        "note": "Flash and Turbo voices are $0.04"
+      },
+      "references": null,
+      "endFrame": null,
+      "longestClip": null,
+      "promptLimit": null
+    }
+  },
+  "account": {
+    "supabaseUrl": "",
+    "publishableKey": "",
+    "api": "",
+    "jobs": false,
+    "broker": ""
+  },
+  "tools": {
+    "comfyui": {
+      "name": "ComfyUI Desktop",
+      "download": "https://comfy.org/download/",
+      "checked": "2026-11-18"
+    },
+    "ollama": {
+      "name": "Ollama",
+      "download": "https://ollama.com/download",
+      "checked": "2026-11-18"
+    },
+    "blender": {
+      "name": "Blender",
+      "download": "https://www.blender.org/download/",
+      "checked": "2026-11-18"
+    }
+  }
+}

@@ -1,0 +1,611 @@
+@font-face { font-family: 'Inter SemiBold'; src: url('./fonts/Inter-SemiBold.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Inter ExtraBold'; src: url('./fonts/Inter-ExtraBold.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'JetBrains Mono Medium'; src: url('./fonts/JetBrainsMono-Medium.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Poppins SemiBold'; src: url('./fonts/Poppins-SemiBold.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Poppins ExtraBold'; src: url('./fonts/Poppins-ExtraBold.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Bebas Neue'; src: url('./fonts/BebasNeue-Regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Anton'; src: url('./fonts/Anton-Regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Archivo Black'; src: url('./fonts/ArchivoBlack-Regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Bangers'; src: url('./fonts/Bangers-Regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Lilita One'; src: url('./fonts/LilitaOne-Regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Permanent Marker'; src: url('./fonts/PermanentMarker-Regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Special Elite'; src: url('./fonts/SpecialElite-Regular.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url('./fonts/Cinzel.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Playfair Display'; src: url('./fonts/PlayfairDisplay.ttf') format('truetype'); font-display: block; }
+@font-face { font-family: 'Orbitron'; src: url('./fonts/Orbitron.ttf') format('truetype'); font-display: block; }
+@layer components {
+/* #299: the fonts that come with Studio (src/fonts), so Play shows what the export draws. */
+/* Studio Cut, the Editor tab (#94). Colours come from the film-dark variables, so light and dark both work. */
+.cut-kicker { display: flex; gap: 10px; align-items: baseline; color: var(--fd-dim); font-size: 13px; }
+/* A column: the middle row takes the free height, whichever of the naming form, message and export bar are showing. */
+.cut-editor { --cut-h: 34px; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 12px; background: var(--fd-bg); color: var(--fd-text); }
+.cut-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* One height for every control in the bar, so the select, buttons and icon buttons line up. */
+.app.film-ui .film-dark .cut-editor .cut-toolbar button, .app.film-ui .film-dark .cut-editor .cut-toolbar select { height: var(--cut-h); min-height: 0; padding: 0 12px; box-sizing: border-box; }
+.app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pair { display: inline-flex; }
+.app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pair button { width: var(--cut-h); padding: 0; justify-content: center; }
+.app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pair button:first-child { border-radius: 8px 0 0 8px; }
+.app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pair button:last-child { border-radius: 0 8px 8px 0; margin-left: -1px; }
+.cut-sep { width: 1px; height: 22px; background: var(--fd-line); margin: 0 2px; }
+.cut-toolbar .cut-gap { flex: 1; }
+.cut-pick { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--fd-dim); }
+.cut-pick select { min-width: 220px; }
+.app.film-ui .film-dark .cut-editor .cut-toolbar select { padding: 0 40px 0 12px; }
+/* Wave 4B + Audit: keep the toolbar strictly on one row down to 1280 px (with Brand, Thumbnail, Post pack, Audit, Export MP4) across all 5 Studio styles.
+   Kept here, after the usual sizes above, so it wins whatever order the style files load in. */
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-editor .cut-toolbar button.cut-brand-active:not(.primary):not(:disabled),
+.app.film-ui .film-dark .cut-editor .cut-toolbar button.cut-brand-active:not(.primary):not(:disabled) {
+  border-color: var(--art-accent, var(--st-gold));
+  background: var(--art-accent-wash, var(--st-gold-wash));
+  color: var(--art-text, var(--st-text));
+}
+@media (max-width: 1440px) {
+  .app.film-ui .film-dark .cut-editor .cut-toolbar {
+    gap: 4px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-gap {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-sep {
+    margin: 0 1px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pick {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pick select {
+    min-width: 118px;
+    max-width: 144px;
+    padding: 0 24px 0 8px;
+    font-size: 12px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar button {
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pair button {
+    width: 28px;
+    padding: 0;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-loud {
+    font-size: 11.5px;
+    gap: 4px;
+  }
+}
+@media (max-width: 1360px) {
+  .app.film-ui .film-dark .cut-editor {
+    padding-inline: 10px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar {
+    gap: 3px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-sep {
+    display: none;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pick select {
+    min-width: 102px;
+    max-width: 126px;
+    padding: 0 20px 0 7px;
+    font-size: 11.5px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar button {
+    padding: 0 6px;
+    gap: 3px;
+    font-size: 11.5px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pair button {
+    width: 26px;
+    padding: 0;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-loud {
+    font-size: 11px;
+    gap: 3px;
+  }
+}
+@media (max-width: 1120px) {
+  .app.film-ui .film-dark .cut-editor {
+    --cut-h: 30px;
+    padding: 6px 8px 8px;
+    gap: 6px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar {
+    gap: 2px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pick {
+    gap: 3px;
+    font-size: 11px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pick select {
+    min-width: 82px;
+    max-width: 98px;
+    padding: 0 18px 0 6px;
+    font-size: 11px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar button {
+    padding: 0 5px;
+    gap: 3px;
+    font-size: 11px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar button svg {
+    width: 12px;
+    height: 12px;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-pair button {
+    width: 24px;
+    padding: 0;
+  }
+  .app.film-ui .film-dark .cut-editor .cut-toolbar .cut-loud {
+    font-size: 10.5px;
+    gap: 2px;
+  }
+  .cut-work {
+    grid-template-rows: minmax(126px, 1fr) 10px var(--cut-timeline, fit-content(52%));
+  }
+}
+.cut-naming { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding: 8px 10px; border: 1px solid var(--fd-line); border-radius: 8px; background: var(--fd-panel); }
+.cut-naming label { display: grid; gap: 4px; font-size: 13px; }
+.cut-editor label.check { display: flex; gap: 6px; align-items: center; }
+.cut-export { display: flex; gap: 10px; align-items: center; padding: 6px 10px; border: 1px solid var(--fd-line); border-radius: 8px; background: var(--fd-panel); font-size: 13px; }
+.cut-export progress { flex: 1; max-width: 360px; }
+/* Build order item 4: the flashing check after every export. A flash is a warning (gold, like the rest of the Editor's calls to act); none is a quiet note. */
+.cut-export { flex-wrap: wrap; }
+.cut-flash { font-weight: 600; color: var(--fd-gold); }
+.cut-flash.ok { font-weight: 400; color: var(--fd-dim); }
+/* #270 part 2: one grid. The preview takes the free space in the middle; the timeline runs under the media list and
+   the preview, with a handle between them (--cut-timeline once dragged, else as tall as its tracks up to 45%); the
+   selected item's panel is the full height on the right, so its settings are never cut off. */
+.cut-work { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(190px, 230px) minmax(0, 1fr) minmax(260px, 320px);
+  grid-template-rows: minmax(150px, 1fr) 12px var(--cut-timeline, fit-content(45%)); grid-template-areas: "side viewer panel" "split split panel" "tl tl panel"; column-gap: 10px; }
+.cut-work > .cut-side { grid-area: side; }
+.cut-work > .cut-viewer { grid-area: viewer; }
+.cut-work > .cut-inspector { grid-area: panel; }
+.cut-work > .cut-split { grid-area: split; }
+.cut-work > .cut-timeline-wrap { grid-area: tl; min-height: 0; grid-template-rows: auto minmax(0, 1fr); }
+.cut-timeline-wrap .cut-timeline-box { align-self: start; max-height: 100%; overflow-y: auto; }
+.cut-split { display: grid; place-items: center; cursor: row-resize; touch-action: none; border-radius: 6px; }
+.cut-split span { width: 48px; height: 4px; border-radius: 2px; background: var(--fd-line); }
+.cut-split:hover span, .cut-split:focus-visible span { background: var(--fd-gold); }
+.cut-split:focus-visible { outline: 2px solid var(--fd-gold); outline-offset: -2px; }
+/* The panel's parts (Time, Sound, Picture, Text). */
+.cut-section { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--fd-line); }
+.cut-section h3 { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fd-dim); }
+.cut-side, .cut-inspector { min-height: 0; overflow: auto; padding: 10px; border: 1px solid var(--fd-line); border-radius: 8px; background: var(--fd-panel); font-size: 13px; }
+.cut-inspector { padding-bottom: 72px; }
+.cut-side-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+.cut-side-head strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app.film-ui .film-dark .cut-editor .cut-side-head button { height: 30px; min-height: 0; padding: 0 10px; flex: none; }
+.cut-shots { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cut-side-sub { margin: 12px 0 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fd-dim); }
+.cut-shots li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px; align-items: center; padding: 5px 6px; border-radius: 6px; background: var(--fd-raised); }
+.cut-shots li.skip { opacity: .55; }
+.cut-shots li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cut-shots small { display: block; color: var(--fd-dim); overflow: hidden; text-overflow: ellipsis; }
+.app.film-ui .film-dark .cut-editor .cut-shots button { width: 28px; height: 28px; min-height: 0; padding: 0; justify-content: center; }
+.cut-viewer { min-height: 0; display: grid; grid-template-rows: 1fr auto; gap: 6px; justify-items: center; }
+/* #151: the stage is a size container, so the screen keeps the cut's shape (--cut-ratio = width / height) and fits
+   inside it whatever the column's width and height. The screen is a size container too: text in Play is sized in cqb. */
+.cut-stage { container-type: size; width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; }
+.cut-screen { --cut-ratio: 16 / 9; position: relative; width: min(100cqi, 100cqb * var(--cut-ratio)); aspect-ratio: var(--cut-ratio); container-type: size; display: grid; place-items: center; overflow: hidden; border-radius: 6px; border: 1px solid var(--fd-line); background: #000; box-sizing: border-box; }
+.cut-screen > img, .cut-screen > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.cut-screen .hint { padding: 16px; text-align: center; }
+.cut-transport { display: flex; gap: 6px; align-items: center; }
+.app.film-ui .film-dark .cut-editor .cut-transport button { height: 32px; min-height: 0; min-width: 32px; padding: 0 8px; justify-content: center; }
+.cut-time { font-variant-numeric: tabular-nums; min-width: 120px; text-align: center; }
+.cut-inspect { display: grid; gap: 8px; }
+.cut-inspect label, .cut-fields label { display: grid; gap: 3px; color: var(--fd-dim); }
+.cut-inspect input, .cut-inspect select, .cut-inspect textarea { color: var(--fd-text); }
+.cut-fields { display: grid; gap: 6px; }
+.cut-fields.two { grid-template-columns: 1fr 1fr; }
+.cut-bringing { display: grid; gap: 4px; margin: 6px 0; font-size: 12px; color: var(--fd-dim); }
+.cut-bringing progress { width: 100%; }
+.cut-fill-all { display: grid; gap: 4px; margin-top: 10px; }
+.cut-fill-all button { justify-self: start; }
+.cut-fit-fields output { color: var(--fd-text); font-variant-numeric: tabular-nums; }
+.cut-fields.two label:nth-child(3) { grid-column: 1 / -1; }
+.app.film-ui .film-dark .cut-editor .cut-inspect input:not([type=checkbox]):not([type=range]):not([type=color]), .app.film-ui .film-dark .cut-editor .cut-inspect select { min-height: 0; height: var(--cut-h); box-sizing: border-box; padding: 0 10px; width: 100%; }
+.app.film-ui .film-dark .cut-editor .cut-inspect select { padding-right: 40px; }
+/* Title and Caption side by side, Split and Remove the full width under them. */
+.cut-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.app.film-ui .film-dark .cut-editor .cut-buttons button { height: var(--cut-h); min-height: 0; padding: 0 10px; justify-content: center; margin: 0; width: auto; }
+.cut-buttons .wide { grid-column: 1 / -1; }
+.app.film-ui .film-dark .cut-editor .cut-buttons .cut-remove { margin-top: 6px; color: #e5534b; border-color: color-mix(in srgb, #e5534b 45%, var(--fd-line)); }
+.app.light.film-ui .film-dark .cut-editor .cut-buttons .cut-remove { color: #a52e3a; }
+.cut-timeline-wrap { display: grid; gap: 4px; }
+.cut-zoom { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 12px; padding-left: 6px; }
+.cut-zoom label { display: flex; gap: 5px; align-items: center; white-space: nowrap; }
+.cut-zoom input[type="range"] { width: 82px; }
+@media (max-width: 1440px) {
+  .cut-timeline-wrap .cut-zoom { gap: 4px 5px; font-size: 11px; padding-left: 2px; }
+  .cut-timeline-wrap .cut-zoom label { gap: 4px; }
+  .cut-timeline-wrap .cut-zoom input[type="range"] { width: 50px; }
+  .cut-timeline-wrap .cut-zoom .cut-bpm input { width: 42px; }
+  .app.film-ui .film-dark .cut-editor .cut-timeline-wrap .cut-zoom .cut-beats-btn { padding: 2px 6px; font-size: 11px; min-height: 24px; }
+  .app.film-ui .film-dark .cut-editor .cut-timeline-wrap .cut-zoom .cut-dip select { height: 24px; min-height: 0; max-width: 96px; padding: 0 20px 0 6px; font-size: 11px; }
+}
+@media (max-width: 1120px) {
+  .cut-timeline-wrap .cut-zoom { gap: 3px 4px; font-size: 10.5px; padding-left: 2px; }
+  .cut-timeline-wrap .cut-zoom input[type="range"] { width: 44px; }
+  .cut-timeline-wrap .cut-zoom .cut-bpm input { width: 38px; }
+  .app.film-ui .film-dark .cut-editor .cut-timeline-wrap .cut-zoom .cut-beats-btn { padding: 2px 5px; font-size: 10.5px; min-height: 22px; }
+}
+/* Lane names sit in their own column left of the scrolling timeline, so they never cover a clip. */
+.cut-timeline-box { display: grid; grid-template-columns: 176px minmax(0, 1fr); border: 1px solid var(--fd-line); border-radius: 8px; background: var(--fd-panel); overflow: hidden; }
+.cut-lane-names { display: flex; flex-direction: column; border-right: 1px solid var(--fd-line); background: var(--fd-raised); }
+.cut-ruler-gap { height: 22px; border-bottom: 1px solid var(--fd-line); flex: none; }
+.cut-lane-names .cut-lane-name { display: flex; align-items: center; padding: 0 10px; font-size: 12px; color: var(--fd-dim); border-bottom: 1px solid var(--fd-line); box-sizing: border-box; flex: none; }
+.cut-timeline { position: relative; overflow-x: auto; overflow-y: hidden; background: var(--fd-panel); user-select: none; }
+.cut-timeline.dropping { outline: 2px dashed var(--fd-gold); outline-offset: -2px; }
+.cut-track-area { position: relative; min-width: 100%; padding-bottom: 4px; }
+.cut-ruler { position: relative; height: 22px; border-bottom: 1px solid var(--fd-line); cursor: ew-resize; font-size: 11px; color: var(--fd-dim); }
+.cut-ruler span { position: absolute; top: 4px; padding-left: 3px; border-left: 1px solid var(--fd-line); height: 18px; }
+.cut-lane { position: relative; border-bottom: 1px solid var(--fd-line); box-sizing: border-box; }
+.cut-item { position: absolute; top: 4px; bottom: 4px; display: flex; align-items: center; overflow: hidden; border-radius: 5px; cursor: grab; font-size: 12px; color: #fff; border: 1px solid rgba(255,255,255,.18); }
+.cut-item.video { background: #2f5d8a; }
+.cut-item.title { background: #7a5a1e; }
+.cut-item.caption { background: #4b5a2c; }
+.cut-item.sound { background: #2c6b5a; }
+.cut-item.songs { background: #4f5d8f; }
+.cut-item.dialogue { background: #8a6a2e; }
+.cut-item.effects { background: #7a3f5c; }
+.cut-item.ambience { background: #3f6b7a; }
+.cut-item.overlay { background: #5a4a86; }
+/* #301: pictures and see-through videos on top */
+.cut-item.selected { outline: 2px solid var(--fd-gold); z-index: 1; }
+.cut-item:focus-visible { outline: 2px solid var(--fd-gold); outline-offset: -2px; z-index: 2; }
+.cut-item.dragging { opacity: .85; cursor: grabbing; z-index: 3; }
+.cut-item-label { padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.cut-edge { position: absolute; top: 0; bottom: 0; width: 7px; cursor: ew-resize; z-index: 2; }
+.cut-edge.start { left: 0; }
+.cut-edge.end { right: 0; }
+.cut-edge:hover { background: rgba(255,255,255,.35); }
+.cut-transition { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,0)); pointer-events: none; }
+.cut-playhead { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #e5534b; pointer-events: none; z-index: 4; }
+/* 0.6.163: on a laptop-sized window (1024 px) the three columns stay, only narrower. Stacking them there squeezed three
+   rows into the space between the toolbar and the timeline, and the preview was drawn over Files and the inspector. */
+@media (max-width: 1100px) { .cut-work { grid-template-columns: minmax(160px, 200px) minmax(0, 1fr) minmax(220px, 260px); } }
+@media (max-width: 820px) { .cut-work { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "viewer" "tl" "panel" "side"; grid-auto-rows: max-content; row-gap: 10px; align-content: start; overflow: auto; } .cut-work > .cut-split { display: none; } .cut-side, .cut-inspector { max-height: 220px; } .cut-stage { height: 260px; } }
+.app.light .cut-item.selected { outline-color: #f0b429; box-shadow: 0 0 0 4px rgb(240 180 41 / 30%); }
+/* Play (Edit tab playback): the clip from its own file, titles and captions drawn on top. */
+/* Each clip is placed over the whole screen and fitted inside it (#151: in a grid with auto rows, height: 100% took the
+   video's own height and the clip played zoomed in and cropped). The next clip waits underneath, hidden. */
+.cut-play-layer { position: absolute; inset: 0; overflow: hidden; }
+.cut-play-layer img, .cut-play-layer video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.cut-play-layer .waiting { visibility: hidden; }
+/* #244: a picture on the overlay lane, its centre at its place; its height follows its own shape. */
+.cut-play-layer img.cut-play-overlay, .cut-play-layer video.cut-play-overlay { inset: auto; height: auto; max-width: none; object-fit: fill; transform: translate(-50%, -50%); pointer-events: none; }
+.cut-play-text { position: absolute; transform: translate(-50%, -50%); white-space: pre-wrap; text-align: center; line-height: 1.15; padding: 0.1em 0.35em; border-radius: 4px; max-width: 92%; paint-order: stroke fill; pointer-events: none; }
+.cut-play { min-width: 40px; }
+.cut-outdated { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 6px; padding: 6px 10px; border: 1px solid var(--fd-line); border-radius: 6px; }
+/* #152: Bigger puts the viewer over the whole window below the top bar (F, Esc to go back). It is later in the page
+   than the bar and marked no-drag, so the window's drag area never swallows its clicks. */
+.cut-viewer.big { position: fixed; inset: var(--flows-header, 0px) 0 0 0; z-index: 60; padding: 14px; background: var(--fd-bg); -webkit-app-region: no-drag; }
+.cut-transport { flex-wrap: wrap; justify-content: center; }
+.app.film-ui .film-dark .cut-editor .cut-transport button.on, .app.film-ui .film-dark .cut-editor .cut-transport button[aria-pressed=true] { border-color: var(--fd-gold); color: var(--fd-gold); }
+.cut-rate { font-variant-numeric: tabular-nums; padding: 2px 8px; border-radius: 10px; background: var(--fd-raised); color: var(--fd-gold); font-size: 12px; }
+/* #153: pictures along clips, sound waves, scene marks and the beat grid. The label sits on a dark band so it stays
+   readable over any picture. */
+.cut-strip { position: absolute; inset: 0; background-repeat: no-repeat; opacity: .9; pointer-events: none; }
+.cut-strip.still { background-size: auto 100%; background-repeat: repeat-x; }
+.cut-item.video .cut-item-label, .cut-item.sound .cut-item-label { position: relative; z-index: 1; align-self: flex-start; margin: 3px 4px; padding: 1px 6px; border-radius: 4px; background: rgb(0 0 0 / 55%); }
+.cut-item-label b { color: var(--fd-gold); }
+.cut-wave { position: absolute; inset: 2px 0; width: 100%; height: calc(100% - 4px); pointer-events: none; }
+.cut-wave path { stroke: rgb(255 255 255 / 70%); stroke-width: 1px; fill: none; }
+.cut-scene-mark { position: absolute; top: 0; height: 21px; padding: 3px 6px 0; font-size: 10px; font-weight: 600; color: #111; background: var(--fd-gold); border-radius: 0 0 6px 0; white-space: nowrap; pointer-events: none; z-index: 1; }
+.cut-beats { position: absolute; top: 22px; bottom: 0; left: 0; right: 0; pointer-events: none; z-index: 0; }
+.cut-beats i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgb(255 255 255 / 10%); }
+.cut-beats i.bar { background: rgb(255 255 255 / 28%); }
+.app.light .cut-beats i { background: rgb(0 0 0 / 7%); }
+.app.light .cut-beats i.bar { background: rgb(0 0 0 / 18%); }
+.cut-lane { z-index: 1; }
+.cut-bpm { display: flex; gap: 6px; align-items: center; }
+.cut-bpm input { width: 64px; }
+.cut-beats-btn { padding: 3px 9px; font-size: 12px; border-radius: 6px; white-space: nowrap; }
+.cut-beat-onset { position: absolute; bottom: 0; width: 2px; height: 9px; background: var(--fd-gold, #e6b84c); opacity: .88; pointer-events: none; z-index: 2; border-radius: 1px 1px 0 0; }
+.app.light .cut-beat-onset { background: #b87b00; }
+/* Sound mix (#154): mute buttons on the lane names, the dip and loudness choices, volume and fades in the inspector. */
+.cut-lane-names .cut-lane-name { justify-content: space-between; gap: 4px; padding-right: 4px; }
+.cut-lane-name.muted > span { text-decoration: line-through; opacity: .6; }
+.app.film-ui .film-dark .cut-editor .cut-mute { display: inline-grid; place-items: center; width: 26px; height: 26px; min-height: 0; min-width: 0; padding: 0; border-radius: 6px; background: transparent; border: 1px solid transparent; color: var(--fd-dim); cursor: pointer; }
+.app.film-ui .film-dark .cut-editor .cut-mute:hover, .app.film-ui .film-dark .cut-editor .cut-mute:focus-visible { border-color: var(--fd-line); color: var(--fd-text); }
+.app.film-ui .film-dark .cut-editor .cut-mute[aria-pressed="true"] { color: #111; background: var(--fd-gold); border-color: var(--fd-gold); }
+.cut-dip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.cut-loud { font-size: 12px; white-space: nowrap; }
+.cut-sound-fields > label:first-child { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.cut-sound-fields > label:first-child input { grid-column: 1 / -1; }
+.cut-sound-fields output { color: var(--fd-gold); font-variant-numeric: tabular-nums; }
+/* Export choice (#155): a native modal dialog. */
+.cut-export-choice { width: min(560px, calc(100vw - 32px)); padding: 18px 20px; border: 1px solid var(--fd-line); border-radius: 12px; background: var(--fd-panel); color: var(--fd-text); }
+.cut-export-choice:modal { overscroll-behavior: contain; }
+.cut-export-choice::backdrop { background: rgb(0 0 0 / 55%); overflow: hidden; overscroll-behavior: contain; }
+.cut-export-choice h2 { margin: 0 0 12px; font-size: 17px; }
+.cut-export-choice fieldset { border: 0; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.cut-export-choice legend { font-size: 13px; color: var(--fd-dim); margin-bottom: 6px; padding: 0; }
+.cut-presets { grid-template-columns: 1fr 1fr; }
+.cut-presets label { display: flex; gap: 8px; align-items: flex-start; padding: 10px; border: 1px solid var(--fd-line); border-radius: 8px; cursor: pointer; }
+.cut-presets label.on { border-color: var(--fd-gold); background: color-mix(in srgb, var(--fd-gold) 10%, transparent); }
+.cut-presets label > span { display: grid; gap: 2px; }
+.cut-presets b { font-size: 14px; }
+.cut-presets em { font-style: normal; font-size: 12px; color: var(--fd-gold); }
+.cut-presets small { font-size: 12px; color: var(--fd-dim); line-height: 1.35; }
+.cut-export-choice .cut-fit { gap: 4px; }
+.app.film-ui .film-dark .cut-editor .cut-fit label { display: flex; gap: 8px; align-items: center; font-size: 13px; min-height: 0; height: auto; margin: 0; padding: 3px 0; }
+.cut-export-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.app.film-ui .film-dark .cut-editor .cut-export-buttons button { height: var(--cut-h); min-height: 0; padding: 0 16px; }
+.app.film-ui .film-dark .cut-editor .cut-export-choice input[type=radio] { width: 16px; height: 16px; min-height: 0; margin: 2px 0 0; padding: 0; flex: none; }
+/* Build order item 4: the thumbnail maker, a modal like the export choice. The fields sit beside the preview on a laptop
+   and above it in a narrow window; the preview keeps the thumbnail's own shape. */
+.cut-thumb { width: min(860px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 18px 20px; border: 1px solid var(--fd-line); border-radius: 12px; background: var(--fd-panel); color: var(--fd-text); }
+.cut-thumb:modal { overscroll-behavior: contain; }
+.cut-thumb::backdrop { background: rgb(0 0 0 / 55%); overflow: hidden; overscroll-behavior: contain; }
+.cut-thumb h2 { margin: 0 0 6px; font-size: 17px; }
+.cut-thumb > .hint { margin: 0 0 12px; }
+.cut-thumb-body { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 1.6fr); gap: 16px; align-items: start; }
+@media (width < 640px) { .cut-thumb-body { grid-template-columns: 1fr; } }
+.cut-thumb-fields { display: grid; gap: 10px; }
+.cut-thumb-fields > label { display: grid; gap: 4px; font-size: 13px; }
+.cut-thumb-place { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.cut-thumb-place legend { font-size: 13px; color: var(--fd-dim); margin-bottom: 6px; padding: 0; }
+.cut-thumb-preview { margin: 0; aspect-ratio: 16 / 9; display: grid; place-items: center; border: 1px solid var(--fd-line); border-radius: 8px; background: var(--fd-bg); overflow: hidden; }
+.cut-thumb-preview.tall { aspect-ratio: 9 / 16; max-height: 52dvh; justify-self: center; }
+.cut-thumb-preview img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cut-thumb-preview[aria-busy=true] img { opacity: 0.6; }
+.cut-thumb-error { color: var(--fd-gold); font-weight: 600; margin: 10px 0 0; }
+.cut-thumb-saved { margin: 10px 0 0; }
+.app.film-ui .film-dark .cut-editor .cut-thumb input[type=radio] { width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; flex: none; }
+.app.film-ui .film-dark .cut-editor .cut-thumb-place label { display: flex; gap: 6px; align-items: center; font-size: 13px; min-height: 0; height: auto; margin: 0; padding: 3px 0; }
+/* Film mix lanes (#166): a lane name picks the lane (its level in the panel), S solos it, the speaker mutes it. */
+.app.film-ui .film-dark .cut-editor .cut-lane-pick { all: unset; cursor: pointer; display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--fd-dim); }
+.app.film-ui .film-dark .cut-editor .cut-lane-pick:hover, .app.film-ui .film-dark .cut-editor .cut-lane-pick:focus-visible { color: var(--fd-text); text-decoration: underline; }
+.cut-lane-pick small { font-size: 10px; color: var(--fd-gold); }
+.cut-lane-name.chosen { background: color-mix(in srgb, var(--fd-gold) 12%, transparent); }
+.cut-lane-name.muted .cut-lane-pick { text-decoration: line-through; opacity: .6; }
+.cut-lane-tools { display: inline-flex; gap: 2px; flex: none; }
+.app.film-ui .film-dark .cut-editor .cut-solo { font-size: 11px; font-weight: 700; }
+.app.film-ui .film-dark .cut-editor .cut-lane-name[style*="height: 26px"] .cut-mute { width: 22px; height: 20px; }
+.cut-lane.drop-target { outline: 2px dashed var(--fd-gold); outline-offset: -2px; }
+.app.film-ui .film-dark .cut-editor .cut-lane-tools .cut-mute { width: 22px; height: 22px; }
+.cut-lane-pick small { margin-left: 2px; }
+/* #166 part C: a sound tied to a clip shows a small gold link mark, and its panel can tie or untie it. */
+.cut-tie { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--fd-gold); box-shadow: 0 0 0 2px rgb(0 0 0 / 45%); vertical-align: 1px; }
+.cut-tie-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 8px; }
+.cut-tie-row .hint { margin: 0; }
+.cut-stems { margin: 4px 0 8px; }
+.cut-stems .hint { margin: 4px 0 0; }
+.app.film-ui .film-dark .cut-editor .cut-stems-choice { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; margin: 4px 0 8px; height: auto; min-height: 0; }
+.app.film-ui .film-dark .cut-editor .cut-stems-choice input { width: 16px; height: 16px; min-height: 0; margin: 2px 0 0; padding: 0; flex: none; }
+/* Multi-track (#270): a locked track shows a lock and its items can't be dragged; a hidden picture track is dimmed. */
+.cut-lane-pick svg { align-self: center; flex: none; }
+.cut-lane-name.hidden .cut-lane-pick { opacity: .55; font-style: italic; }
+.cut-lane.locked .cut-item { cursor: not-allowed; }
+.cut-lane.locked { background-image: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--fd-line) 50%, transparent) 8px 9px); }
+.cut-lane.hidden .cut-item { opacity: .45; }
+.cut-add-track { display: flex; gap: 4px; padding: 6px 6px 8px; flex-wrap: wrap; }
+.app.film-ui .film-dark .cut-editor .cut-add-track button { height: 24px; min-height: 0; padding: 0 8px; font-size: 12px; color: var(--fd-dim); background: transparent; border: 1px dashed var(--fd-line); border-radius: 6px; }
+.app.film-ui .film-dark .cut-editor .cut-add-track button:hover, .app.film-ui .film-dark .cut-editor .cut-add-track button:focus-visible { color: var(--fd-text); border-color: var(--fd-gold); }
+.cut-track-fields { display: grid; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--fd-line); }
+.cut-track-fields button { justify-self: start; }
+/* #270 part 2: a track's height handle along the bottom of its name. */
+.cut-lane-names .cut-lane-name { position: relative; }
+.cut-lane-resize { position: absolute; left: 0; right: 0; bottom: -3px; height: 6px; cursor: row-resize; z-index: 2; touch-action: none; }
+.cut-lane-resize:hover, .cut-lane-resize:focus-visible { background: color-mix(in srgb, var(--fd-gold) 55%, transparent); outline: none; }
+/* The track's lock, hide, solo and mute show when the pointer or the keyboard is on the track name, or when they are
+   on, so a row of tracks reads as names (#270 part 2). A screen without hover shows them all. */
+@media (hover: hover) {
+  .cut-lane-tools .cut-mute:not([aria-pressed=true]) { opacity: 0; transition: opacity .12s; }
+  .cut-lane-name:hover .cut-lane-tools .cut-mute, .cut-lane-name:focus-within .cut-lane-tools .cut-mute, .cut-lane-name.chosen .cut-lane-tools .cut-mute { opacity: 1; }
+}
+.app.film-ui:is(.light,.dark) .film-dark .cut-editor .cut-zoom input[type=number] { height: 26px; min-height: 0; padding: 0 6px; }
+.cut-zoom { min-height: 30px; }
+/* #299: the House style and Font lists show each choice in its own font (customizable select, Chromium 135+). The
+   closed box keeps the inspector's look and shows only the name; the open list shows the name and what it is for. */
+.app.film-ui .film-dark .cut-editor select.cut-rich-pick, .app.film-ui .film-dark .cut-editor select.cut-rich-pick::picker(select) { appearance: base-select; }
+.app.film-ui .film-dark .cut-editor .cut-inspect select.cut-rich-pick { display: flex; align-items: center; overflow: hidden; }
+.app.film-ui .film-dark .cut-editor select.cut-rich-pick > button, .app.film-ui .film-dark .cut-editor select.cut-rich-pick > button:hover { all: unset; display: flex; align-items: center; min-width: 0; flex: 1; overflow: hidden; }
+.cut-rich-pick::picker-icon { display: none; }
+.cut-rich-pick selectedcontent { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.cut-rich-pick selectedcontent .cut-pick-words { display: none; }
+.cut-rich-pick::picker(select) { background: var(--fd-panel); color: var(--fd-text); border: 1px solid var(--fd-line); border-radius: 8px; padding: 4px; max-height: min(60vh, 460px); min-width: anchor-size(width); max-width: min(420px, 92vw); box-shadow: 0 12px 28px rgb(0 0 0 / .35); }
+.cut-rich-pick optgroup { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fd-dim); padding: 6px 8px 2px; }
+.app.film-ui .film-dark .cut-editor .cut-rich-pick option { background: transparent; display: block; padding: 7px 10px 7px 26px; border-radius: 6px; color: var(--fd-text); font-size: 13px; letter-spacing: normal; text-transform: none; font-weight: 400; cursor: pointer; position: relative; }
+.cut-rich-pick option::checkmark { position: absolute; left: 8px; top: 8px; color: var(--fd-gold); }
+.app.film-ui .film-dark .cut-editor .cut-rich-pick option:hover, .app.film-ui .film-dark .cut-editor .cut-rich-pick option:focus-visible { background: var(--fd-raised); outline: none; }
+.app.film-ui .film-dark .cut-editor .cut-rich-pick option:checked { background: color-mix(in srgb, var(--fd-gold) 22%, transparent); box-shadow: inset 3px 0 0 var(--fd-gold); }
+.cut-rich-pick .cut-pick-name { font-size: 17px; line-height: 1.25; }
+.cut-rich-pick selectedcontent .cut-pick-name { font-size: 14px; }
+.cut-rich-pick .cut-pick-words { display: block; color: var(--fd-dim); font-size: 12px; font-family: system-ui, sans-serif; margin-top: 1px; }
+.cut-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* #301: the animation drawing's progress with its Stop button */
+.movie-message.cut-drawing { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.movie-message.cut-drawing button { flex: none; }
+/* 21 Nov 2026, the timeline look Naveen picked from two screenshots, in Studio's own colours: soft dividers, rounded clips,
+   the track number above each track's name, the BPM by the ruler and the time on the playhead. What plays at the playhead
+   is lit: a sound under it is a pale card tinted by what its track holds, its wave darker where it has been heard; the
+   video clip under it has a white ring. Other sounds are dimmed. Gold stays the colour of what is selected. */
+.cut-editor { --cut-music: #6c8ee6; --cut-songs: #9a82e6; --cut-voice: #e2a54a; --cut-effects: #e2709f; --cut-ambience: #4fb3c4;
+  --cut-sound-base: #e6e9ef; --cut-sound-ink: #1b2230; --cut-sound-dim: #262d38; --cut-sound-dim-ink: #d3d8e1; --cut-playhead: #f2f4f8; --cut-playhead-ink: #11151c; --cut-playhead-edge: #11151c; --cut-gold-text: var(--fd-gold); }
+.app.light .cut-editor { --cut-sound-base: #ffffff; --cut-sound-dim: #d9dee6; --cut-sound-dim-ink: #364152; --cut-playhead: #1c293c; --cut-playhead-ink: #ffffff; --cut-playhead-edge: #ffffff; --cut-gold-text: var(--art-accent, #8a5a00); }
+.app.light .cut-editor .cut-flash:not(.ok),
+.app.light .cut-editor .cut-rate,
+.app.light .cut-editor .cut-sound-fields output,
+.app.light .cut-editor .cut-presets em,
+.app.light .cut-editor .cut-thumb-error,
+.app.light .cut-editor .cut-lane-pick small,
+.app.light.film-ui .film-dark .cut-editor .cut-transport button.on,
+.app.light.film-ui .film-dark .cut-editor .cut-transport button[aria-pressed=true] { color: var(--cut-gold-text); }
+.app.light.film-ui .film-dark .cut-editor .cut-transport button.on,
+.app.light.film-ui .film-dark .cut-editor .cut-transport button[aria-pressed=true] { border-color: var(--cut-gold-text); }
+.cut-lane, .cut-lane-names .cut-lane-name, .cut-ruler, .cut-ruler-gap { border-bottom-color: color-mix(in oklab, var(--fd-line) 70%, transparent); }
+.cut-item { border-radius: 8px; border-color: rgb(255 255 255 / 22%); }
+.cut-item.video { background: #26384c; }
+.app.light .cut-item.video { background: #3b5672; border-color: rgb(0 0 0 / 18%); }
+.cut-item.video .cut-item-label { border-radius: 6px; background: rgb(10 14 20 / 62%); font-weight: 600; }
+.cut-item.video.live::after { content: ""; position: absolute; inset: 0; border: 2px solid #fff; border-radius: inherit; pointer-events: none; z-index: 1; }
+.cut-item.video.live .cut-item-label { background: #fff; color: #11151c; }
+.cut-item.video.live .cut-item-label b { color: #7a5200; }
+/* Sound clips: dimmed, tinted a little by what the track holds; lit as a pale card while the playhead is over them. */
+.cut-item.sound { --cut-tint: var(--cut-music); container-type: size; align-items: flex-start; background: color-mix(in oklab, var(--cut-tint) 14%, var(--cut-sound-dim)); border-color: color-mix(in oklab, var(--cut-tint) 35%, var(--cut-sound-dim)); color: var(--cut-sound-dim-ink); }
+.cut-item.sound.role-songs { --cut-tint: var(--cut-songs); }
+.cut-item.sound.role-voice { --cut-tint: var(--cut-voice); }
+.cut-item.sound.role-effects { --cut-tint: var(--cut-effects); }
+.cut-item.sound.role-ambience { --cut-tint: var(--cut-ambience); }
+.cut-item.sound .cut-wave path { stroke: color-mix(in oklab, var(--cut-sound-dim-ink) 40%, transparent); }
+.cut-item.sound .cut-item-label { background: none; padding: 1px 4px; font-weight: 600; color: inherit; }
+.cut-item.sound .cut-item-label b { color: var(--fd-gold); }
+.cut-item.sound.words .cut-item-label { font-weight: 500; }
+.cut-item.sound.live { background: color-mix(in oklab, var(--cut-tint) 20%, var(--cut-sound-base)); border-color: color-mix(in oklab, var(--cut-tint) 65%, var(--cut-sound-base)); color: var(--cut-sound-ink); }
+.app.light .cut-item.sound:not(.live) { background: color-mix(in oklab, var(--cut-tint) 7%, var(--cut-sound-dim)); border-color: color-mix(in oklab, var(--cut-tint) 22%, var(--cut-sound-dim)); }
+.app.light .cut-item.sound.live { background: color-mix(in oklab, var(--cut-tint) 16%, var(--cut-sound-base)); }
+.cut-item.sound.live .cut-wave path { stroke: rgb(27 34 48 / 28%); }
+.cut-item.sound.live .cut-wave path.played { stroke: rgb(27 34 48 / 72%); }
+.cut-item.sound.live .cut-item-label b { color: #7a5200; }
+.cut-item.sound.live .cut-edge:hover { background: rgb(0 0 0 / 18%); }
+.cut-item.sound.live .cut-tie { box-shadow: 0 0 0 2px rgb(255 255 255 / 70%); }
+/* The name sits on top and the wave under it, as on a mixing desk; a short clip (stacked sounds) keeps the wave behind. */
+.cut-item.sound .cut-wave { inset: auto 0 2px; height: calc(100% - 19px); }
+@container (max-height: 26px) { .cut-item.sound .cut-wave { inset: 2px 0; height: calc(100% - 4px); } }
+.cut-item.title, .cut-item.caption, .cut-item.overlay { border-radius: 8px; }
+/* Track headers: the number small above the name; a short track keeps them on one line. */
+.cut-track-name { display: inline-flex; flex-direction: column; align-items: flex-start; min-width: 0; line-height: 1.15; }
+.cut-track-name .cut-lane-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.app.film-ui .film-dark .cut-editor .cut-lane-pick .cut-lane-title { font-size: 12.5px; font-weight: 600; color: var(--fd-text); }
+.app.film-ui .film-dark .cut-editor .cut-lane-pick .cut-lane-tag { margin: 0; font-size: 10px; font-weight: 600; letter-spacing: .04em; color: var(--fd-dim); font-variant-numeric: tabular-nums; }
+.cut-lane-name.short .cut-track-name { flex-direction: row; align-items: baseline; gap: 5px; }
+.app.film-ui .film-dark .cut-editor .cut-lane-pick { align-items: center; }
+/* The BPM at the left of the ruler, above the track names. */
+.cut-ruler-gap { display: flex; align-items: center; justify-content: flex-end; padding: 0 10px; box-sizing: border-box; }
+.cut-ruler-bpm { font-size: 11px; font-weight: 600; color: var(--fd-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The playhead's time in a bubble on the ruler; at the very start it sits right of the line so it is not cut off. */
+/* An edge of the opposite colour keeps the line seen over the lit clip it crosses. */
+.cut-playhead { background: var(--cut-playhead); box-shadow: 0 0 0 1px var(--cut-playhead-edge); }
+.cut-playhead-time { position: absolute; top: 2px; left: 1px; transform: translateX(-50%); padding: 1px 6px; border-radius: 9px; background: var(--cut-playhead); color: var(--cut-playhead-ink); font-size: 11px; font-weight: 700; line-height: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 1px 3px rgb(0 0 0 / 35%); }
+.cut-playhead.at-start .cut-playhead-time { transform: none; left: 0; }
+/* Stage 1 (0.6.288): Per-clip colour grading & .cube LUT inspector controls + timeline badge. */
+.cut-grade-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #38bdf8); box-shadow: 0 0 0 1.5px rgb(0 0 0 / 55%); vertical-align: 1px; }
+.cut-item.video.live .cut-grade-dot { box-shadow: 0 0 0 1.5px rgb(17 21 28 / 35%); }
+.cut-grade-fields { gap: 8px; }
+.cut-grade-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 12px; }
+.cut-grade-fields output, .cut-ramp-fields output { color: var(--fd-text); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.cut-grade-fields input[type="range"], .cut-ramp-fields input[type="range"] { width: 100%; margin: 0; }
+.cut-grade-wide { grid-column: 1 / -1; }
+.cut-look-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.app.film-ui .film-dark .cut-editor .cut-look-btn { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: 6px; height: auto; min-height: 28px; padding: 4px 7px; margin: 0; border-radius: 6px; border: 1px solid var(--fd-line); background: var(--fd-raised); color: var(--fd-text); font-size: 11.5px; font-weight: 500; text-align: left; justify-content: stretch; }
+.app.film-ui .film-dark .cut-editor .cut-look-btn:hover { border-color: color-mix(in srgb, var(--fd-gold) 65%, var(--fd-line)); }
+.app.film-ui .film-dark .cut-editor .cut-look-btn.active,
+.app.film-ui .film-dark .cut-editor .cut-look-btn[aria-checked="true"] { border-color: var(--fd-gold); background: color-mix(in srgb, var(--fd-gold) 15%, var(--fd-raised)); color: var(--fd-text); font-weight: 600; }
+.app.light.film-ui .film-dark .cut-editor .cut-look-btn { background: var(--fd-raised); color: var(--fd-text); border-color: var(--fd-line); }
+.app.light.film-ui .film-dark .cut-editor .cut-look-btn.active,
+.app.light.film-ui .film-dark .cut-editor .cut-look-btn[aria-checked="true"] { border-color: var(--fd-gold); background: color-mix(in srgb, var(--fd-gold) 16%, var(--fd-panel)); color: var(--fd-text); }
+.cut-look-swatch { display: block; width: 22px; height: 16px; border-radius: 4px; border: 1px solid rgb(255 255 255 / 22%); flex: none; }
+.app.light .cut-look-swatch { border-color: rgb(0 0 0 / 18%); }
+.cut-look-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cut-lut-box { display: grid; gap: 6px; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--fd-line) 70%, transparent); }
+.cut-lut-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.app.film-ui .film-dark .cut-editor .cut-lut-row button { flex: 1 1 auto; height: 30px; min-height: 0; padding: 0 8px; font-size: 12px; justify-content: center; margin: 0; }
+.cut-lut-name { display: block; padding: 3px 8px; border-radius: 5px; background: var(--fd-raised); border: 1px solid var(--fd-line); color: var(--fd-text); font-size: 11.5px; font-family: 'JetBrains Mono Medium', ui-monospace, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Stage 2 (0.6.289): Smooth keyframed speed ramp curve editor & timeline badge. */
+.cut-ramp-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 2px; transform: rotate(45deg); background: #38bdf8; box-shadow: 0 0 0 1.5px rgb(0 0 0 / 55%); vertical-align: 1px; }
+.cut-item.video.live .cut-ramp-dot { box-shadow: 0 0 0 1.5px rgb(17 21 28 / 35%); }
+.cut-ramp-fields { gap: 8px; }
+.cut-ramp-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.app.film-ui .film-dark .cut-editor .cut-ramp-chip { height: auto; min-height: 28px; padding: 4px 6px; margin: 0; border-radius: 6px; border: 1px solid var(--fd-line); background: var(--fd-raised); color: var(--fd-text); font-size: 11px; font-weight: 500; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app.film-ui .film-dark .cut-editor .cut-ramp-chip:hover { border-color: color-mix(in srgb, var(--fd-gold) 65%, var(--fd-line)); }
+.app.film-ui .film-dark .cut-editor .cut-ramp-chip.active,
+.app.film-ui .film-dark .cut-editor .cut-ramp-chip[aria-checked="true"] { border-color: var(--fd-gold); background: color-mix(in srgb, var(--fd-gold) 15%, var(--fd-raised)); color: var(--fd-text); font-weight: 600; }
+.app.light.film-ui .film-dark .cut-editor .cut-ramp-chip { background: var(--fd-raised); color: var(--fd-text); border-color: var(--fd-line); }
+.app.light.film-ui .film-dark .cut-editor .cut-ramp-chip.active,
+.app.light.film-ui .film-dark .cut-editor .cut-ramp-chip[aria-checked="true"] { border-color: var(--fd-gold); background: color-mix(in srgb, var(--fd-gold) 16%, var(--fd-panel)); color: var(--fd-text); }
+.cut-ramp-graph-wrap { display: grid; gap: 4px; }
+.cut-ramp-svg { width: 100%; height: 92px; display: block; border-radius: 6px; border: 1px solid var(--fd-line); background: var(--fd-bg); touch-action: none; user-select: none; }
+.cut-ramp-grid { stroke: color-mix(in srgb, var(--fd-line) 75%, transparent); stroke-width: 1; }
+.cut-ramp-ref { stroke: color-mix(in srgb, var(--fd-dim) 55%, transparent); stroke-width: 1; stroke-dasharray: 3 3; }
+.cut-ramp-axis { fill: var(--fd-dim); font-size: 8.5px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.cut-ramp-area { fill: color-mix(in srgb, var(--fd-gold) 18%, transparent); pointer-events: none; }
+.cut-ramp-line { fill: none; stroke: var(--fd-gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.cut-ramp-handle { fill: var(--fd-panel); stroke: var(--fd-gold); stroke-width: 2; cursor: grab; }
+.cut-ramp-handle:hover, .cut-ramp-handle:focus-visible { fill: var(--fd-gold); outline: none; }
+.cut-ramp-handle.selected { fill: var(--fd-gold); stroke: #fff; stroke-width: 1.75; }
+.app.light .cut-ramp-handle.selected { stroke: #0f172a; }
+.cut-ramp-summary { margin: 0; font-size: 11.5px; color: var(--fd-dim); font-variant-numeric: tabular-nums; }
+/* Stage 3 (0.6.290): Searchable Footage Bin in the left media drawer. */
+.cut-footage-search { display: grid; gap: 6px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--fd-line); }
+.cut-search-bar { display: flex; align-items: center; gap: 5px; height: 30px; padding: 0 7px; border-radius: 6px; border: 1px solid var(--fd-line); background: var(--fd-bg); color: var(--fd-dim); }
+.cut-search-bar:focus-within { border-color: var(--fd-gold); color: var(--fd-text); }
+.cut-search-bar svg { flex: none; }
+.app.film-ui .film-dark .cut-editor .cut-search-bar input[type="search"] { flex: 1; min-width: 0; height: 100%; min-height: 0; padding: 0; margin: 0; border: 0; background: transparent; color: var(--fd-text); font-size: 12px; outline: none; box-shadow: none; }
+.cut-search-bar input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.app.film-ui .film-dark .cut-editor .cut-search-clear { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 4px; background: transparent; color: var(--fd-dim); justify-content: center; flex: none; }
+.app.film-ui .film-dark .cut-editor .cut-search-clear:hover { background: var(--fd-raised); color: var(--fd-text); }
+.cut-search-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.app.film-ui .film-dark .cut-editor .cut-search-pill { height: 24px; min-height: 0; padding: 0 4px; margin: 0; border-radius: 5px; border: 1px solid var(--fd-line); background: var(--fd-raised); color: var(--fd-dim); font-size: 11px; font-weight: 500; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app.film-ui .film-dark .cut-editor .cut-search-pill:hover { color: var(--fd-text); border-color: color-mix(in srgb, var(--fd-gold) 65%, var(--fd-line)); }
+.app.film-ui .film-dark .cut-editor .cut-search-pill.active,
+.app.film-ui .film-dark .cut-editor .cut-search-pill[aria-checked="true"] { border-color: var(--fd-gold); background: color-mix(in srgb, var(--fd-gold) 15%, var(--fd-raised)); color: var(--fd-text); font-weight: 600; }
+.app.light.film-ui .film-dark .cut-editor .cut-search-pill.active,
+.app.light.film-ui .film-dark .cut-editor .cut-search-pill[aria-checked="true"] { border-color: var(--fd-gold); background: color-mix(in srgb, var(--fd-gold) 16%, var(--fd-panel)); color: var(--fd-text); }
+.cut-search-results { display: grid; gap: 6px; }
+.cut-search-meta { font-size: 11px; color: var(--fd-dim); font-variant-numeric: tabular-nums; }
+.cut-search-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cut-search-hit { display: grid; gap: 4px; padding: 6px 7px; border-radius: 6px; border: 1px solid var(--fd-line); background: var(--fd-raised); }
+.cut-search-hit-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
+.cut-hit-badge { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; border: 1px solid transparent; }
+.cut-hit-badge[data-kind="dialogue"] { background: color-mix(in srgb, #e2a54a 20%, transparent); color: #f6c978; border-color: color-mix(in srgb, #e2a54a 45%, transparent); }
+.cut-hit-badge[data-kind="visual"] { background: color-mix(in srgb, #38bdf8 18%, transparent); color: #7dd3fc; border-color: color-mix(in srgb, #38bdf8 42%, transparent); }
+.cut-hit-badge[data-kind="note"] { background: color-mix(in srgb, #a78bfa 18%, transparent); color: #c4b5fd; border-color: color-mix(in srgb, #a78bfa 42%, transparent); }
+.app.light .cut-hit-badge[data-kind="dialogue"] { background: color-mix(in srgb, #b45309 12%, transparent); color: #92400e; border-color: color-mix(in srgb, #b45309 32%, transparent); }
+.app.light .cut-hit-badge[data-kind="visual"] { background: color-mix(in srgb, #0369a1 12%, transparent); color: #075985; border-color: color-mix(in srgb, #0369a1 32%, transparent); }
+.app.light .cut-hit-badge[data-kind="note"] { background: color-mix(in srgb, #6d28d9 12%, transparent); color: #5b21b6; border-color: color-mix(in srgb, #6d28d9 32%, transparent); }
+.cut-hit-time { font-size: 10.5px; color: var(--fd-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cut-search-hit-title { display: flex; align-items: baseline; gap: 5px; min-width: 0; font-size: 12px; font-weight: 600; color: var(--fd-text); }
+.cut-search-hit-title b { color: var(--cut-gold-text); flex: none; font-variant-numeric: tabular-nums; }
+.cut-search-hit-title span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cut-search-hit-snippet { margin: 0; font-size: 11.5px; line-height: 1.35; color: var(--fd-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+.cut-search-hit-snippet mark { background: color-mix(in srgb, var(--fd-gold) 30%, transparent); color: var(--fd-text); padding: 0 2px; border-radius: 3px; font-weight: 600; }
+.app.light .cut-search-hit-snippet mark { background: color-mix(in srgb, var(--fd-gold) 32%, transparent); color: #111827; }
+.cut-search-hit-actions { display: flex; gap: 4px; margin-top: 2px; }
+.app.film-ui .film-dark .cut-editor .cut-hit-btn { flex: 1 1 0; min-width: 0; height: 24px; min-height: 0; padding: 0 6px; margin: 0; gap: 3px; border-radius: 5px; font-size: 11px; justify-content: center; white-space: nowrap; }
+/* Wave 2 (0.6.291): Opt-in Hybrid speech & picture retiming card + timeline speed pill. */
+.cut-speed-pill { display: inline-flex; align-items: center; margin-right: 5px; padding: 0 4px; border-radius: 4px; background: color-mix(in srgb, var(--fd-gold) 24%, transparent); color: var(--fd-gold); font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cut-item.sound.live .cut-speed-pill, .cut-item.video.live .cut-speed-pill { background: rgb(17 21 28 / 14%); color: #7a5200; }
+.cut-hybrid-box { display: grid; gap: 6px; margin-top: 6px; padding: 8px; border-radius: 6px; border: 1px solid var(--fd-line); background: var(--fd-raised); }
+.cut-hybrid-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cut-hybrid-title { font-size: 12px; font-weight: 600; color: var(--fd-text); }
+.cut-hybrid-badge { padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; background: color-mix(in srgb, var(--fd-gold) 18%, transparent); color: var(--cut-gold-text); border: 1px solid color-mix(in srgb, var(--fd-gold) 45%, transparent); }
+.cut-hybrid-badge.fitted { background: color-mix(in srgb, #22c55e 18%, transparent); color: #4ade80; border-color: color-mix(in srgb, #22c55e 45%, transparent); }
+.app.light .cut-hybrid-badge.fitted { background: color-mix(in srgb, #15803d 12%, transparent); color: #166534; border-color: color-mix(in srgb, #15803d 32%, transparent); }
+.cut-hybrid-metrics { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11.5px; color: var(--fd-dim); font-variant-numeric: tabular-nums; }
+.cut-hybrid-metrics b { color: var(--fd-text); }
+.cut-hybrid-box .hint { margin: 0; font-size: 11px; }
+@media (forced-colors: active) { .cut-playhead, .cut-playhead-time { background: Highlight; color: HighlightText; } .cut-item.sound { border-color: CanvasText; } }
+/* Circle-on-frame visual review pins (final-phase-lite MIT UX pattern) */
+.cut-screen.pin-mode { cursor: crosshair; }
+.cut-pin-overlay { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+.cut-pin-overlay.drawing { pointer-events: auto; touch-action: none; }
+.cut-pin-shape ellipse, ellipse.cut-pin-shape { fill: rgb(230 184 76 / 10%); stroke: var(--fd-gold, #e6b84c); stroke-width: 6; vector-effect: non-scaling-stroke; }
+.cut-pin-shape.resolved ellipse { stroke: var(--ao-ok, #3ec282); fill: rgb(62 194 130 / 10%); stroke-dasharray: 8 6; }
+.cut-pin-shape.active ellipse { stroke-width: 8; }
+ellipse.cut-pin-shape.draft { stroke-dasharray: 8 5; }
+.cut-pin-stroke { fill: none; stroke: var(--fd-gold, #e6b84c); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cut-pin-hint { font-size: 12px; color: var(--fd-gold, #e6b84c); padding: 4px 10px; border-radius: 6px; background: var(--fd-panel); border: 1px solid color-mix(in srgb, var(--fd-gold) 45%, var(--fd-line)); }
+.cut-pin-composer { width: min(560px, 100%); display: grid; gap: 6px; padding: 8px 10px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--fd-gold) 55%, var(--fd-line)); background: var(--fd-panel); }
+.cut-pin-composer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+.cut-pin-coords { font-variant-numeric: tabular-nums; color: var(--fd-dim); font-size: 11.5px; white-space: nowrap; }
+.cut-pin-composer-row { display: flex; gap: 6px; align-items: center; }
+.cut-pin-composer-row input { flex: 1; min-width: 0; }
+.cut-pin-shot-sync { font-size: 12px; color: var(--fd-dim); }
+.app.film-ui .film-dark .cut-editor .cut-ruler-pin { position: absolute; bottom: 0; width: 10px; height: 10px; min-height: 0; min-width: 0; padding: 0; margin-left: -5px; border-radius: 50%; border: 1.5px solid var(--fd-bg); background: var(--fd-gold, #e6b84c); cursor: pointer; z-index: 3; }
+.app.film-ui .film-dark .cut-editor .cut-ruler-pin.resolved { background: var(--ao-ok, #3ec282); }
+.app.film-ui .film-dark .cut-editor .cut-ruler-pin:focus-visible { outline: 2px solid var(--fd-gold); outline-offset: 2px; }
+.cut-pins-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.cut-pin-item { display: flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--fd-line); background: var(--fd-raised); }
+.cut-pin-item.active { border-color: var(--fd-gold); }
+.cut-pin-item.resolved { opacity: .68; }
+.app.film-ui .film-dark .cut-editor .cut-pin-jump { flex: 1; min-width: 0; height: auto; min-height: 26px; padding: 2px 4px; border: 0; background: transparent; color: var(--fd-text); display: flex; align-items: baseline; gap: 6px; text-align: left; justify-content: flex-start; }
+.cut-pin-jump b { font-size: 11px; color: var(--fd-gold); font-variant-numeric: tabular-nums; flex: none; white-space: nowrap; }
+.cut-pin-jump span { font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cut-pin-actions { display: flex; gap: 3px; flex: none; }
+.app.film-ui .film-dark .cut-editor .cut-pin-actions button { width: 24px; height: 24px; min-height: 0; min-width: 0; padding: 0; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .cut-pin-composer, .cut-pin-hint { transition: none; } }
+}

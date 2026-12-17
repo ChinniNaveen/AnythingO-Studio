@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sketch Motion Overlay Demo (anime.js + Rough.js + window.seek)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="./__studio-libs/anime.min.js"></script>
+<script src="./__studio-libs/rough.js"></script>
+<script src="./__studio-libs/motion-kit.js"></script>
+<script>
+  // Deterministic transparent overlay ready for AnythingO Studio cut_add_animation & shorts-kit.
+  window.DUR = 6.0;
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const rc = MotionKit.createRough(canvas, 1337);
+
+  // State animated purely by anime.js timeline.seek(t * 1000) — zero timers, zero rAF.
+  const st = {
+    cardAlpha: 0,
+    cardY: 60,
+    underline: 0,
+    badgeScale: 0.7,
+    badgeAlpha: 0,
+    outAlpha: 1,
+  };
+
+  const tl = MotionKit.createSeekTimeline([
+    { targets: st, cardAlpha: 1, cardY: 0, duration: 0.55, offset: 0.25, easing: 'easeOutExpo' },
+    { targets: st, underline: 1, duration: 0.55, offset: 0.65, easing: 'easeOutQuad' },
+    { targets: st, badgeScale: 1, badgeAlpha: 1, duration: 0.45, offset: 1.25, easing: 'easeOutBack' },
+    { targets: st, outAlpha: 0, duration: 0.45, offset: 5.35, easing: 'easeInQuad' },
+  ]);
+
+  window.seek = function (t) {
+    tl.at(t);
+    ctx.clearRect(0, 0, 1080, 1920);
+    const alpha = st.cardAlpha * st.outAlpha;
+    if (alpha <= 0.001) return;
+
+    // Optional 6 fps cel-animation boil (deterministic integer step, never random)
+    const boilSeed = 100 + Math.floor(Math.max(0, t) * 6);
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(0, st.cardY);
+
+    // Hand-drawn card frame via Rough.js (fixed seed = deterministic)
+    rc.rectangle(110, 1280, 860, 290, {
+      seed: boilSeed,
+      fill: 'rgba(15, 19, 30, 0.86)',
+      fillStyle: 'solid',
+      stroke: '#f4c95d',
+      strokeWidth: 3.5,
+      roughness: 1.4,
+    });
+
+    // Headline + deterministic sketch underline reveal
+    ctx.fillStyle = '#f5f6fa';
+    ctx.font = '700 58px Inter, system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('3 HOOKS · 1 DATA FILE', 165, 1385);
+
+    MotionKit.withRevealClip(ctx, 160, 1420, 760, 40, st.underline, function () {
+      rc.line(165, 1438, 865, 1435, {
+        seed: 77,
+        stroke: '#ff7a59',
+        strokeWidth: 5,
+        roughness: 1.6,
+      });
+    });
+
+    // Sub-copy
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '500 36px "JetBrains Mono", monospace';
+    ctx.fillText('OFFLINE · DETERMINISTIC · MIT', 165, 1495);
+
+    // Two-edge spring highlight pill at top
+    const pill = MotionKit.twoEdgeRect(t, 1.3, 120, 220, 560, 380);
+    rc.rectangle(pill.x, 1205, pill.w, 56, {
+      seed: 91,
+      fill: 'rgba(244, 201, 93, 0.92)',
+      fillStyle: 'solid',
+      stroke: '#111827',
+      strokeWidth: 2.5,
+      roughness: 1.1,
+    });
+
+    // Sketch badge pop-in
+    if (st.badgeAlpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = alpha * st.badgeAlpha;
+      ctx.translate(905, 1320);
+      ctx.scale(st.badgeScale, st.badgeScale);
+      rc.circle(0, 0, 108, {
+        seed: 55,
+        fill: '#2fc46b',
+        fillStyle: 'solid',
+        stroke: '#0f172a',
+        strokeWidth: 3,
+        roughness: 1.3,
+      });
+      ctx.fillStyle = '#0b1220';
+      ctx.font = '800 34px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('LIVE', 0, 2);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  };
+
+  window.READY = true;
+  window.seek(0);
+</script>
+</body>
+</html>

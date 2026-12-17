@@ -1,0 +1,83 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "Prompt to picture",
+  "nodes": [
+    {
+      "id": "idea",
+      "position": {
+        "x": 0,
+        "y": 80
+      },
+      "data": {
+        "stepType": "input",
+        "title": "Describe the picture",
+        "execution": {
+          "action": "text",
+          "text": "A lighthouse on a cliff at dusk, warm light in the window, painterly style."
+        }
+      }
+    },
+    {
+      "id": "draw",
+      "position": {
+        "x": 280,
+        "y": 80
+      },
+      "data": {
+        "stepType": "image",
+        "title": "Make the picture",
+        "description": "Runs offline as a demo. Pick a Generator (ComfyUI, Replicate or OpenAI images) to make a real picture.",
+        "execution": {
+          "action": "demo",
+          "text": "{{input}}"
+        }
+      }
+    },
+    {
+      "id": "check",
+      "position": {
+        "x": 560,
+        "y": 80
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Do you like it?",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "position": {
+        "x": 840,
+        "y": 80
+      },
+      "data": {
+        "stepType": "output",
+        "title": "Final picture",
+        "execution": {
+          "action": "output"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "idea-draw",
+      "source": "idea",
+      "target": "draw"
+    },
+    {
+      "id": "draw-check",
+      "source": "draw",
+      "target": "check"
+    },
+    {
+      "id": "check-save",
+      "source": "check",
+      "target": "save"
+    }
+  ]
+}

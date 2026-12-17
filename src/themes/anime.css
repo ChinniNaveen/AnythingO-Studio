@@ -1,0 +1,360 @@
+@import './artistic-common.css';
+
+@layer themes {
+
+/* ==========================================================================
+   13. STYLE 3: ANIME SKY (data-style="anime")
+       Dark = Twilight Comet Sky + Cel Outlines | Light = Day Cumulus Sky + Ink Cel
+   ========================================================================== */
+.app.film-ui[data-style="anime"] {
+  --art-bg: #121436;
+  --art-line: rgb(168 186 255 / 0.44);
+  --art-line-strong: rgb(255 138 184 / 0.68);
+  --art-panel: linear-gradient(160deg, rgb(32 34 78 / 0.90), rgb(22 21 54 / 0.95));
+  --art-panel-solid: #1b1d47;
+  --art-raised: #26285e;
+  --art-hover: #303272;
+  --art-input-bg: #131438;
+  --art-header-bg: linear-gradient(90deg, rgb(18 19 48 / 0.96), rgb(34 25 68 / 0.96), rgb(20 26 58 / 0.96));
+  --art-subheader-bg: rgb(20 21 52 / 0.88);
+  --art-sidebar-bg: linear-gradient(180deg, rgb(24 25 60 / 0.96), rgb(18 17 44 / 0.98));
+  --art-pill-bg: rgb(16 17 42 / 0.90);
+  --art-canvas-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 860' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='comet' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='75%25' stop-color='%23a8ecff' stop-opacity='0.55'/%3E%3Cstop offset='100%25' stop-color='%23fff8d6' stop-opacity='0.95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='%23fff6e8'%3E%3Ccircle cx='82' cy='64' r='1.4' opacity='0.8'/%3E%3Ccircle cx='194' cy='112' r='1' opacity='0.55'/%3E%3Ccircle cx='318' cy='48' r='1.7' opacity='0.85'/%3E%3Ccircle cx='462' cy='96' r='1.1' opacity='0.5'/%3E%3Ccircle cx='612' cy='58' r='1.5' opacity='0.75'/%3E%3Ccircle cx='784' cy='84' r='1.2' opacity='0.6'/%3E%3Ccircle cx='946' cy='46' r='1.8' opacity='0.85'/%3E%3Ccircle cx='1120' cy='78' r='1.1' opacity='0.55'/%3E%3Ccircle cx='1284' cy='52' r='1.5' opacity='0.75'/%3E%3Ccircle cx='1340' cy='148' r='1.2' opacity='0.6'/%3E%3Ccircle cx='64' cy='240' r='1.1' opacity='0.45'/%3E%3Ccircle cx='1318' cy='312' r='1.3' opacity='0.5'/%3E%3Ccircle cx='112' cy='520' r='1.2' opacity='0.4'/%3E%3Ccircle cx='286' cy='610' r='1' opacity='0.35'/%3E%3Ccircle cx='540' cy='690' r='1.3' opacity='0.38'/%3E%3Ccircle cx='860' cy='640' r='1.1' opacity='0.35'/%3E%3Ccircle cx='1180' cy='580' r='1.4' opacity='0.42'/%3E%3Cpath d='M1046 86 l2.4 7.2 7.2 2.4 -7.2 2.4 -2.4 7.2 -2.4 -7.2 -7.2 -2.4 7.2 -2.4 z' opacity='0.92'/%3E%3Cpath d='M224 72 l1.8 5.4 5.4 1.8 -5.4 1.8 -1.8 5.4 -1.8 -5.4 -5.4 -1.8 5.4 -1.8 z' opacity='0.78'/%3E%3Cpath d='M1236 226 l1.6 4.8 4.8 1.6 -4.8 1.6 -1.6 4.8 -1.6 -4.8 -4.8 -1.6 4.8 -1.6 z' opacity='0.68'/%3E%3Cpath d='M138 660 l1.8 5.4 5.4 1.8 -5.4 1.8 -1.8 5.4 -1.8 -5.4 -5.4 -1.8 5.4 -1.8 z' opacity='0.52'/%3E%3Cline x1='1090' y1='42' x2='1245' y2='138' stroke='url(%23comet)' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='1245' cy='138' r='2.8' fill='%23fffbe6' opacity='0.95'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat,
+    radial-gradient(620px 360px at 84% 88%, rgb(255 128 114 / 0.36), transparent 62%),
+    radial-gradient(760px 440px at 18% 82%, rgb(255 110 176 / 0.26), transparent 64%),
+    radial-gradient(680px 380px at 78% 18%, rgb(72 198 255 / 0.24), transparent 62%),
+    linear-gradient(175deg, #0d1033 0%, #1d184b 44%, #3c2159 76%, #692e5e 100%);
+  --art-cut-bg: linear-gradient(175deg, #101230 0%, #1d1642 100%);
+  --art-crash-backdrop: rgb(13 16 51 / 0.90);
+  --art-text: #fdfaff;
+  --art-dim: #c3c8ec;
+  --art-accent: #ff7eb6;
+  --art-accent-wash: rgb(255 126 182 / 0.18);
+  --art-accent-ink: #16091e;
+  --art-border-width: 2px;
+  --art-radius: 14px;
+  --art-card-shadow: 5px 5px 0 rgb(10 7 26 / 0.80), inset 0 2px 0 rgb(255 255 255 / 0.14);
+  --art-primary-bg: linear-gradient(135deg, #ff74ad 0%, #ff9966 100%);
+  --art-primary-hover: linear-gradient(135deg, #ff8cbd 0%, #ffad80 100%);
+  --art-primary-ink: #16091e;
+  --art-primary-border: #ffe4f0;
+  --art-primary-shadow: 3px 3px 0 #100820;
+  --art-display-font: 'AnimeDisplay', 'Inter', sans-serif;
+  --art-display-weight: 800;
+  --art-display-tracking: -0.025em;
+  --art-display-shadow: 0 3px 0 rgb(12 8 30 / 0.65);
+  --art-kicker-font: inherit;
+
+  --fu-bg: var(--art-bg);
+  --fu-canvas: #131438;
+  --fu-panel: #191a3f;
+  --fu-sidebar: #191a3f;
+  --fu-card: #222354;
+  --fu-button: #222354;
+  --fu-button-hover: #2d2e6a;
+  --fu-line: var(--art-line);
+  --fu-text: var(--art-text);
+  --fu-dim: var(--art-dim);
+  --fu-gold: var(--art-accent);
+}
+
+.app.film-ui[data-style="anime"] .film-dark {
+  --fd-bg: var(--art-bg);
+  --fd-panel: var(--art-panel-solid);
+  --fd-raised: var(--art-raised);
+  --fd-line: var(--art-line);
+  --fd-text: var(--art-text);
+  --fd-dim: var(--art-dim);
+  --fd-gold: var(--art-accent);
+}
+
+.app.film-ui[data-style="anime"] .chat-panel {
+  --ch-bg: #191a3f;
+  --ch-card: #222354;
+  --ch-line: var(--art-line);
+  --ch-text: var(--art-text);
+  --ch-muted: var(--art-dim);
+  --ch-gold: var(--art-accent);
+}
+
+.app.film-ui[data-style="anime"] .scene-studio.ss2.dark {
+  --ss-bg: #121436;
+  --ss-panel: #1b1d47;
+  --ss-raised: #26285e;
+  --ss-line: var(--art-line);
+  --ss-text: var(--art-text);
+  --ss-dim: var(--art-dim);
+  --ss-gold: var(--art-accent);
+  --ss-gold-wash: var(--art-accent-wash);
+}
+
+.app.film-ui[data-style="anime"] .about-page .about-card {
+  --ab-bg: #1b1d47;
+  --ab-card: #232559;
+  --ab-card-2: #2b2d6b;
+  --ab-line: var(--art-line);
+  --ab-soft: #2b2d6b;
+  --ab-text: var(--art-text);
+  --ab-dim: var(--art-dim);
+  --ab-gold: var(--art-accent);
+  --ab-gold-text: #ff9ec9;
+  background: var(--ab-bg);
+  border: 2px solid var(--art-line);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui[data-style="anime"] > header.app-shell-header {
+  border-bottom: 2px solid rgb(134 150 255 / 0.35);
+}
+
+.app.film-ui[data-style="anime"] .workspace-tabs {
+  border: 1.5px solid rgb(165 180 252 / 0.32);
+}
+
+.app.film-ui[data-style="anime"] .workspace-tab.active {
+  background: linear-gradient(135deg, #ff7eb6 0%, #9b8cff 100%);
+  color: #1a0d16;
+  font-weight: 700;
+  border: 1.5px solid #ffd4e8;
+  box-shadow: 2px 2px 0 #120926;
+}
+
+.app.film-ui[data-style="anime"] .workspace-tab.active .line-icon,
+.app.film-ui[data-style="anime"] .workspace-tab.active svg {
+  color: #1a0d16;
+}
+
+.app.film-ui[data-style="anime"] .start-v2 h1 {
+  font-size: clamp(32px, 4vw, 42px);
+}
+
+.app.film-ui[data-style="anime"] .start-v2 h1 em {
+  font-style: normal;
+  background: linear-gradient(95deg, #ffe27a 0%, #ff7eb6 50%, #6ee7ff 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgb(18 9 38 / 0.85));
+}
+
+.app.film-ui[data-style="anime"] .sound-studio .music-hero {
+  background: linear-gradient(120deg, rgb(255 116 173 / 0.24), rgb(82 182 255 / 0.22), rgb(28 28 68 / 0.90));
+  border: 2px solid rgb(255 156 202 / 0.55);
+  border-left: 6px solid #ff74ad;
+  box-shadow: 5px 5px 0 rgb(10 7 26 / 0.80), inset 0 2px 0 rgb(255 255 255 / 0.16);
+}
+
+.app.film-ui.film-ui[data-style="anime"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="anime"] .film-dark button.primary.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="anime"] .scene-studio.ss2 button.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="anime"] .run-btn:not(:disabled),
+.app.film-ui.film-ui[data-style="anime"] .simple-view .simple-make:not(:disabled):not(.stop) {
+  background: var(--art-primary-bg);
+  color: var(--art-primary-ink);
+  font-weight: 700;
+  border: 2px solid var(--art-primary-border);
+  box-shadow: var(--art-primary-shadow);
+}
+
+.app.film-ui.film-ui[data-style="anime"] button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="anime"] .film-dark button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="anime"] .scene-studio.ss2 button.primary:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="anime"] .run-btn:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="anime"] .simple-view .simple-make:hover:not(:disabled):not(.stop) {
+  background: var(--art-primary-hover);
+}
+
+body:has(.app.dark[data-style="anime"]) .flows-picklist-menu {
+  background: #1b1d47;
+  color: #fdfaff;
+  border: 2px solid rgb(168 186 255 / 0.44);
+  box-shadow: 5px 5px 0 rgb(10 7 26 / 0.80);
+}
+body:has(.app.dark[data-style="anime"]) .flows-picklist-item[data-highlighted] {
+  background: #2f3170;
+  color: #ffffff;
+}
+body:has(.app.dark[data-style="anime"]) .flows-picklist-item[data-state=checked] {
+  background: rgb(255 126 182 / 0.22);
+  color: #ffd4e8;
+}
+
+/* STYLE 3 LIGHT: Day Cumulus Sky + Crisp Ink Cel Outlines */
+.app.film-ui.light[data-style="anime"] {
+  --art-bg: #eaf5ff;
+  --art-line: #222e54;
+  --art-line-strong: #18203c;
+  --art-panel: rgb(255 254 252 / 0.94);
+  --art-panel-solid: #fffefc;
+  --art-raised: #e8f3ff;
+  --art-hover: #d8ebff;
+  --art-input-bg: #ffffff;
+  --art-header-bg: rgb(246 251 255 / 0.96);
+  --art-subheader-bg: rgb(250 253 255 / 0.92);
+  --art-sidebar-bg: rgb(247 251 255 / 0.96);
+  --art-pill-bg: rgb(218 237 255 / 0.90);
+  --art-canvas-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 420' preserveAspectRatio='none'%3E%3Cpath d='M0 280 Q110 180 230 240 Q340 130 500 220 Q650 145 810 245 Q960 120 1140 215 Q1280 155 1400 225 L1400 420 L0 420 Z' fill='%23b5ddff' opacity='0.55'/%3E%3Cpath d='M0 320 Q140 230 290 285 Q460 190 650 280 Q840 195 1030 275 Q1220 205 1400 270 L1400 420 L0 420 Z' fill='%23ffffff' opacity='0.88'/%3E%3Cpath d='M0 365 Q200 315 390 350 Q620 295 850 352 Q1120 300 1400 345 L1400 420 L0 420 Z' fill='%23fff8f4' opacity='0.96'/%3E%3C/svg%3E") bottom / 100% 340px no-repeat,
+    radial-gradient(640px 360px at 88% 14%, rgb(255 190 212 / 0.40), transparent 62%),
+    radial-gradient(560px 320px at 12% 16%, rgb(255 230 146 / 0.34), transparent 60%),
+    linear-gradient(180deg, #9dd7ff 0%, #d4eeff 46%, #f8fbff 80%, #fff7f0 100%);
+  --art-cut-bg: #eaf4ff;
+  --art-crash-backdrop: rgb(234 245 255 / 0.94);
+  --art-text: #18203c;
+  --art-dim: #404e74;
+  --art-accent: #c4275f;
+  --art-accent-wash: rgb(196 39 95 / 0.13);
+  --art-accent-ink: #ffffff;
+  --art-border-width: 2px;
+  --art-card-shadow: 4px 4px 0 rgb(34 46 84 / 0.22);
+  --art-primary-bg: linear-gradient(135deg, #be255b 0%, #b53c12 100%);
+  --art-primary-hover: linear-gradient(135deg, #cb2b63 0%, #c44519 100%);
+  --art-primary-ink: #ffffff;
+  --art-primary-border: #18203c;
+  --art-primary-shadow: 3px 3px 0 #18203c;
+  --art-display-shadow: none;
+
+  --fu-bg: #eef7ff;
+  --fu-canvas: #e4f2ff;
+  --fu-panel: #ffffff;
+  --fu-sidebar: #f4f9ff;
+  --fu-card: #ffffff;
+  --fu-button: #ffffff;
+  --fu-button-hover: #e8f3ff;
+  --fu-line: rgb(28 38 74 / 0.28);
+  --fu-text: var(--art-text);
+  --fu-dim: var(--art-dim);
+  --fu-gold: var(--art-accent);
+  color: var(--art-text);
+}
+
+.app.film-ui.light[data-style="anime"] .film-dark {
+  --fd-bg: var(--art-bg);
+  --fd-panel: var(--art-panel-solid);
+  --fd-raised: var(--art-raised);
+  --fd-line: rgb(34 46 84 / 0.34);
+  --fd-text: var(--art-text);
+  --fd-dim: var(--art-dim);
+  --fd-gold: var(--art-accent);
+  color-scheme: light;
+}
+
+.app.film-ui.light[data-style="anime"] .chat-panel {
+  --ch-bg: #f4f9ff;
+  --ch-card: #ffffff;
+  --ch-line: rgb(28 38 74 / 0.26);
+  --ch-text: var(--art-text);
+  --ch-muted: var(--art-dim);
+  --ch-gold: var(--art-accent);
+}
+
+.app.film-ui.light[data-style="anime"] .scene-studio.ss2 {
+  --ss-bg: #eaf5ff;
+  --ss-panel: #ffffff;
+  --ss-raised: #e8f3ff;
+  --ss-line: rgb(28 38 74 / 0.26);
+  --ss-text: var(--art-text);
+  --ss-dim: var(--art-dim);
+  --ss-gold: var(--art-accent);
+  --ss-gold-wash: var(--art-accent-wash);
+}
+
+.app.film-ui.light[data-style="anime"] .about-page .about-card {
+  --ab-bg: #fffefc;
+  --ab-card: #ffffff;
+  --ab-card-2: #edf6ff;
+  --ab-line: rgb(34 46 84 / 0.32);
+  --ab-soft: #e4f1ff;
+  --ab-text: var(--art-text);
+  --ab-dim: var(--art-dim);
+  --ab-gold: var(--art-accent);
+  --ab-gold-text: #b82559;
+  background: var(--ab-bg);
+  border: 2px solid #222e54;
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui.light[data-style="anime"] > header.app-shell-header {
+  border-bottom: 2px solid rgb(28 38 74 / 0.24);
+}
+
+.app.film-ui.light[data-style="anime"] .workspace-tabs {
+  border: 1.5px solid rgb(28 38 74 / 0.26);
+}
+
+.app.film-ui.light[data-style="anime"] .workspace-tab {
+  color: #36456c;
+}
+
+.app.film-ui.light[data-style="anime"] .workspace-tab.active {
+  background: linear-gradient(135deg, #1767c4 0%, #4754d6 100%);
+  color: #ffffff;
+  border: 1.5px solid #18203c;
+  box-shadow: 2px 2px 0 #18203c;
+}
+
+.app.film-ui.light[data-style="anime"] .workspace-tab.active .line-icon,
+.app.film-ui.light[data-style="anime"] .workspace-tab.active svg {
+  color: #ffffff;
+}
+
+.app.film-ui.light[data-style="anime"] .start-v2 h1 em {
+  background: linear-gradient(95deg, #d6336c 0%, #e86238 50%, #2589f5 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+  filter: none;
+}
+
+.app.film-ui.light[data-style="anime"] .sound-studio .music-hero {
+  background: linear-gradient(120deg, rgb(255 210 228 / 0.55), rgb(198 232 255 / 0.55), rgb(255 254 252 / 0.95));
+  border: 2px solid #222e54;
+  border-left: 6px solid #d6336c;
+  color: var(--art-text);
+  box-shadow: 4px 4px 0 rgb(34 46 84 / 0.22);
+}
+
+.app.film-ui.film-ui.light[data-style="anime"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="anime"] .film-dark button.primary.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="anime"] .scene-studio.ss2 button.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="anime"] .run-btn:not(:disabled),
+.app.film-ui.film-ui.light[data-style="anime"] .simple-view .simple-make:not(:disabled):not(.stop) {
+  background: var(--art-primary-bg);
+  color: var(--art-primary-ink);
+  border: 2px solid var(--art-primary-border);
+  box-shadow: var(--art-primary-shadow);
+}
+
+.app.film-ui.film-ui.light[data-style="anime"] button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="anime"] .film-dark button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="anime"] .scene-studio.ss2 button.primary:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="anime"] .run-btn:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="anime"] .simple-view .simple-make:hover:not(:disabled):not(.stop) {
+  background: var(--art-primary-hover);
+}
+
+body:has(.app.light[data-style="anime"]) .flows-picklist-menu {
+  background: #fffefc;
+  color: #18203c;
+  border: 2px solid #222e54;
+  box-shadow: 4px 4px 0 rgb(34 46 84 / 0.22);
+}
+body:has(.app.light[data-style="anime"]) .flows-picklist-item {
+  color: #18203c;
+}
+body:has(.app.light[data-style="anime"]) .flows-picklist-item[data-highlighted] {
+  background: #e4f2ff;
+  color: #18203c;
+}
+body:has(.app.light[data-style="anime"]) .flows-picklist-item[data-state=checked] {
+  background: rgb(214 51 108 / 0.14);
+  color: #b82559;
+}
+
+
+
+.app.film-ui[data-style="anime"] .scene-studio.ss2 :is(.ss-prop-tile-btn, .ss-pose-card, .ss-light-chip, .ss-cam-preset-chip, .ss-poly-card) {
+  border-width: 1.5px;
+  border-radius: 10px;
+}
+
+}

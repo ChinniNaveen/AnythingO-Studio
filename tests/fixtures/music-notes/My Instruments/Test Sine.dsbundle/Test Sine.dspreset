@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DecentSampler minVersion="1.0">
+  <!-- 1 // a comment ------------ with double hyphens, as hand-made presets have -->
+  <groups attack="0.01" release="0.3" volume="-3dB">
+    <group>
+      <sample path="Samples/sine_60.wav" rootNote="60" loNote="48" hiNote="65" loVel="1" hiVel="127" loopEnabled="true" loopStart="2000" loopEnd="10000" />
+      <sample path="Samples/sine_72.wav" rootNote="C5" loNote="66" hiNote="84" tuning="0.1" />
+      <sample path="Samples/sine_72.wav" rootNote="72" loNote="66" hiNote="84" seqPosition="2" />
+      <sample path="Samples/sine_60.wav" rootNote="60" loNote="48" hiNote="84" trigger="release" />
+      <sample path="../../outside.wav" rootNote="60" />
+    </group>
+  </groups>
+</DecentSampler>

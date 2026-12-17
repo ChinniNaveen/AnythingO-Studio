@@ -1,0 +1,375 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "Film scene — shot cards to rough cut (automatic checks)",
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 0,
+        "y": 220
+      },
+      "data": {
+        "stepType": "start",
+        "title": "Start",
+        "description": "Uses the film pipeline included with Flows. Everything else comes from the film project.",
+        "execution": {
+          "variables": [
+            {
+              "name": "app",
+              "value": "@anythingoflow-film"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "which",
+      "position": {
+        "x": 260,
+        "y": 220
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "Which project and scene?",
+        "description": "A film project is a folder with project.json, 01-story\\bible.json and 01-story\\shots\\scene-NN\\*.md shot cards.",
+        "execution": {
+          "prompt": "Choose the film project and the scene to make.",
+          "fields": [
+            {
+              "name": "project_file",
+              "label": "Project file (project.json)",
+              "type": "text",
+              "options": "",
+              "value": ""
+            },
+            {
+              "name": "scene",
+              "label": "Scene number",
+              "type": "text",
+              "options": "",
+              "value": ""
+            },
+            {
+              "name": "flash_before",
+              "label": "Flash cut before shot number (0 = none)",
+              "type": "number",
+              "options": "",
+              "value": "0"
+            },
+            {
+              "name": "soundtrack",
+              "label": "Soundtrack file (optional)",
+              "type": "text",
+              "options": "",
+              "value": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "plan",
+      "position": {
+        "x": 520,
+        "y": 220
+      },
+      "data": {
+        "stepType": "script",
+        "title": "Read shot cards",
+        "description": "Turns each shot card into prompts using the film bible (characters, places, look, things to avoid).",
+        "execution": {
+          "action": "run",
+          "command": "anythingoflow-node",
+          "cwd": "{{vars.app}}",
+          "timeout": 300,
+          "args": "{{vars.app}}\\scripts\\film.mjs\nplan\n--project\n{{vars.project_file}}\n--scene\n{{vars.scene}}"
+        }
+      }
+    },
+    {
+      "id": "loop",
+      "position": {
+        "x": 780,
+        "y": 220
+      },
+      "data": {
+        "stepType": "loop",
+        "title": "For each shot",
+        "description": "Runs the steps below once per shot card, in order.",
+        "execution": {
+          "collection": "{{input}}"
+        }
+      }
+    },
+    {
+      "id": "still",
+      "position": {
+        "x": 1040,
+        "y": 60
+      },
+      "data": {
+        "stepType": "image",
+        "title": "Stills + check 1",
+        "description": "FLUX.2 makes the start still (and the end still if positions change). A local vision model checks people, props, place and things to avoid, and picks the best; it retries with new seeds, then flags the shot.",
+        "execution": {
+          "action": "run",
+          "command": "anythingoflow-node",
+          "cwd": "{{vars.app}}",
+          "timeout": 7200,
+          "args": "{{vars.app}}\\scripts\\film.mjs\nstill\n--project\n{{vars.project_file}}\n--scene\n{{vars.scene}}\n--plan\n{{item}}"
+        }
+      }
+    },
+    {
+      "id": "ask",
+      "position": {
+        "x": 1300,
+        "y": 60
+      },
+      "data": {
+        "stepType": "decision",
+        "title": "Pick by hand?",
+        "description": "Only when project.json sets review.stills to ask.",
+        "execution": {
+          "outcomes": [
+            {
+              "id": "ask",
+              "label": "Ask me",
+              "left": "{{input}}",
+              "op": "contains",
+              "right": "ASK "
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pick",
+      "position": {
+        "x": 1300,
+        "y": -120
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "Pick the still",
+        "description": "Look at the variants sheet named in the step before.",
+        "execution": {
+          "prompt": "Which still for {{item.number}} {{item.title}}? (see {{input}})",
+          "fields": [
+            {
+              "name": "take",
+              "label": "Still number",
+              "type": "choice",
+              "options": "1,2,3,4",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "use",
+      "position": {
+        "x": 1560,
+        "y": -120
+      },
+      "data": {
+        "stepType": "image",
+        "title": "Use the picked still",
+        "description": "",
+        "execution": {
+          "action": "run",
+          "command": "anythingoflow-node",
+          "cwd": "{{vars.app}}",
+          "timeout": 300,
+          "args": "{{vars.app}}\\scripts\\film.mjs\npick\n--project\n{{vars.project_file}}\n--scene\n{{vars.scene}}\n--plan\n{{item}}\n--take\n{{vars.take}}"
+        }
+      }
+    },
+    {
+      "id": "motion",
+      "position": {
+        "x": 1560,
+        "y": 60
+      },
+      "data": {
+        "stepType": "script",
+        "title": "Motion prompt (local LLM)",
+        "description": "Rewrites ACTION, EMOTION and FACIAL EXPRESSION as visible motion; adds nothing. Dialogue and voice stay out.",
+        "execution": {
+          "action": "run",
+          "command": "anythingoflow-node",
+          "cwd": "{{vars.app}}",
+          "timeout": 600,
+          "args": "{{vars.app}}\\scripts\\film.mjs\nmotion\n--project\n{{vars.project_file}}\n--scene\n{{vars.scene}}\n--plan\n{{item}}"
+        }
+      }
+    },
+    {
+      "id": "render",
+      "position": {
+        "x": 1560,
+        "y": 300
+      },
+      "data": {
+        "stepType": "video",
+        "title": "Video takes + check 2",
+        "description": "Wan 2.2 renders the takes (to the end still when there is one), upscales and smooths them; the vision model checks start, middle and end frames and keeps the best take.",
+        "execution": {
+          "action": "run",
+          "command": "anythingoflow-node",
+          "cwd": "{{vars.app}}",
+          "timeout": 14400,
+          "args": "{{vars.app}}\\scripts\\film.mjs\nrender\n--project\n{{vars.project_file}}\n--scene\n{{vars.scene}}\n--plan\n{{item}}"
+        }
+      }
+    },
+    {
+      "id": "state",
+      "position": {
+        "x": 1300,
+        "y": 300
+      },
+      "data": {
+        "stepType": "custom",
+        "title": "Update scene state",
+        "description": "Records where everyone ended and what they hold, and keeps the last frame for a shot that CONTINUES FROM this one.",
+        "execution": {
+          "action": "run",
+          "command": "anythingoflow-node",
+          "cwd": "{{vars.app}}",
+          "timeout": 300,
+          "args": "{{vars.app}}\\scripts\\film.mjs\nstate\n--project\n{{vars.project_file}}\n--scene\n{{vars.scene}}\n--plan\n{{item}}"
+        }
+      }
+    },
+    {
+      "id": "join",
+      "position": {
+        "x": 780,
+        "y": 480
+      },
+      "data": {
+        "stepType": "custom",
+        "title": "Scene rough cut",
+        "description": "Joins the chosen clips. Optionally adds one soundtrack file; dialogue, music and effects should already be mixed in that file.",
+        "execution": {
+          "action": "run",
+          "command": "anythingoflow-node",
+          "cwd": "{{vars.app}}",
+          "timeout": 1800,
+          "args": "{{vars.app}}\\scripts\\film.mjs\njoin\n--project\n{{vars.project_file}}\n--scene\n{{vars.scene}}\n--flash-before\n{{vars.flash_before}}\n--audio\n{{vars.soundtrack}}"
+        }
+      }
+    },
+    {
+      "id": "done",
+      "position": {
+        "x": 1040,
+        "y": 480
+      },
+      "data": {
+        "stepType": "output",
+        "title": "Rough cut",
+        "description": "",
+        "execution": {
+          "action": "output"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "position": {
+        "x": 1300,
+        "y": 480
+      },
+      "data": {
+        "stepType": "end",
+        "title": "End"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-out-which",
+      "source": "start",
+      "target": "which"
+    },
+    {
+      "id": "which-out-plan",
+      "source": "which",
+      "target": "plan"
+    },
+    {
+      "id": "plan-out-loop",
+      "source": "plan",
+      "target": "loop"
+    },
+    {
+      "id": "loop-each-still",
+      "source": "loop",
+      "target": "still",
+      "sourceHandle": "each"
+    },
+    {
+      "id": "still-out-ask",
+      "source": "still",
+      "target": "ask"
+    },
+    {
+      "id": "ask-ask-pick",
+      "source": "ask",
+      "target": "pick",
+      "sourceHandle": "ask"
+    },
+    {
+      "id": "pick-out-use",
+      "source": "pick",
+      "target": "use"
+    },
+    {
+      "id": "use-out-motion",
+      "source": "use",
+      "target": "motion"
+    },
+    {
+      "id": "ask-default-motion",
+      "source": "ask",
+      "target": "motion",
+      "sourceHandle": "default"
+    },
+    {
+      "id": "motion-out-render",
+      "source": "motion",
+      "target": "render"
+    },
+    {
+      "id": "render-out-state",
+      "source": "render",
+      "target": "state"
+    },
+    {
+      "id": "state-out-loop",
+      "source": "state",
+      "target": "loop",
+      "targetHandle": "next"
+    },
+    {
+      "id": "loop-done-join",
+      "source": "loop",
+      "target": "join",
+      "sourceHandle": "done"
+    },
+    {
+      "id": "join-out-done",
+      "source": "join",
+      "target": "done"
+    },
+    {
+      "id": "done-out-end",
+      "source": "done",
+      "target": "end"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+@import './artistic-common.css';
+
+@layer themes {
+
+/* ==========================================================================
+   15. STYLE 5: SUNSET GOUACHE (data-style="sunset")
+       Dark = Warm Espresso-Plum, Saffron & Vermilion | Light = Apricot Rose Paper
+   ========================================================================== */
+.app.film-ui[data-style="sunset"] {
+  --art-bg: #170d12;
+  --art-line: rgb(255 190 142 / 0.20);
+  --art-line-strong: rgb(255 190 142 / 0.38);
+  --art-panel: linear-gradient(155deg, rgb(44 25 34 / 0.86), rgb(26 15 22 / 0.92));
+  --art-panel-solid: #24141c;
+  --art-raised: #321c27;
+  --art-hover: #402432;
+  --art-input-bg: #1a0f15;
+  --art-header-bg: linear-gradient(90deg, rgb(22 12 18 / 0.96), rgb(34 18 25 / 0.96), rgb(22 12 18 / 0.96));
+  --art-subheader-bg: rgb(28 16 22 / 0.86);
+  --art-sidebar-bg: linear-gradient(180deg, rgb(32 18 25 / 0.96), rgb(22 12 18 / 0.98));
+  --art-pill-bg: rgb(26 14 20 / 0.90);
+  --art-canvas-bg:
+    radial-gradient(680px 380px at 18% 12%, rgb(247 136 68 / 0.26), transparent 62%),
+    radial-gradient(740px 440px at 84% 20%, rgb(196 58 108 / 0.26), transparent 64%),
+    radial-gradient(640px 380px at 50% 90%, rgb(138 66 168 / 0.22), transparent 65%),
+    linear-gradient(160deg, #160c11 0%, #211119 52%, #150e1d 100%);
+  --art-cut-bg: linear-gradient(160deg, #160c11 0%, #201219 100%);
+  --art-crash-backdrop: rgb(22 12 17 / 0.92);
+  --art-text: #fdf4ee;
+  --art-dim: #d4b4ae;
+  --art-accent: #f7a654;
+  --art-accent-wash: rgb(247 166 84 / 0.16);
+  --art-accent-ink: #1f0a0c;
+  --art-border-width: 1px;
+  --art-radius: 14px;
+  --art-card-shadow: 0 14px 34px rgb(10 3 7 / 0.44), inset 0 1px 0 rgb(255 220 194 / 0.12);
+  --art-primary-bg: linear-gradient(135deg, #ffd17a 0%, #f7824a 55%, #d9486e 100%);
+  --art-primary-hover: linear-gradient(135deg, #ffde9e 0%, #ff935e 55%, #e6597e 100%);
+  --art-primary-ink: #1f0a0c;
+  --art-primary-border: #ffd894;
+  --art-primary-shadow: 0 6px 22px rgb(247 130 74 / 0.34);
+  --art-display-font: 'AtelierSerif', Georgia, serif;
+  --art-display-weight: 700;
+  --art-display-tracking: -0.015em;
+  --art-display-shadow: none;
+  --art-kicker-font: inherit;
+
+  --fu-bg: var(--art-bg);
+  --fu-canvas: #1a0f15;
+  --fu-panel: #22131b;
+  --fu-sidebar: #1d1017;
+  --fu-card: #2c1822;
+  --fu-button: #2c1822;
+  --fu-button-hover: #3b212e;
+  --fu-line: var(--art-line);
+  --fu-text: var(--art-text);
+  --fu-dim: var(--art-dim);
+  --fu-gold: var(--art-accent);
+}
+
+.app.film-ui[data-style="sunset"] .film-dark {
+  --fd-bg: var(--art-bg);
+  --fd-panel: var(--art-panel-solid);
+  --fd-raised: var(--art-raised);
+  --fd-line: var(--art-line);
+  --fd-text: var(--art-text);
+  --fd-dim: var(--art-dim);
+  --fd-gold: var(--art-accent);
+}
+
+.app.film-ui[data-style="sunset"] .chat-panel {
+  --ch-bg: #1e1118;
+  --ch-card: #2c1822;
+  --ch-line: var(--art-line);
+  --ch-text: var(--art-text);
+  --ch-muted: var(--art-dim);
+  --ch-gold: var(--art-accent);
+}
+
+.app.film-ui[data-style="sunset"] .scene-studio.ss2.dark {
+  --ss-bg: #170d12;
+  --ss-panel: #24141c;
+  --ss-raised: #321c27;
+  --ss-line: var(--art-line);
+  --ss-text: var(--art-text);
+  --ss-dim: var(--art-dim);
+  --ss-gold: var(--art-accent);
+  --ss-gold-wash: var(--art-accent-wash);
+}
+
+.app.film-ui[data-style="sunset"] .about-page .about-card {
+  --ab-bg: #24141c;
+  --ab-card: #2d1923;
+  --ab-card-2: #381f2c;
+  --ab-line: var(--art-line);
+  --ab-soft: #381f2c;
+  --ab-text: var(--art-text);
+  --ab-dim: var(--art-dim);
+  --ab-gold: var(--art-accent);
+  --ab-gold-text: #ffd18c;
+  background: var(--ab-bg);
+  border-color: var(--art-line-strong);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui[data-style="sunset"]::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)' opacity='0.055'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+
+.app.film-ui[data-style="sunset"] .workspace-tab.active {
+  background: linear-gradient(155deg, rgb(58 32 44 / 0.95), rgb(38 20 29 / 0.96));
+  border: 1px solid var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui[data-style="sunset"] .start-v2 h1 {
+  font-size: clamp(32px, 4.1vw, 43px);
+}
+
+.app.film-ui[data-style="sunset"] .start-v2 h1 em {
+  font-style: italic;
+  background: linear-gradient(95deg, #ffd280 0%, #ff7b54 55%, #f45b84 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.app.film-ui[data-style="sunset"] .sound-studio .music-hero {
+  background: linear-gradient(125deg, rgb(247 136 68 / 0.22), rgb(196 58 108 / 0.18), rgb(32 19 26 / 0.84));
+  border: 1px solid var(--art-line-strong);
+  border-left: 4px solid #ff8c5a;
+}
+
+.app.film-ui.film-ui[data-style="sunset"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="sunset"] .film-dark button.primary.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="sunset"] .scene-studio.ss2 button.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="sunset"] .run-btn:not(:disabled),
+.app.film-ui.film-ui[data-style="sunset"] .simple-view .simple-make:not(:disabled):not(.stop) {
+  background: var(--art-primary-bg);
+  color: var(--art-primary-ink);
+  border-color: var(--art-primary-border);
+  box-shadow: var(--art-primary-shadow);
+}
+
+.app.film-ui.film-ui[data-style="sunset"] button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="sunset"] .film-dark button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="sunset"] .scene-studio.ss2 button.primary:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="sunset"] .run-btn:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="sunset"] .simple-view .simple-make:hover:not(:disabled):not(.stop) {
+  background: var(--art-primary-hover);
+}
+
+body:has(.app.dark[data-style="sunset"]) .flows-picklist-menu {
+  background: #24141c;
+  color: #fdf4ee;
+  border-color: rgb(255 190 142 / 0.36);
+}
+body:has(.app.dark[data-style="sunset"]) .flows-picklist-item[data-highlighted] {
+  background: #3a212e;
+  color: #fdf4ee;
+}
+body:has(.app.dark[data-style="sunset"]) .flows-picklist-item[data-state=checked] {
+  background: rgb(247 166 84 / 0.18);
+  color: #ffd18c;
+}
+
+/* STYLE 5 LIGHT: Warm Apricot & Rose Gouache Paper */
+.app.film-ui.light[data-style="sunset"] {
+  --art-bg: #fdf5ee;
+  --art-line: rgb(164 94 78 / 0.24);
+  --art-line-strong: rgb(164 94 78 / 0.44);
+  --art-panel: rgb(255 251 247 / 0.92);
+  --art-panel-solid: #fffbf7;
+  --art-raised: #f6e7dc;
+  --art-hover: #eed8ca;
+  --art-input-bg: #fffdfb;
+  --art-header-bg: rgb(253 245 238 / 0.96);
+  --art-subheader-bg: rgb(255 249 244 / 0.90);
+  --art-sidebar-bg: rgb(253 245 239 / 0.96);
+  --art-pill-bg: rgb(244 226 214 / 0.90);
+  --art-canvas-bg:
+    radial-gradient(660px 380px at 14% 12%, rgb(255 186 122 / 0.36), transparent 64%),
+    radial-gradient(720px 440px at 86% 18%, rgb(245 142 164 / 0.30), transparent 64%),
+    radial-gradient(640px 400px at 66% 86%, rgb(208 164 232 / 0.24), transparent 64%),
+    #fdf5ee;
+  --art-cut-bg: #faf0e8;
+  --art-crash-backdrop: rgb(253 245 238 / 0.94);
+  --art-text: #2a1816;
+  --art-dim: #6e4e48;
+  --art-accent: #c03d4d;
+  --art-accent-wash: rgb(192 61 77 / 0.13);
+  --art-accent-ink: #fffaf7;
+  --art-card-shadow: 0 10px 26px rgb(120 48 42 / 0.09), inset 0 1px 0 #ffffff;
+  --art-primary-bg: linear-gradient(135deg, #b33f10 0%, #9e2241 100%);
+  --art-primary-hover: linear-gradient(135deg, #bf4716 0%, #ae294a 100%);
+  --art-primary-ink: #fffaf7;
+  --art-primary-border: #9e2241;
+  --art-primary-shadow: 0 5px 18px rgb(158 34 65 / 0.24);
+
+  --fu-bg: #fdf5ee;
+  --fu-canvas: #f7eae0;
+  --fu-panel: #fffbf7;
+  --fu-sidebar: #fbf1e9;
+  --fu-card: #fffbf7;
+  --fu-button: #fffbf7;
+  --fu-button-hover: #f6e7dc;
+  --fu-line: var(--art-line);
+  --fu-text: var(--art-text);
+  --fu-dim: var(--art-dim);
+  --fu-gold: var(--art-accent);
+  color: var(--art-text);
+}
+
+.app.film-ui.light[data-style="sunset"] .film-dark {
+  --fd-bg: var(--art-bg);
+  --fd-panel: var(--art-panel-solid);
+  --fd-raised: var(--art-raised);
+  --fd-line: var(--art-line);
+  --fd-text: var(--art-text);
+  --fd-dim: var(--art-dim);
+  --fd-gold: var(--art-accent);
+  color-scheme: light;
+}
+
+.app.film-ui.light[data-style="sunset"] .chat-panel {
+  --ch-bg: #fbf1e9;
+  --ch-card: #fffbf7;
+  --ch-line: var(--art-line);
+  --ch-text: var(--art-text);
+  --ch-muted: var(--art-dim);
+  --ch-gold: var(--art-accent);
+}
+
+.app.film-ui.light[data-style="sunset"] .scene-studio.ss2 {
+  --ss-bg: #fbf1e9;
+  --ss-panel: #fffbf7;
+  --ss-raised: #f6e7dc;
+  --ss-line: var(--art-line);
+  --ss-text: var(--art-text);
+  --ss-dim: var(--art-dim);
+  --ss-gold: var(--art-accent);
+  --ss-gold-wash: var(--art-accent-wash);
+}
+
+.app.film-ui.light[data-style="sunset"] .about-page .about-card {
+  --ab-bg: #fffbf7;
+  --ab-card: #fffdfb;
+  --ab-card-2: #f8ece3;
+  --ab-line: var(--art-line);
+  --ab-soft: #f2dfd2;
+  --ab-text: var(--art-text);
+  --ab-dim: var(--art-dim);
+  --ab-gold: var(--art-accent);
+  --ab-gold-text: #a3283d;
+  background: var(--ab-bg);
+  border-color: var(--art-line-strong);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui.light[data-style="sunset"]::after {
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+}
+
+.app.film-ui.light[data-style="sunset"] .workspace-tab {
+  color: #6e4e48;
+}
+
+.app.film-ui.light[data-style="sunset"] .workspace-tab.active {
+  background: #fffdfb;
+  color: #2a1816;
+  border-color: var(--art-line);
+  box-shadow: 0 2px 8px rgb(120 45 45 / 0.12);
+}
+
+.app.film-ui.light[data-style="sunset"] .start-v2 h1 em {
+  background: linear-gradient(95deg, #d96426 0%, #c93b63 55%, #7c4ca8 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.app.film-ui.light[data-style="sunset"] .sound-studio .music-hero {
+  background: linear-gradient(125deg, rgb(255 186 122 / 0.28), rgb(245 142 164 / 0.20), rgb(255 251 247 / 0.92));
+  border: 1px solid var(--art-line);
+  border-left: 4px solid #c03d4d;
+  color: var(--art-text);
+}
+
+.app.film-ui.film-ui.light[data-style="sunset"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="sunset"] .film-dark button.primary.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="sunset"] .scene-studio.ss2 button.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="sunset"] .run-btn:not(:disabled),
+.app.film-ui.film-ui.light[data-style="sunset"] .simple-view .simple-make:not(:disabled):not(.stop) {
+  background: var(--art-primary-bg);
+  color: var(--art-primary-ink);
+  border-color: var(--art-primary-border);
+  box-shadow: var(--art-primary-shadow);
+}
+
+.app.film-ui.film-ui.light[data-style="sunset"] button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="sunset"] .film-dark button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="sunset"] .scene-studio.ss2 button.primary:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="sunset"] .run-btn:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="sunset"] .simple-view .simple-make:hover:not(:disabled):not(.stop) {
+  background: var(--art-primary-hover);
+}
+
+body:has(.app.light[data-style="sunset"]) .flows-picklist-menu {
+  background: #fffbf7;
+  color: #2a1816;
+  border-color: rgb(164 94 78 / 0.42);
+}
+body:has(.app.light[data-style="sunset"]) .flows-picklist-item {
+  color: #2a1816;
+}
+body:has(.app.light[data-style="sunset"]) .flows-picklist-item[data-highlighted] {
+  background: #f6e7dc;
+  color: #2a1816;
+}
+body:has(.app.light[data-style="sunset"]) .flows-picklist-item[data-state=checked] {
+  background: rgb(192 61 77 / 0.13);
+  color: #a3283d;
+}
+
+
+
+.app.film-ui[data-style="painterly"] .scene-studio.ss2 :is(.ss-prop-tile-btn, .ss-pose-card, .ss-light-chip, .ss-cam-preset-chip),
+.app.film-ui[data-style="sunset"] .scene-studio.ss2 :is(.ss-prop-tile-btn, .ss-pose-card, .ss-light-chip, .ss-cam-preset-chip) {
+  border-radius: 10px;
+}
+
+}

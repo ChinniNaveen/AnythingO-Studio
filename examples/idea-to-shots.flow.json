@@ -1,0 +1,156 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "Idea to shots",
+  "nodes": [
+    {
+      "id": "idea",
+      "position": {
+        "x": 0,
+        "y": 80
+      },
+      "data": {
+        "stepType": "input",
+        "title": "Your story idea",
+        "execution": {
+          "action": "text",
+          "text": ""
+        }
+      }
+    },
+    {
+      "id": "plan",
+      "position": {
+        "x": 280,
+        "y": 80
+      },
+      "data": {
+        "stepType": "script",
+        "title": "Write the plan",
+        "description": "Free, on your PC (Ollama). Turns your idea into a short plan.",
+        "execution": {
+          "action": "http",
+          "url": "http://127.0.0.1:11434/api/generate",
+          "method": "POST",
+          "body": "{\n  \"model\": \"qwen2.5:3b\",\n  \"stream\": false,\n  \"keep_alive\": 0,\n  \"prompt\": \"You are a film development writer. Turn this story idea into a short plan with these headings: Logline, Characters (name, age, look, want), Places, Story beats (6 to 10 numbered beats). Keep it plain and specific.\\n\\nIdea:\\n{{input}}\"\n}",
+          "timeout": 600,
+          "resultTemplate": "{{response.response}}"
+        }
+      }
+    },
+    {
+      "id": "check-plan",
+      "position": {
+        "x": 560,
+        "y": 80
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Check the plan",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "assets",
+      "position": {
+        "x": 840,
+        "y": 80
+      },
+      "data": {
+        "stepType": "script",
+        "title": "Character and place prompts",
+        "description": "Picture prompts to make one reference sheet per character and place, so faces and sets stay the same.",
+        "execution": {
+          "action": "http",
+          "url": "http://127.0.0.1:11434/api/generate",
+          "method": "POST",
+          "body": "{\n  \"model\": \"qwen2.5:3b\",\n  \"stream\": false,\n  \"keep_alive\": 0,\n  \"prompt\": \"From this plan, first copy the Story beats section unchanged. Then write one picture prompt per character and per place, for reference sheets. Characters: full body, neutral pose, plain background, describe face, hair, clothes and colours exactly. Places: wide establishing view, time of day, light, mood. Number them and keep each to 2 sentences.\\n\\nPlan:\\n{{input}}\"\n}",
+          "timeout": 600,
+          "resultTemplate": "{{response.response}}"
+        }
+      }
+    },
+    {
+      "id": "shots",
+      "position": {
+        "x": 1120,
+        "y": 80
+      },
+      "data": {
+        "stepType": "script",
+        "title": "Shot prompts",
+        "description": "One picture prompt and one video prompt per shot, beat by beat.",
+        "execution": {
+          "action": "http",
+          "url": "http://127.0.0.1:11434/api/generate",
+          "method": "POST",
+          "body": "{\n  \"model\": \"qwen2.5:3b\",\n  \"stream\": false,\n  \"keep_alive\": 0,\n  \"prompt\": \"From this list, write a shot list. For each story beat give 2 to 4 shots. For each shot write: Shot number, Lens (wide, medium or close-up), Picture prompt (who, where, light, mood, naming the reference sheets to use), Video prompt (what moves, camera move, 5 seconds). Keep it plain.\\n\\n{{input}}\"\n}",
+          "timeout": 600,
+          "resultTemplate": "{{response.response}}"
+        }
+      }
+    },
+    {
+      "id": "check-shots",
+      "position": {
+        "x": 1400,
+        "y": 80
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Check the shots",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "position": {
+        "x": 1680,
+        "y": 80
+      },
+      "data": {
+        "stepType": "output",
+        "title": "Shot list",
+        "execution": {
+          "action": "output"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "idea-plan",
+      "source": "idea",
+      "target": "plan"
+    },
+    {
+      "id": "plan-check-plan",
+      "source": "plan",
+      "target": "check-plan"
+    },
+    {
+      "id": "check-plan-assets",
+      "source": "check-plan",
+      "target": "assets"
+    },
+    {
+      "id": "assets-shots",
+      "source": "assets",
+      "target": "shots"
+    },
+    {
+      "id": "shots-check-shots",
+      "source": "shots",
+      "target": "check-shots"
+    },
+    {
+      "id": "check-shots-save",
+      "source": "check-shots",
+      "target": "save"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+@layer components {
+/*
+ * Wave 4 Flagship Pitch Surfaces (0.6.255):
+ *   - 4A: AnimaticPlayerModal (.w4-animatic)
+ *   - 4B: BrandKitModal (.w4-brand-kit) & MotionPresetModal (.w4-motion-presets)
+ *   - 4C: ContinuityMatrixPanel (.w4-continuity)
+ *
+ * Harmonized across all 5 Studio styles (painterly, classic, anime, pencil, sunset) in Dark & Light modes.
+ * Preserves .app.film-ui --st-bg: #0b0c10 and never uses `background:` shorthand on any selector matching `select`.
+ */
+/* Shared bounded modal geometry so 1280x720 and 1400x860 never create outer scrollbars or collide with header */
+.app.film-ui .rp-backdrop:has(.w4-modal) {
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+}
+.app.film-ui .movie-page .rp-backdrop:has(.w4-modal),
+.app.film-ui .cut-editor .rp-backdrop:has(.w4-modal) {
+  top: var(--flows-header, 54px);
+  padding: 12px 16px;
+}
+.app.film-ui .w4-modal.rp-modal {
+  max-height: calc(100vh - var(--flows-header, 56px) - 28px);
+  max-width: min(1040px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--st-panel);
+  color: var(--st-text);
+  border: 1px solid var(--st-line-strong);
+  box-shadow: var(--st-shadow);
+}
+.app.film-ui .w4-modal .rp-close {
+  color: var(--st-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  flex-shrink: 0;
+}
+.app.film-ui .w4-modal .rp-close svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.app.film-ui .w4-modal .rp-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.app.film-ui .w4-modal select,
+.app.film-ui .w4-continuity select {
+  background-color: var(--st-raised);
+  color: var(--st-text);
+  border: 1px solid var(--st-line-strong);
+  border-radius: 8px;
+}
+.app.film-ui .w4-modal select:focus-visible,
+.app.film-ui .w4-continuity select:focus-visible {
+  outline: 2px solid var(--st-gold);
+  outline-offset: 1px;
+}
+/* 4A: Animatic Player & Client Review Reel Modal */
+.app.film-ui .w4-animatic .rp-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app.film-ui .w4-animatic input[type="range"] {
+  accent-color: var(--st-gold);
+}
+.app.film-ui .w4-animatic .rp-group {
+  flex-shrink: 0;
+  background: var(--st-raised);
+  border: 1px solid var(--st-line);
+  border-radius: 12px;
+}
+/* 4B: Brand Kit Manager Modal & Editor 1280px single-row toolbar fit */
+.app.film-ui .cut-toolbar button.cut-brand-active {
+  border-color: var(--st-gold);
+  background: var(--st-gold-wash);
+}
+/* The 1280px single-row toolbar fit lives in cut-editor.css: that file loads with the Editor, after this one, so a
+   rule here of the same weight lost to its usual padding and the Export button wrapped to a second row. */
+.app.film-ui .w4-brand-kit .rp-list {
+  gap: 14px;
+}
+.app.film-ui .w4-brand-kit input[type="color"] {
+  border-radius: 6px;
+  border: 1px solid var(--st-line-strong);
+  background: var(--st-raised);
+  cursor: pointer;
+}
+@media (max-width: 860px) {
+  .app.film-ui .w4-brand-kit .rp-list,
+  .app.film-ui .w4-motion-presets .rp-list > div {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* 4B: Motion Preset Picker & Live Preview Modal */
+.app.film-ui .w4-motion-presets .w4-preset-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4px;
+  text-align: left;
+  transition: none;
+}
+.app.film-ui .w4-motion-presets .rp-tab {
+  border-radius: 999px;
+  transition: none;
+}
+.app.film-ui .w4-motion-presets .rp-tab.active {
+  background: var(--st-gold-wash);
+  border-color: var(--st-gold);
+  color: var(--st-text);
+  font-weight: 600;
+}
+.app.film-ui .w4-motion-presets canvas,
+.app.film-ui .w4-motion-presets iframe {
+  border-radius: 10px;
+}
+.app.film-ui .w4-motion-presets input[type="range"] {
+  accent-color: var(--st-gold);
+}
+/* 4C: Multi-Scene Continuity Matrix Panel */
+.app.film-ui .w4-continuity {
+  background: var(--st-panel);
+  color: var(--st-text);
+  border: 1px solid var(--st-line);
+  border-radius: 14px;
+  min-width: 0;
+}
+.app.film-ui .w4-continuity table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.app.film-ui .w4-continuity th,
+.app.film-ui .w4-continuity td {
+  border-color: var(--st-line);
+}
+.app.film-ui .w4-continuity th {
+  color: var(--st-dim);
+  font-weight: 600;
+}
+.app.film-ui .w4-continuity tr:hover td {
+  background: color-mix(in srgb, var(--st-raised) 58%, transparent);
+}
+.w4-continuity-sev {
+  margin-right: 6px;
+}
+.w4-continuity-sev.is-critical {
+  color: #fca5a5;
+}
+.w4-continuity-sev.is-warn {
+  color: #f6c453;
+}
+.app.film-ui.light .w4-continuity-sev.is-critical,
+.app.light .w4-continuity-sev.is-critical {
+  color: #b91c1c;
+}
+.app.film-ui.light .w4-continuity-sev.is-warn,
+.app.light .w4-continuity-sev.is-warn {
+  color: #8a4b00;
+}
+/* Light theme surface elevation */
+.app.film-ui.light .w4-modal.rp-modal,
+.app.film-ui.light .w4-continuity {
+  background: var(--st-panel);
+  border-color: var(--st-line);
+}
+.app.film-ui.light .w4-animatic .rp-group,
+.app.film-ui.light .w4-brand-kit .rp-group,
+.app.film-ui.light .w4-motion-presets .rp-group {
+  background: var(--st-raised);
+  border-color: var(--st-line);
+}
+.app.film-ui.light .w4-modal select,
+.app.film-ui.light .w4-continuity select {
+  background-color: var(--st-panel);
+  border-color: var(--st-line-strong);
+  color: var(--st-text);
+}
+/* Five selectable Studio artistic styles */
+.app.film-ui[data-style="painterly"] .w4-modal.rp-modal,
+.app.film-ui[data-style="painterly"] .w4-continuity {
+  border-radius: 16px;
+}
+.app.film-ui[data-style="classic"] .w4-modal.rp-modal,
+.app.film-ui[data-style="classic"] .w4-continuity {
+  border-radius: 14px;
+}
+.app.film-ui[data-style="anime"] .w4-modal.rp-modal,
+.app.film-ui[data-style="anime"] .w4-continuity {
+  border-width: 1.5px;
+  border-radius: 14px;
+}
+.app.film-ui[data-style="pencil"] .w4-modal.rp-modal,
+.app.film-ui[data-style="pencil"] .w4-continuity {
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 var(--st-line-strong);
+}
+.app.film-ui[data-style="sunset"] .w4-modal.rp-modal,
+.app.film-ui[data-style="sunset"] .w4-continuity {
+  border-radius: 16px;
+  border-color: color-mix(in srgb, var(--st-gold) 36%, var(--st-line));
+}
+}

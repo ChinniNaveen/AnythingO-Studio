@@ -1,0 +1,349 @@
+{
+  "name": "flows",
+  "productName": "AnythingO Studio",
+  "version": "0.6.297",
+  "description": "Drag-and-drop workflow builder",
+  "main": "electron/main.cjs",
+  "author": "Naveen",
+  "license": "Apache-2.0",
+  "scripts": {
+    "setup:media": "node scripts/setup-media.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:brief": "node --test --test-reporter=dot tests/*.test.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite build && node scripts/name-dev-electron.mjs && electron .",
+    "dist:win": "vite build && electron-builder --win nsis portable zip --x64",
+    "dist:installer": "vite build && electron-builder --win nsis --x64",
+    "postinstall": "node scripts/name-dev-electron.mjs"
+  },
+  "build": {
+    "appId": "com.naveen.anythingoflow",
+    "productName": "AnythingO Studio",
+    "asar": false,
+    "extraResources": [
+      {
+        "from": "integrations/agent-plugin",
+        "to": "agent-plugin"
+      },
+      {
+        "from": "src/cut-model.mjs",
+        "to": "agent-plugin/server/cut-model.mjs"
+      },
+      {
+        "from": "src/cut-color.mjs",
+        "to": "agent-plugin/server/cut-color.mjs"
+      },
+      {
+        "from": "src/cut-speed-ramp.mjs",
+        "to": "agent-plugin/server/cut-speed-ramp.mjs"
+      },
+      {
+        "from": "src/cut-footage-search.mjs",
+        "to": "agent-plugin/server/cut-footage-search.mjs"
+      },
+      {
+        "from": "src/studio-procedural-parts.mjs",
+        "to": "agent-plugin/server/studio-procedural-parts.mjs"
+      },
+      {
+        "from": "src/studio-set-templates.mjs",
+        "to": "agent-plugin/server/studio-set-templates.mjs"
+      },
+      {
+        "from": "src/studio-prop-brush.mjs",
+        "to": "agent-plugin/server/studio-prop-brush.mjs"
+      },
+      {
+        "from": "src/studio-weather.mjs",
+        "to": "agent-plugin/server/studio-weather.mjs"
+      },
+      {
+        "from": "src/studio-crowds.mjs",
+        "to": "agent-plugin/server/studio-crowds.mjs"
+      },
+      {
+        "from": "src/multilang-sync.mjs",
+        "to": "agent-plugin/server/multilang-sync.mjs"
+      },
+      {
+        "from": "src/code-short.mjs",
+        "to": "agent-plugin/server/code-short.mjs"
+      },
+      {
+        "from": "src/under-narration-score.mjs",
+        "to": "agent-plugin/server/under-narration-score.mjs"
+      },
+      {
+        "from": "src/forensic-style.mjs",
+        "to": "agent-plugin/server/forensic-style.mjs"
+      },
+      {
+        "from": "src/export-verify.mjs",
+        "to": "agent-plugin/server/export-verify.mjs"
+      },
+      {
+        "from": "src/material-registry.mjs",
+        "to": "agent-plugin/server/material-registry.mjs"
+      },
+      {
+        "from": "src/materials/material-reference.json",
+        "to": "agent-plugin/server/materials/material-reference.json"
+      },
+      {
+        "from": "tools/render_diagnostics.py",
+        "to": "tools/render_diagnostics.py"
+      },
+      {
+        "from": "electron/multilang-runner.mjs",
+        "to": "runners/multilang-runner.mjs"
+      },
+      {
+        "from": "electron/code-short-runner.mjs",
+        "to": "runners/code-short-runner.mjs"
+      },
+      {
+        "from": "electron/under-narration-runner.mjs",
+        "to": "runners/under-narration-runner.mjs"
+      },
+      {
+        "from": "electron/ipc/multilang-codeshorts.mjs",
+        "to": "runners/ipc/multilang-codeshorts.mjs"
+      },
+      {
+        "from": "node_modules/three/build/three.module.js",
+        "to": "motion-libs/three.module.js"
+      },
+      {
+        "from": "node_modules/three/build/three.core.js",
+        "to": "motion-libs/three.core.js"
+      },
+      {
+        "from": "vendor/motion-kit/anime.min.js",
+        "to": "motion-libs/anime.min.js"
+      },
+      {
+        "from": "vendor/motion-kit/rough.js",
+        "to": "motion-libs/rough.js"
+      },
+      {
+        "from": "vendor/motion-kit/motion-kit.js",
+        "to": "motion-libs/motion-kit.js"
+      },
+      {
+        "from": "vendor/motion-kit/glsl-studies-pack.js",
+        "to": "motion-libs/glsl-studies-pack.js"
+      },
+      {
+        "from": "vendor/motion-kit/LICENSES-VENDOR.md",
+        "to": "motion-libs/LICENSES-VENDOR.md"
+      },
+      {
+        "from": "pipeline",
+        "to": "film-pipeline/pipeline"
+      },
+      {
+        "from": "scripts/film.mjs",
+        "to": "film-pipeline/scripts/film.mjs"
+      },
+      {
+        "from": "src/film-project.mjs",
+        "to": "film-pipeline/src/film-project.mjs"
+      },
+      {
+        "from": "src/shot-card.mjs",
+        "to": "film-pipeline/src/shot-card.mjs"
+      },
+      {
+        "from": "src/art-bible.mjs",
+        "to": "film-pipeline/src/art-bible.mjs"
+      },
+      {
+        "from": "src/gates.mjs",
+        "to": "film-pipeline/src/gates.mjs"
+      }
+    ],
+    "files": [
+      "dist/**",
+      "electron/**",
+      "!electron/__pycache__/**",
+      "!**/*.pyc",
+      "src/film-project.mjs",
+      "src/film-audit.mjs",
+      "src/cut-model.mjs",
+      "src/cut-color.mjs",
+      "src/cut-speed-ramp.mjs",
+      "src/cut-footage-search.mjs",
+      "src/motion-check.mjs",
+      "src/cut-thumb.mjs",
+      "src/glb-info.mjs",
+      "src/prop-physics.mjs",
+      "src/scene-music.mjs",
+      "src/shot-card.mjs",
+      "src/art-bible.mjs",
+      "src/style-lock.mjs",
+      "src/continuity.mjs",
+      "src/project-brain.mjs",
+      "src/board-undo.mjs",
+      "src/film-shape.mjs",
+      "src/slow-motion.mjs",
+      "src/voice-fit.mjs",
+      "src/shot-prompt.mjs",
+      "src/frame-check.mjs",
+      "src/retry-fix.mjs",
+      "src/cast-kind.mjs",
+      "src/edit-only.mjs",
+      "src/story-stale.mjs",
+      "src/voice-gate.mjs",
+      "src/cut-visuals.mjs",
+      "src/cut-grid.mjs",
+      "src/cut-presets.mjs",
+      "src/cut-cues.mjs",
+      "src/plan-check.mjs",
+      "src/remake-list.mjs",
+      "src/character-look.mjs",
+      "src/picture-edit.mjs",
+      "src/video-graph.json",
+      "src/plugin-catalog.json",
+      "src/model-catalog.mjs",
+      "src/model-addons.mjs",
+      "src/film-plan.mjs",
+      "src/film-run.mjs",
+      "src/overnight.mjs",
+      "src/run-log.mjs",
+      "src/recipes.mjs",
+      "src/automation-reach.mjs",
+      "src/model-profiles.mjs",
+      "src/motion-sound.mjs",
+      "src/narration.mjs",
+      "src/narration-timings.mjs",
+      "src/schedule.mjs",
+      "src/youtube-queue.mjs",
+      "src/music-options.mjs",
+      "src/song-maker.mjs",
+      "src/ragas.mjs",
+      "src/cue-score.mjs",
+      "src/mix-pass.mjs",
+      "src/music-notes.mjs",
+      "src/agent.mjs",
+      "src/story-breakdown.mjs",
+      "src/actor-path.mjs",
+      "src/actor-puppet.mjs",
+      "src/camera-motion.mjs",
+      "src/camera-brief.mjs",
+      "src/studio-lighting.mjs",
+      "src/studio-art-styles.mjs",
+      "src/studio-procedural-parts.mjs",
+      "src/studio-set-templates.mjs",
+      "src/studio-prop-brush.mjs",
+      "src/studio-weather.mjs",
+      "src/studio-crowds.mjs",
+      "src/film-assets.mjs",
+      "src/walk-sync.mjs",
+      "src/online-reference-video.mjs",
+      "src/local-reference-video.mjs",
+      "src/talk-h3.mjs",
+      "src/fl2va-graph.mjs",
+      "src/shot-model.mjs",
+      "src/prompt-builder.mjs",
+      "src/comfy-reason.mjs",
+      "src/pc-check.mjs",
+      "src/film-makers.mjs",
+      "src/animatic.mjs",
+      "src/brand-kit.mjs",
+      "src/motion-presets.mjs",
+      "src/continuity-matrix.mjs",
+      "src/motion-short.mjs",
+      "src/dialogue-timing.mjs",
+      "src/cut-seams.mjs",
+      "src/video-breakdown.mjs",
+      "src/story-indexer.mjs",
+      "src/audible-span.mjs",
+      "src/narrated-stills.mjs",
+      "src/hybrid-retime.mjs",
+      "src/voxcpm-word-timing.mjs",
+      "src/directing-rules.mjs",
+      "src/multilang-sync.mjs",
+      "src/code-short.mjs",
+      "src/under-narration-score.mjs",
+      "src/forensic-style.mjs",
+      "src/export-verify.mjs",
+      "src/material-registry.mjs",
+      "src/materials/material-reference.json",
+      "electron/multilang-runner.mjs",
+      "electron/code-short-runner.mjs",
+      "electron/under-narration-runner.mjs",
+      "electron/ipc/multilang-codeshorts.mjs",
+      "electron/verify-export.mjs",
+      "electron/render-diagnostics.mjs",
+      "tools/render_diagnostics.py",
+      "vendor/motion-kit/**",
+      "examples/sketch-motion-demo/**",
+      "THIRD_PARTY_NOTICES.md",
+      "build/icon.ico"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "AnythingO-Studio-${version}-portable.exe"
+    },
+    "fileAssociations": [
+      {
+        "ext": "scene",
+        "name": "AnythingO Scene",
+        "description": "AnythingO Scene",
+        "icon": "build/icon.ico"
+      },
+      {
+        "ext": "flow",
+        "name": "AnythingO Studio workflow",
+        "description": "AnythingO Studio workflow",
+        "icon": "build/icon.ico"
+      },
+      {
+        "ext": "anythingo",
+        "name": "AnythingO Studio project",
+        "description": "AnythingO Studio project",
+        "icon": "build/icon.ico"
+      },
+      {
+        "ext": "films",
+        "name": "AnythingO Studio film",
+        "description": "AnythingO Studio film",
+        "icon": "build/icon.ico"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "AnythingO Studio",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "AnythingO-Studio-${version}-setup.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@radix-ui/react-select": "^2.2.6",
+    "@vitejs/plugin-react": "^4.7.0",
+    "@xyflow/react": "^12.12.0",
+    "electron": "^38.8.6",
+    "electron-builder": "^26.18.0",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.187.0",
+    "vite": "^6.4.5"
+  }
+}

@@ -1,0 +1,60 @@
+name: Task for Claude
+description: One change to Flows, written so an agent can finish it and prove it.
+title: "[task] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and why
+      description: What should be different for you when this is done, and why it matters? One or two sentences, in your words.
+      placeholder: Picture previews should open showing the whole picture.
+    validations:
+      required: true
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: >
+        Checks that prove the goal, one per line. Each must be something a person or a test can
+        see pass or fail. Passing tests is not enough on its own: say what you would look at.
+      placeholder: |
+        - [ ] A tall picture opens with its bottom visible
+        - [ ] Scroll zooms toward the mouse
+        - [ ] A test covers the fit maths
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Leave alone
+      description: Anything the agent must not change.
+  - type: textarea
+    id: show-me
+    attributes:
+      label: Show me
+      description: In-between results you want to see before the final one (for example the plan, a screenshot of the new screen, the stills before the video).
+      placeholder: |
+        - A screenshot of the new screen, light and dark, before the PR
+  - type: textarea
+    id: self-check
+    attributes:
+      label: Self-check
+      description: What the agent checks itself before it reports back (open the screen, play the file, run the test).
+      placeholder: |
+        - Open the screen at laptop size and try each button once
+  - type: dropdown
+    id: size
+    attributes:
+      label: Size
+      description: The budget. Bigger tasks get split into several issues first.
+      options:
+        - Small (one sitting)
+        - Medium (a few files)
+        - Large (split it first)
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, logs or files
+      description: Anything that shows the problem.

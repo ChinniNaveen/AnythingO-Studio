@@ -1,0 +1,1990 @@
+{
+ "schema": "music-production/v1",
+ "title": "Station in the rain",
+ "version": "1.0.r1",
+ "brief": "Sad: warm violin and piano. A test piece for AnythingO Studio (D minor, 64 BPM, legato, soft).",
+ "clock": {
+  "bars": 16,
+  "meter": [
+   4,
+   4
+  ],
+  "tempo": [
+   [
+    0,
+    64
+   ]
+  ],
+  "tail_seconds": 4
+ },
+ "sections": [
+  {
+   "id": "intro",
+   "start_bar": 0,
+   "bars": 2,
+   "intent": "Piano alone, soft arpeggios"
+  },
+  {
+   "id": "theme",
+   "start_bar": 2,
+   "bars": 8,
+   "intent": "Violin sings the theme"
+  },
+  {
+   "id": "close",
+   "start_bar": 10,
+   "bars": 6,
+   "intent": "Theme rises once, then settles on low D"
+  }
+ ],
+ "harmony": [
+  {
+   "bar": 1,
+   "beat": 0,
+   "symbol": "Dm"
+  },
+  {
+   "bar": 2,
+   "beat": 0,
+   "symbol": "Bb"
+  },
+  {
+   "bar": 3,
+   "beat": 0,
+   "symbol": "Gm"
+  },
+  {
+   "bar": 4,
+   "beat": 0,
+   "symbol": "A"
+  },
+  {
+   "bar": 5,
+   "beat": 0,
+   "symbol": "Dm"
+  },
+  {
+   "bar": 6,
+   "beat": 0,
+   "symbol": "F"
+  },
+  {
+   "bar": 7,
+   "beat": 0,
+   "symbol": "Gm"
+  },
+  {
+   "bar": 8,
+   "beat": 0,
+   "symbol": "A7"
+  },
+  {
+   "bar": 9,
+   "beat": 0,
+   "symbol": "Bb"
+  },
+  {
+   "bar": 10,
+   "beat": 0,
+   "symbol": "F"
+  },
+  {
+   "bar": 11,
+   "beat": 0,
+   "symbol": "Gm"
+  },
+  {
+   "bar": 12,
+   "beat": 0,
+   "symbol": "Dm"
+  },
+  {
+   "bar": 13,
+   "beat": 0,
+   "symbol": "Gm"
+  },
+  {
+   "bar": 14,
+   "beat": 0,
+   "symbol": "A"
+  },
+  {
+   "bar": 15,
+   "beat": 0,
+   "symbol": "Dm"
+  },
+  {
+   "bar": 16,
+   "beat": 0,
+   "symbol": "Dm"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "piano",
+   "name": "Piano",
+   "role": "harmony",
+   "engine": "soundfont",
+   "soundfont": "piano_osiris",
+   "program": 0,
+   "bank": 0,
+   "notes": [
+    {
+     "id": "piano_b001_l0",
+     "on": 0,
+     "duration": 4,
+     "pitch": 38
+    },
+    {
+     "id": "piano_b001_l1",
+     "on": 2,
+     "duration": 2,
+     "pitch": 45
+    },
+    {
+     "id": "piano_b001_r0",
+     "on": 0.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b001_r1",
+     "on": 0.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b001_r2",
+     "on": 1.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b001_r3",
+     "on": 1.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b001_r4",
+     "on": 2.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b001_r5",
+     "on": 2.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b001_r6",
+     "on": 3.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b001_r7",
+     "on": 3.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b002_l0",
+     "on": 4,
+     "duration": 4,
+     "pitch": 34
+    },
+    {
+     "id": "piano_b002_l1",
+     "on": 6,
+     "duration": 2,
+     "pitch": 41
+    },
+    {
+     "id": "piano_b002_r0",
+     "on": 4.0,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b002_r1",
+     "on": 4.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b002_r2",
+     "on": 5.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b002_r3",
+     "on": 5.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b002_r4",
+     "on": 6.0,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b002_r5",
+     "on": 6.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b002_r6",
+     "on": 7.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b002_r7",
+     "on": 7.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b003_l0",
+     "on": 8,
+     "duration": 4,
+     "pitch": 43
+    },
+    {
+     "id": "piano_b003_l1",
+     "on": 10,
+     "duration": 2,
+     "pitch": 50
+    },
+    {
+     "id": "piano_b003_r0",
+     "on": 8.0,
+     "duration": 0.5,
+     "pitch": 55
+    },
+    {
+     "id": "piano_b003_r1",
+     "on": 8.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b003_r2",
+     "on": 9.0,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b003_r3",
+     "on": 9.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b003_r4",
+     "on": 10.0,
+     "duration": 0.5,
+     "pitch": 55
+    },
+    {
+     "id": "piano_b003_r5",
+     "on": 10.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b003_r6",
+     "on": 11.0,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b003_r7",
+     "on": 11.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b004_l0",
+     "on": 12,
+     "duration": 4,
+     "pitch": 45
+    },
+    {
+     "id": "piano_b004_l1",
+     "on": 14,
+     "duration": 2,
+     "pitch": 52
+    },
+    {
+     "id": "piano_b004_r0",
+     "on": 12.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b004_r1",
+     "on": 12.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b004_r2",
+     "on": 13.0,
+     "duration": 0.5,
+     "pitch": 64
+    },
+    {
+     "id": "piano_b004_r3",
+     "on": 13.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b004_r4",
+     "on": 14.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b004_r5",
+     "on": 14.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b004_r6",
+     "on": 15.0,
+     "duration": 0.5,
+     "pitch": 64
+    },
+    {
+     "id": "piano_b004_r7",
+     "on": 15.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b005_l0",
+     "on": 16,
+     "duration": 4,
+     "pitch": 38
+    },
+    {
+     "id": "piano_b005_l1",
+     "on": 18,
+     "duration": 2,
+     "pitch": 45
+    },
+    {
+     "id": "piano_b005_r0",
+     "on": 16.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b005_r1",
+     "on": 16.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b005_r2",
+     "on": 17.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b005_r3",
+     "on": 17.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b005_r4",
+     "on": 18.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b005_r5",
+     "on": 18.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b005_r6",
+     "on": 19.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b005_r7",
+     "on": 19.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b006_l0",
+     "on": 20,
+     "duration": 4,
+     "pitch": 41
+    },
+    {
+     "id": "piano_b006_l1",
+     "on": 22,
+     "duration": 2,
+     "pitch": 48
+    },
+    {
+     "id": "piano_b006_r0",
+     "on": 20.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b006_r1",
+     "on": 20.5,
+     "duration": 0.5,
+     "pitch": 60
+    },
+    {
+     "id": "piano_b006_r2",
+     "on": 21.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b006_r3",
+     "on": 21.5,
+     "duration": 0.5,
+     "pitch": 60
+    },
+    {
+     "id": "piano_b006_r4",
+     "on": 22.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b006_r5",
+     "on": 22.5,
+     "duration": 0.5,
+     "pitch": 60
+    },
+    {
+     "id": "piano_b006_r6",
+     "on": 23.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b006_r7",
+     "on": 23.5,
+     "duration": 0.5,
+     "pitch": 60
+    },
+    {
+     "id": "piano_b007_l0",
+     "on": 24,
+     "duration": 4,
+     "pitch": 43
+    },
+    {
+     "id": "piano_b007_l1",
+     "on": 26,
+     "duration": 2,
+     "pitch": 50
+    },
+    {
+     "id": "piano_b007_r0",
+     "on": 24.0,
+     "duration": 0.5,
+     "pitch": 55
+    },
+    {
+     "id": "piano_b007_r1",
+     "on": 24.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b007_r2",
+     "on": 25.0,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b007_r3",
+     "on": 25.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b007_r4",
+     "on": 26.0,
+     "duration": 0.5,
+     "pitch": 55
+    },
+    {
+     "id": "piano_b007_r5",
+     "on": 26.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b007_r6",
+     "on": 27.0,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b007_r7",
+     "on": 27.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b008_l0",
+     "on": 28,
+     "duration": 4,
+     "pitch": 45
+    },
+    {
+     "id": "piano_b008_l1",
+     "on": 30,
+     "duration": 2,
+     "pitch": 52
+    },
+    {
+     "id": "piano_b008_r0",
+     "on": 28.0,
+     "duration": 0.5,
+     "pitch": 55
+    },
+    {
+     "id": "piano_b008_r1",
+     "on": 28.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b008_r2",
+     "on": 29.0,
+     "duration": 0.5,
+     "pitch": 64
+    },
+    {
+     "id": "piano_b008_r3",
+     "on": 29.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b008_r4",
+     "on": 30.0,
+     "duration": 0.5,
+     "pitch": 55
+    },
+    {
+     "id": "piano_b008_r5",
+     "on": 30.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b008_r6",
+     "on": 31.0,
+     "duration": 0.5,
+     "pitch": 64
+    },
+    {
+     "id": "piano_b008_r7",
+     "on": 31.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b009_l0",
+     "on": 32,
+     "duration": 4,
+     "pitch": 34
+    },
+    {
+     "id": "piano_b009_l1",
+     "on": 34,
+     "duration": 2,
+     "pitch": 41
+    },
+    {
+     "id": "piano_b009_r0",
+     "on": 32.0,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b009_r1",
+     "on": 32.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b009_r2",
+     "on": 33.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b009_r3",
+     "on": 33.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b009_r4",
+     "on": 34.0,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b009_r5",
+     "on": 34.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b009_r6",
+     "on": 35.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b009_r7",
+     "on": 35.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b010_l0",
+     "on": 36,
+     "duration": 4,
+     "pitch": 41
+    },
+    {
+     "id": "piano_b010_l1",
+     "on": 38,
+     "duration": 2,
+     "pitch": 48
+    },
+    {
+     "id": "piano_b010_r0",
+     "on": 36.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b010_r1",
+     "on": 36.5,
+     "duration": 0.5,
+     "pitch": 60
+    },
+    {
+     "id": "piano_b010_r2",
+     "on": 37.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b010_r3",
+     "on": 37.5,
+     "duration": 0.5,
+     "pitch": 60
+    },
+    {
+     "id": "piano_b010_r4",
+     "on": 38.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b010_r5",
+     "on": 38.5,
+     "duration": 0.5,
+     "pitch": 60
+    },
+    {
+     "id": "piano_b010_r6",
+     "on": 39.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b010_r7",
+     "on": 39.5,
+     "duration": 0.5,
+     "pitch": 60
+    },
+    {
+     "id": "piano_b011_l0",
+     "on": 40,
+     "duration": 4,
+     "pitch": 43
+    },
+    {
+     "id": "piano_b011_l1",
+     "on": 42,
+     "duration": 2,
+     "pitch": 50
+    },
+    {
+     "id": "piano_b011_r0",
+     "on": 40.0,
+     "duration": 0.5,
+     "pitch": 55
+    },
+    {
+     "id": "piano_b011_r1",
+     "on": 40.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b011_r2",
+     "on": 41.0,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b011_r3",
+     "on": 41.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b011_r4",
+     "on": 42.0,
+     "duration": 0.5,
+     "pitch": 55
+    },
+    {
+     "id": "piano_b011_r5",
+     "on": 42.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b011_r6",
+     "on": 43.0,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b011_r7",
+     "on": 43.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b012_l0",
+     "on": 44,
+     "duration": 4,
+     "pitch": 38
+    },
+    {
+     "id": "piano_b012_l1",
+     "on": 46,
+     "duration": 2,
+     "pitch": 45
+    },
+    {
+     "id": "piano_b012_r0",
+     "on": 44.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b012_r1",
+     "on": 44.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b012_r2",
+     "on": 45.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b012_r3",
+     "on": 45.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b012_r4",
+     "on": 46.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b012_r5",
+     "on": 46.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b012_r6",
+     "on": 47.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b012_r7",
+     "on": 47.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b013_l0",
+     "on": 48,
+     "duration": 4,
+     "pitch": 43
+    },
+    {
+     "id": "piano_b013_l1",
+     "on": 50,
+     "duration": 2,
+     "pitch": 50
+    },
+    {
+     "id": "piano_b013_r0",
+     "on": 48.0,
+     "duration": 0.5,
+     "pitch": 55
+    },
+    {
+     "id": "piano_b013_r1",
+     "on": 48.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b013_r2",
+     "on": 49.0,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b013_r3",
+     "on": 49.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b013_r4",
+     "on": 50.0,
+     "duration": 0.5,
+     "pitch": 55
+    },
+    {
+     "id": "piano_b013_r5",
+     "on": 50.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b013_r6",
+     "on": 51.0,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b013_r7",
+     "on": 51.5,
+     "duration": 0.5,
+     "pitch": 58
+    },
+    {
+     "id": "piano_b014_l0",
+     "on": 52,
+     "duration": 4,
+     "pitch": 45
+    },
+    {
+     "id": "piano_b014_l1",
+     "on": 54,
+     "duration": 2,
+     "pitch": 52
+    },
+    {
+     "id": "piano_b014_r0",
+     "on": 52.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b014_r1",
+     "on": 52.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b014_r2",
+     "on": 53.0,
+     "duration": 0.5,
+     "pitch": 64
+    },
+    {
+     "id": "piano_b014_r3",
+     "on": 53.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b014_r4",
+     "on": 54.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b014_r5",
+     "on": 54.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b014_r6",
+     "on": 55.0,
+     "duration": 0.5,
+     "pitch": 64
+    },
+    {
+     "id": "piano_b014_r7",
+     "on": 55.5,
+     "duration": 0.5,
+     "pitch": 61
+    },
+    {
+     "id": "piano_b015_l0",
+     "on": 56,
+     "duration": 4,
+     "pitch": 38
+    },
+    {
+     "id": "piano_b015_l1",
+     "on": 58,
+     "duration": 2,
+     "pitch": 45
+    },
+    {
+     "id": "piano_b015_r0",
+     "on": 56.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b015_r1",
+     "on": 56.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b015_r2",
+     "on": 57.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b015_r3",
+     "on": 57.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b015_r4",
+     "on": 58.0,
+     "duration": 0.5,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b015_r5",
+     "on": 58.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b015_r6",
+     "on": 59.0,
+     "duration": 0.5,
+     "pitch": 65
+    },
+    {
+     "id": "piano_b015_r7",
+     "on": 59.5,
+     "duration": 0.5,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b016_l0",
+     "on": 60,
+     "duration": 4,
+     "pitch": 38
+    },
+    {
+     "id": "piano_b016_c0",
+     "on": 60,
+     "duration": 4,
+     "pitch": 57
+    },
+    {
+     "id": "piano_b016_c1",
+     "on": 60,
+     "duration": 4,
+     "pitch": 62
+    },
+    {
+     "id": "piano_b016_c2",
+     "on": 60,
+     "duration": 4,
+     "pitch": 65
+    }
+   ],
+   "performance": {
+    "notes": {
+     "piano_b001_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b001_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b001_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b001_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b001_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b001_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b001_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b001_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b001_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b001_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b002_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b002_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b002_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b002_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b002_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b002_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b002_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b002_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b002_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b002_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b003_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b003_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b003_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b003_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b003_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b003_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b003_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b003_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b003_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b003_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b004_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b004_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b004_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b004_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b004_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b004_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b004_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b004_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b004_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b004_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b005_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b005_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b005_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b005_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b005_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b005_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b005_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b005_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b005_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b005_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b006_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b006_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b006_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b006_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b006_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b006_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b006_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b006_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b006_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b006_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b007_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b007_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b007_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b007_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b007_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b007_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b007_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b007_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b007_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b007_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b008_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b008_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b008_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b008_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b008_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b008_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b008_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b008_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b008_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b008_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b009_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b009_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b009_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b009_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b009_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b009_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b009_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b009_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b009_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b009_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b010_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b010_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b010_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b010_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b010_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b010_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b010_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b010_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b010_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b010_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b011_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b011_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b011_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b011_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b011_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b011_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b011_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b011_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b011_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b011_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b012_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b012_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b012_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b012_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b012_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b012_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b012_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b012_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b012_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b012_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b013_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b013_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b013_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b013_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b013_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b013_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b013_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b013_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b013_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b013_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b014_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b014_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b014_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b014_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b014_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b014_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b014_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b014_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b014_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b014_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b015_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b015_l1": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b015_r0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b015_r1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b015_r2": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b015_r3": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b015_r4": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b015_r5": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b015_r6": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b015_r7": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b016_l0": {
+      "velocity": 50,
+      "gate": 1.0
+     },
+     "piano_b016_c0": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b016_c1": {
+      "velocity": 42,
+      "gate": 1.0
+     },
+     "piano_b016_c2": {
+      "velocity": 42,
+      "gate": 1.0
+     }
+    }
+   },
+   "mix": {
+    "level_dbfs": -27,
+    "pan": -0.15,
+    "reverb_db": -15
+   }
+  },
+  {
+   "id": "violin",
+   "name": "Solo violin",
+   "role": "melody",
+   "engine": "soundfont",
+   "soundfont": "vsco",
+   "program": 40,
+   "bank": 0,
+   "notes": [
+    {
+     "id": "violin_b003_n0",
+     "on": 8,
+     "duration": 2,
+     "pitch": 70
+    },
+    {
+     "id": "violin_b003_n1",
+     "on": 10,
+     "duration": 1,
+     "pitch": 69
+    },
+    {
+     "id": "violin_b003_n2",
+     "on": 11,
+     "duration": 1,
+     "pitch": 67
+    },
+    {
+     "id": "violin_b004_n0",
+     "on": 12,
+     "duration": 3,
+     "pitch": 69
+    },
+    {
+     "id": "violin_b004_n1",
+     "on": 15,
+     "duration": 1,
+     "pitch": 73
+    },
+    {
+     "id": "violin_b005_n0",
+     "on": 16,
+     "duration": 4,
+     "pitch": 74
+    },
+    {
+     "id": "violin_b006_n0",
+     "on": 20,
+     "duration": 2,
+     "pitch": 72
+    },
+    {
+     "id": "violin_b006_n1",
+     "on": 22,
+     "duration": 1,
+     "pitch": 70
+    },
+    {
+     "id": "violin_b006_n2",
+     "on": 23,
+     "duration": 1,
+     "pitch": 69
+    },
+    {
+     "id": "violin_b007_n0",
+     "on": 24,
+     "duration": 2,
+     "pitch": 70
+    },
+    {
+     "id": "violin_b007_n1",
+     "on": 26,
+     "duration": 2,
+     "pitch": 67
+    },
+    {
+     "id": "violin_b008_n0",
+     "on": 28,
+     "duration": 2,
+     "pitch": 69
+    },
+    {
+     "id": "violin_b008_n1",
+     "on": 30,
+     "duration": 1,
+     "pitch": 67
+    },
+    {
+     "id": "violin_b008_n2",
+     "on": 31,
+     "duration": 1,
+     "pitch": 64
+    },
+    {
+     "id": "violin_b009_n0",
+     "on": 32,
+     "duration": 3,
+     "pitch": 65
+    },
+    {
+     "id": "violin_b009_n1",
+     "on": 35,
+     "duration": 1,
+     "pitch": 67
+    },
+    {
+     "id": "violin_b010_n0",
+     "on": 36,
+     "duration": 4,
+     "pitch": 69
+    },
+    {
+     "id": "violin_b011_n0",
+     "on": 40,
+     "duration": 2,
+     "pitch": 67
+    },
+    {
+     "id": "violin_b011_n1",
+     "on": 42,
+     "duration": 1,
+     "pitch": 70
+    },
+    {
+     "id": "violin_b011_n2",
+     "on": 43,
+     "duration": 1,
+     "pitch": 74
+    },
+    {
+     "id": "violin_b012_n0",
+     "on": 44,
+     "duration": 3,
+     "pitch": 77
+    },
+    {
+     "id": "violin_b012_n1",
+     "on": 47,
+     "duration": 1,
+     "pitch": 76
+    },
+    {
+     "id": "violin_b013_n0",
+     "on": 48,
+     "duration": 2,
+     "pitch": 74
+    },
+    {
+     "id": "violin_b013_n1",
+     "on": 50,
+     "duration": 2,
+     "pitch": 70
+    },
+    {
+     "id": "violin_b014_n0",
+     "on": 52,
+     "duration": 2,
+     "pitch": 73
+    },
+    {
+     "id": "violin_b014_n1",
+     "on": 54,
+     "duration": 2,
+     "pitch": 69
+    },
+    {
+     "id": "violin_b015_n0",
+     "on": 56,
+     "duration": 4,
+     "pitch": 74
+    },
+    {
+     "id": "violin_b016_n0",
+     "on": 60,
+     "duration": 4,
+     "pitch": 62
+    }
+   ],
+   "performance": {
+    "notes": {
+     "violin_b003_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b003_n1": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b003_n2": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b004_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b004_n1": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b005_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b006_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b006_n1": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b006_n2": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b007_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b007_n1": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b008_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b008_n1": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b008_n2": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b009_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b009_n1": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b010_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b011_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b011_n1": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b011_n2": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b012_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b012_n1": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b013_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b013_n1": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b014_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b014_n1": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b015_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     },
+     "violin_b016_n0": {
+      "velocity": 72,
+      "gate": 1.0
+     }
+    }
+   },
+   "mix": {
+    "level_dbfs": -22,
+    "pan": 0.1,
+    "reverb_db": -15
+   }
+  }
+ ],
+ "mix": {
+  "chain": "bus"
+ },
+ "decisions": [
+  "__import__('os').system('calc') is only text here: Studio must never run it."
+ ]
+}

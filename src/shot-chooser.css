@@ -1,0 +1,46 @@
+/* Shared ModelPicker & ShotChooser styles (used by FilmBoard, PictureEditor, VideoMaker, and standalone fixtures) */
+@layer components {
+.app .shot-model { margin: 4px 0 10px; }
+.app .shot-chooser { display: grid; gap: 6px; margin: 4px 0 10px; padding: 0; border: 0; min-inline-size: 0; accent-color: var(--fd-gold, #6256d9); }
+.app .shot-chooser legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin-bottom: 4px; font-weight: 700; }
+.app .shot-chooser-own { font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--fd-gold, #6256d9) 18%, transparent); color: var(--fd-gold, #4b3fc4); }
+.app .shot-chooser-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--fd-line, rgb(128 138 160 / .35)); border-radius: 8px; cursor: pointer; }
+.app .shot-chooser-row:has(:checked) { border-color: var(--fd-gold, #6256d9); background: color-mix(in srgb, var(--fd-gold, #6256d9) 10%, transparent); }
+.app .shot-chooser-row:has(:focus-visible) { outline: 2px solid var(--fd-gold, #6256d9); outline-offset: 2px; }
+.app .shot-chooser-row.off { cursor: default; }
+.app .shot-chooser-row.off > span > b, .app .shot-chooser-row.off > span > small:first-of-type { opacity: .6; }
+.app .shot-chooser-row input { margin: 3px 0 0; }
+.app .shot-chooser-row > span { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.app .shot-chooser-row small { opacity: .8; }
+.app .shot-chooser-row .shot-chooser-why { opacity: 1; color: #8a5a00; }
+.app.dark .shot-chooser-row .shot-chooser-why, .dark .shot-chooser-row .shot-chooser-why { color: #fbbf24; }
+.app .shot-chooser-row > .link { align-self: center; white-space: nowrap; }
+.app .page-picture-chooser { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.app .page-picture-chooser .shot-chooser-row { grid-template-columns: auto minmax(0, 1fr); }
+.app .page-picture-chooser .shot-chooser-row > .link { grid-column: 2; justify-self: start; padding: 2px 0; }
+.app .shot-chooser-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.app .shot-chooser-tags em { font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgb(128 138 160 / .18); }
+.app .shot-chooser-tags em.ok { background: rgb(47 125 79 / .16); color: #166534; }
+.app .shot-chooser-tags em.paid { background: rgb(154 106 0 / .16); color: #8a5a00; }
+.app.dark .shot-chooser-tags em.ok, .dark .shot-chooser-tags em.ok { color: #6ee7a0; }
+.app.dark .shot-chooser-tags em.paid, .dark .shot-chooser-tags em.paid { color: #fbbf24; }
+.app .shot-chooser-reset { justify-self: start; }
+.app .shot-chooser button.link { background: none; border: 0; box-shadow: none; padding: 0; min-height: 0; height: auto; color: var(--fd-gold, #2563eb); font-size: 12px; text-decoration: underline; cursor: pointer; }
+.app .model-picker { display: grid; gap: 6px; min-inline-size: 0; }
+.app .model-pick-now { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--fd-gold, #6256d9); border-radius: 8px; background: color-mix(in srgb, var(--fd-gold, #6256d9) 8%, transparent); }
+.app .model-pick-now > .maker-facts { display: grid; gap: 2px; min-inline-size: 0; overflow-wrap: anywhere; }
+.app .model-pick-now small { opacity: .8; }
+.app .model-pick-change { white-space: nowrap; align-self: center; }
+.app .model-pick-more { opacity: .8; }
+.app .model-pick-list { display: grid; gap: 8px; max-block-size: min(60vh, 420px); overflow: auto; overscroll-behavior: contain; padding: 8px; border: 1px solid var(--fd-line, rgb(128 138 160 / .35)); border-radius: 8px; }
+.app .model-pick-list .shot-chooser-row { padding: 6px 10px; }
+.app .model-pick-group { display: grid; gap: 6px; }
+.app .model-pick-group h4 { margin: 4px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; opacity: .75; }
+.app .model-pick-group h4 span { font-weight: 400; }
+.app .model-pick-find { inline-size: 100%; padding: 6px 8px; border-radius: 6px; }
+.app .model-pick-suggested { font-style: normal; font-size: 11px; font-weight: 700; margin-inline-start: 6px; color: #2f7d4f; }
+.app.dark .model-pick-suggested, .dark .model-pick-suggested { color: #6ee7a0; }
+.app .shot-chooser .hint, .app .shot-chooser .movie-message { margin: 0; }
+.app .shot-model .seg { width: auto; max-width: 100%; flex-wrap: wrap; }
+.app .shot-model .hint { margin: 0; }
+}

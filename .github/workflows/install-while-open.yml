@@ -1,0 +1,56 @@
+name: Install while open
+
+# #119: a new Studio must install while the Claude desktop app and Claude Code's Studio connector are still running.
+# Builds the real installer, then runs scripts/check-install-while-open.ps1 on it and, as a control, on the same app
+# packed in app.asar (the old layout), which must fail the same way installs failed on Naveen's PC.
+on:
+  pull_request:
+    paths:
+      - package.json
+      - scripts/check-install-while-open.ps1
+      - scripts/install-holder.cjs
+      - scripts/studio-folder.ps1
+      - scripts/check-update-from-folder.ps1
+      - electron/app-update.cjs
+      - .github/workflows/install-while-open.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: install-while-open-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vite build
+      - name: Build the installer (as shipped)
+        run: npx electron-builder --win nsis --x64 --publish never
+      - name: Install while open (must work)
+        run: |
+          $setup = (Get-ChildItem release -Filter '*-setup.exe' | Select-Object -First 1).FullName
+          ./scripts/check-install-while-open.ps1 -Setup $setup -Electron (Resolve-Path node_modules/electron/dist/electron.exe)
+      # Quoted: PowerShell splits a bare -c.asar=true at the dot.
+      - name: Build the control installer (packed in app.asar, the old layout)
+        run: npx electron-builder --win nsis --x64 --publish never '--config.asar=true' '--config.directories.output=release-control'
+      - name: Control, packed in app.asar (must fail)
+        run: |
+          $setup = (Get-ChildItem release-control -Filter '*-setup.exe' | Select-Object -First 1).FullName
+          ./scripts/check-install-while-open.ps1 -Setup $setup -Electron (Resolve-Path node_modules/electron/dist/electron.exe) -ExpectFail
+      # #122: a newer build in an update folder, installed the way Studio's Install update button does it.
+      - name: Build a newer installer into an update folder (after the control, so its install isn't a downgrade)
+        run: npx electron-builder --win nsis --x64 --publish never '--config.extraMetadata.version=9.9.9' '--config.directories.output=release-update'
+      - name: Update from the folder (must work)
+        run: |
+          Get-ChildItem release-update -File | ForEach-Object { Write-Host $_.Name }
+          ./scripts/check-update-from-folder.ps1 -Folder (Resolve-Path release-update) -Expect 9.9.9

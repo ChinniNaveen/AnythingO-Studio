@@ -1,0 +1,213 @@
+/*
+ * AnythingO Shared Design Token Contract & CSS Cascade Layers
+ * Neutral Obsidian dark (#0b0c10) + Gallery Paper light (#f5f6f8) + Cinema Gold (--ao-accent: #e6b84c).
+ * Shared across AnythingO Studio, AnythingO Plan, and AnythingO Brain.
+ */
+@layer reset, tokens, base, components, themes, overrides;
+
+@layer tokens {
+  :root,
+  [data-theme="dark"],
+  .app.dark,
+  .app.film-ui {
+    color-scheme: dark;
+    /* Neutral Obsidian surface ladder (zero blue cast for color-true judging) */
+    --ao-bg: #0b0c10;
+    --ao-elev: #0e1015;
+    --ao-surface: #13151c;
+    --ao-raised: #1a1d26;
+    --ao-hover: #222633;
+    --ao-glass: rgb(14 16 21 / 0.9);
+    --ao-line: rgb(255 255 255 / 0.085);
+    --ao-line-strong: rgb(255 255 255 / 0.16);
+
+    /* Typography & Semantic Status */
+    --ao-text: #f0f2f6;
+    --ao-muted: #929aa8;
+    --ao-dim: #6f7c91;
+    --ao-ok: #3ec282;
+    --ao-ok-bg: rgb(62 194 130 / 0.13);
+    --ao-warn: #e6b84c;
+    --ao-warn-bg: rgb(230 184 76 / 0.14);
+    --ao-bad: #f87171;
+    --ao-bad-bg: rgb(248 113 113 / 0.14);
+    --ao-font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --ao-font-mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+    --ao-radius-sm: 8px;
+    --ao-radius-md: 12px;
+    --ao-radius-lg: 16px;
+    --ao-shadow: 0 12px 32px rgb(0 0 0 / 0.36);
+
+    /* Product accent slot: Studio Cinema Gold */
+    --ao-accent: #e6b84c;
+    --ao-accent-hover: #f2c866;
+    --ao-accent-ink: #171104;
+    --ao-accent-soft: rgb(230 184 76 / 0.14);
+    --ao-accent-wash: rgb(230 184 76 / 0.13);
+    --ao-accent-2: #e6b84c;
+    --ao-accent-3: #c984ed;
+
+    /* Zero-breakage alias bridge for legacy Studio token namespaces */
+    --st-bg: var(--ao-bg);
+    --st-canvas: var(--ao-elev);
+    --st-panel: var(--ao-surface);
+    --st-raised: var(--ao-raised);
+    --st-hover: var(--ao-hover);
+    --st-line: var(--ao-line);
+    --st-line-strong: var(--ao-line-strong);
+    --st-text: var(--ao-text);
+    --st-dim: var(--ao-muted);
+    --st-gold: var(--ao-accent);
+    --st-gold-hover: var(--ao-accent-hover);
+    --st-gold-ink: var(--ao-accent-ink);
+    --st-gold-wash: var(--ao-accent-wash);
+    --st-shadow: var(--ao-shadow);
+
+    --fu-bg: var(--ao-bg);
+    --fu-canvas: var(--ao-elev);
+    --fu-panel: var(--ao-surface);
+    --fu-sidebar: var(--ao-surface);
+    --fu-card: var(--ao-raised);
+    --fu-button: var(--ao-raised);
+    --fu-button-hover: var(--ao-hover);
+    --fu-line: var(--ao-line);
+    --fu-text: var(--ao-text);
+    --fu-dim: var(--ao-muted);
+    --fu-gold: var(--ao-accent);
+
+    --fd-bg: var(--ao-bg);
+    --fd-panel: var(--ao-surface);
+    --fd-raised: var(--ao-raised);
+    --fd-line: var(--ao-line);
+    --fd-text: var(--ao-text);
+    --fd-dim: var(--ao-muted);
+    --fd-gold: var(--ao-accent);
+    --fd-green: var(--ao-ok);
+
+    --ss-bg: var(--ao-bg);
+    --ss-panel: var(--ao-surface);
+    --ss-raised: var(--ao-raised);
+    --ss-line: var(--ao-line);
+    --ss-hairline: var(--ao-line);
+    --ss-text: var(--ao-text);
+    --ss-dim: var(--ao-muted);
+    --ss-gold: var(--ao-accent);
+    --ss-gold-wash: var(--ao-accent-wash);
+
+    --ch-bg: var(--ao-surface);
+    --ch-card: var(--ao-raised);
+    --ch-line: var(--ao-line);
+    --ch-text: var(--ao-text);
+    --ch-muted: var(--ao-muted);
+    --ch-gold: var(--ao-accent);
+  }
+
+  /* Per-app accent profiles */
+  [data-product="studio"] {
+    --ao-accent: #e6b84c;
+    --ao-accent-hover: #f2c866;
+    --ao-accent-ink: #171104;
+    --ao-accent-soft: rgb(230 184 76 / 0.14);
+  }
+
+  [data-product="plan"] {
+    --ao-accent: #7c5cff;
+    --ao-accent-hover: #9075ff;
+    --ao-accent-2: #00f0ff;
+    --ao-accent-3: #ff4fd8;
+    --ao-accent-ink: #ffffff;
+    --ao-accent-soft: rgb(124 92 255 / 0.15);
+  }
+
+  [data-product="brain"] {
+    --ao-accent: #7f8afd;
+    --ao-accent-hover: #96a0ff;
+    --ao-accent-2: #48e3f2;
+    --ao-accent-3: #c984ed;
+    --ao-accent-ink: #080b16;
+    --ao-accent-soft: rgb(127 138 253 / 0.15);
+  }
+
+  [data-theme="light"],
+  .app.light,
+  .app.film-ui.light {
+    color-scheme: light;
+    /* Gallery Paper Light Mode */
+    --ao-bg: #f5f6f8;
+    --ao-elev: #eef0f4;
+    --ao-surface: #ffffff;
+    --ao-raised: #f0f2f6;
+    --ao-hover: #e5e8ef;
+    --ao-glass: rgb(255 255 255 / 0.94);
+    --ao-line: #dadfe8;
+    --ao-line-strong: #c2cad8;
+    --ao-text: #0f172a;
+    --ao-muted: #475569;
+    --ao-dim: #64748b;
+    --ao-ok: #15803d;
+    --ao-ok-bg: #dcfce7;
+    --ao-warn: #b45309;
+    --ao-warn-bg: #fef3c7;
+    --ao-bad: #b91c1c;
+    --ao-bad-bg: #fee2e2;
+    --ao-shadow: 0 8px 24px rgb(15 23 42 / 0.08);
+    --ao-accent: #b87b00;
+    --ao-accent-hover: #c98908;
+    --ao-accent-ink: #171104;
+    --ao-accent-soft: rgb(184 123 0 / 0.11);
+    --ao-accent-wash: rgb(184 123 0 / 0.11);
+
+    --st-bg: var(--ao-bg);
+    --st-canvas: var(--ao-elev);
+    --st-panel: var(--ao-surface);
+    --st-raised: var(--ao-raised);
+    --st-hover: var(--ao-hover);
+    --st-line: var(--ao-line);
+    --st-line-strong: var(--ao-line-strong);
+    --st-text: var(--ao-text);
+    --st-dim: var(--ao-muted);
+    --st-gold: var(--ao-accent);
+    --st-gold-hover: var(--ao-accent-hover);
+    --st-gold-ink: var(--ao-accent-ink);
+    --st-gold-wash: var(--ao-accent-wash);
+    --st-shadow: var(--ao-shadow);
+
+    --fu-bg: var(--ao-bg);
+    --fu-canvas: var(--ao-elev);
+    --fu-panel: var(--ao-surface);
+    --fu-sidebar: var(--ao-surface);
+    --fu-card: var(--ao-surface);
+    --fu-button: var(--ao-surface);
+    --fu-button-hover: var(--ao-raised);
+    --fu-line: var(--ao-line);
+    --fu-text: var(--ao-text);
+    --fu-dim: var(--ao-muted);
+    --fu-gold: #946600;
+
+    --fd-bg: var(--ao-bg);
+    --fd-panel: var(--ao-surface);
+    --fd-raised: var(--ao-raised);
+    --fd-line: var(--ao-line);
+    --fd-text: var(--ao-text);
+    --fd-dim: var(--ao-muted);
+    --fd-gold: #946600;
+    --fd-green: var(--ao-ok);
+
+    --ss-bg: var(--ao-bg);
+    --ss-panel: var(--ao-surface);
+    --ss-raised: var(--ao-raised);
+    --ss-line: var(--ao-line);
+    --ss-hairline: rgb(15 23 42 / 0.10);
+    --ss-text: var(--ao-text);
+    --ss-dim: var(--ao-muted);
+    --ss-gold: #7d5000;
+    --ss-gold-wash: rgb(184 123 0 / 0.12);
+
+    --ch-bg: var(--ao-surface);
+    --ch-card: var(--ao-raised);
+    --ch-line: var(--ao-line);
+    --ch-text: var(--ao-text);
+    --ch-muted: var(--ao-muted);
+    --ch-gold: var(--ao-accent);
+  }
+}

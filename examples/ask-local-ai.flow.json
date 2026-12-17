@@ -1,0 +1,87 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "Ask a local AI",
+  "nodes": [
+    {
+      "id": "notes",
+      "position": {
+        "x": 0,
+        "y": 80
+      },
+      "data": {
+        "stepType": "input",
+        "title": "Your text",
+        "execution": {
+          "action": "text",
+          "text": "Paste notes, an email or a scene here."
+        }
+      }
+    },
+    {
+      "id": "ask",
+      "position": {
+        "x": 280,
+        "y": 80
+      },
+      "data": {
+        "stepType": "script",
+        "title": "Summarise with Ollama",
+        "description": "Free and private: uses Ollama on this PC. Change the instruction or pick GPT, Claude or Gemini under Switch generator.",
+        "execution": {
+          "action": "http",
+          "url": "http://127.0.0.1:11434/api/generate",
+          "method": "POST",
+          "body": "{\n  \"model\": \"qwen2.5:3b\",\n  \"stream\": false,\n  \"keep_alive\": 0,\n  \"prompt\": \"Summarise this in three short bullet points:\\n{{input}}\"\n}",
+          "timeout": 300,
+          "resultTemplate": "{{response.response}}"
+        }
+      }
+    },
+    {
+      "id": "check",
+      "position": {
+        "x": 560,
+        "y": 80
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Check the answer",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "position": {
+        "x": 840,
+        "y": 80
+      },
+      "data": {
+        "stepType": "output",
+        "title": "Summary",
+        "execution": {
+          "action": "output"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "notes-ask",
+      "source": "notes",
+      "target": "ask"
+    },
+    {
+      "id": "ask-check",
+      "source": "ask",
+      "target": "check"
+    },
+    {
+      "id": "check-save",
+      "source": "check",
+      "target": "save"
+    }
+  ]
+}

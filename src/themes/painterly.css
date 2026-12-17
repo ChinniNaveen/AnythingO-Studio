@@ -1,0 +1,340 @@
+@import './artistic-common.css';
+
+@layer themes {
+
+/* ==========================================================================
+   12. STYLE 1: OIL & PAINT (data-style="painterly")
+       Dark = Starry Nocturne Oil on Canvas | Light = Cold-Press Watercolor Paper
+   ========================================================================== */
+.app.film-ui[data-style="painterly"] {
+  --art-bg: #0f1528;
+  --art-line: rgb(244 202 122 / 0.20);
+  --art-line-strong: rgb(244 202 122 / 0.38);
+  --art-panel: linear-gradient(155deg, rgb(25 32 56 / 0.86), rgb(16 20 38 / 0.92));
+  --art-panel-solid: #151c33;
+  --art-raised: #1e2745;
+  --art-hover: #273258;
+  --art-input-bg: #10162a;
+  --art-header-bg: linear-gradient(90deg, rgb(12 18 34 / 0.96), rgb(22 25 46 / 0.96), rgb(16 20 38 / 0.96));
+  --art-subheader-bg: rgb(14 19 36 / 0.84);
+  --art-sidebar-bg: linear-gradient(180deg, rgb(18 24 44 / 0.95), rgb(14 18 34 / 0.97));
+  --art-pill-bg: rgb(14 19 36 / 0.88);
+  --art-canvas-bg:
+    radial-gradient(620px 360px at 14% 12%, rgb(238 158 58 / 0.22), transparent 62%),
+    radial-gradient(760px 460px at 82% 18%, rgb(48 112 198 / 0.30), transparent 64%),
+    radial-gradient(680px 420px at 56% 88%, rgb(186 76 92 / 0.20), transparent 65%),
+    radial-gradient(520px 320px at 22% 76%, rgb(34 128 134 / 0.20), transparent 62%),
+    linear-gradient(155deg, #0b1124 0%, #13182e 48%, #1a1426 100%);
+  --art-cut-bg: linear-gradient(160deg, #0d1222 0%, #121728 100%);
+  --art-crash-backdrop: rgb(11 16 32 / 0.90);
+  --art-text: #fbf6ec;
+  --art-dim: #b6bfd4;
+  --art-accent: #f2be5c;
+  --art-accent-wash: rgb(242 190 92 / 0.16);
+  --art-accent-ink: #1c1006;
+  --art-border-width: 1px;
+  --art-radius: 14px;
+  --art-card-shadow: 0 14px 34px rgb(4 7 18 / 0.44), inset 0 1px 0 rgb(255 236 196 / 0.11);
+  --art-primary-bg: linear-gradient(135deg, #ffe08a 0%, #eca93d 55%, #d9704a 100%);
+  --art-primary-hover: linear-gradient(135deg, #ffeaad 0%, #f5b952 55%, #e37f5a 100%);
+  --art-primary-ink: #1c1006;
+  --art-primary-border: #ffe4a0;
+  --art-primary-shadow: 0 6px 22px rgb(236 169 61 / 0.34);
+  --art-display-font: 'AtelierSerif', Georgia, serif;
+  --art-display-weight: 700;
+  --art-display-tracking: -0.015em;
+  --art-display-shadow: none;
+  --art-kicker-font: inherit;
+
+  --fu-bg: var(--art-bg);
+  --fu-canvas: #10162a;
+  --fu-panel: var(--art-panel-solid);
+  --fu-sidebar: #141a30;
+  --fu-card: var(--art-raised);
+  --fu-button: var(--art-raised);
+  --fu-button-hover: var(--art-hover);
+  --fu-line: var(--art-line);
+  --fu-text: var(--art-text);
+  --fu-dim: var(--art-dim);
+  --fu-gold: var(--art-accent);
+}
+
+.app.film-ui[data-style="painterly"] .film-dark {
+  --fd-bg: var(--art-bg);
+  --fd-panel: var(--art-panel-solid);
+  --fd-raised: var(--art-raised);
+  --fd-line: var(--art-line);
+  --fd-text: var(--art-text);
+  --fd-dim: var(--art-dim);
+  --fd-gold: var(--art-accent);
+}
+
+.app.film-ui[data-style="painterly"] .chat-panel {
+  --ch-bg: #141a30;
+  --ch-card: #1b2340;
+  --ch-line: var(--art-line);
+  --ch-text: var(--art-text);
+  --ch-muted: var(--art-dim);
+  --ch-gold: var(--art-accent);
+}
+
+.app.film-ui[data-style="painterly"] .scene-studio.ss2.dark {
+  --ss-bg: #0f1528;
+  --ss-panel: #161e36;
+  --ss-raised: #1e2846;
+  --ss-line: var(--art-line);
+  --ss-text: var(--art-text);
+  --ss-dim: var(--art-dim);
+  --ss-gold: var(--art-accent);
+  --ss-gold-wash: var(--art-accent-wash);
+}
+
+.app.film-ui[data-style="painterly"] .about-page .about-card {
+  --ab-bg: #151c33;
+  --ab-card: #1b2440;
+  --ab-card-2: #222c4d;
+  --ab-line: var(--art-line);
+  --ab-soft: #222c4d;
+  --ab-text: var(--art-text);
+  --ab-dim: var(--art-dim);
+  --ab-gold: var(--art-accent);
+  --ab-gold-text: #ffdf8a;
+  background: var(--ab-bg);
+  border-color: var(--art-line-strong);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui[data-style="painterly"]::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+
+.app.film-ui[data-style="painterly"] .workspace-tab.active {
+  background: linear-gradient(155deg, rgb(34 44 76 / 0.94), rgb(22 28 52 / 0.96));
+  border: 1px solid var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui[data-style="painterly"] .start-v2 h1 {
+  font-size: clamp(32px, 4.1vw, 43px);
+}
+
+.app.film-ui[data-style="painterly"] .start-v2 h1 em {
+  font-style: italic;
+  background: linear-gradient(95deg, #ffe299 0%, #f5b041 55%, #f07b6b 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.app.film-ui[data-style="painterly"] .sound-studio .music-hero {
+  background: linear-gradient(125deg, rgb(242 190 92 / 0.18), rgb(52 132 196 / 0.18), rgb(18 24 44 / 0.84));
+  border: 1px solid var(--art-line-strong);
+  border-left: 4px solid #f2be5c;
+}
+
+.app.film-ui.film-ui[data-style="painterly"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="painterly"] .film-dark button.primary.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="painterly"] .scene-studio.ss2 button.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="painterly"] .run-btn:not(:disabled),
+.app.film-ui.film-ui[data-style="painterly"] .simple-view .simple-make:not(:disabled):not(.stop) {
+  background: var(--art-primary-bg);
+  color: var(--art-primary-ink);
+  border-color: var(--art-primary-border);
+  box-shadow: var(--art-primary-shadow);
+}
+
+.app.film-ui.film-ui[data-style="painterly"] button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="painterly"] .film-dark button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="painterly"] .scene-studio.ss2 button.primary:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="painterly"] .run-btn:hover:not(:disabled),
+.app.film-ui.film-ui[data-style="painterly"] .simple-view .simple-make:hover:not(:disabled):not(.stop) {
+  background: var(--art-primary-hover);
+}
+
+body:has(.app.dark[data-style="painterly"]) .flows-picklist-menu {
+  background: #151c33;
+  color: #fbf6ec;
+  border-color: rgb(244 202 122 / 0.36);
+}
+body:has(.app.dark[data-style="painterly"]) .flows-picklist-item[data-highlighted] {
+  background: #232f52;
+  color: #fbf6ec;
+}
+body:has(.app.dark[data-style="painterly"]) .flows-picklist-item[data-state=checked] {
+  background: rgb(242 190 92 / 0.18);
+  color: #ffe299;
+}
+
+/* STYLE 1 LIGHT: Cold-Press Watercolor Paper */
+.app.film-ui.light[data-style="painterly"] {
+  --art-bg: #f8f3e9;
+  --art-line: rgb(138 106 72 / 0.24);
+  --art-line-strong: rgb(138 106 72 / 0.42);
+  --art-panel: rgb(255 252 246 / 0.90);
+  --art-panel-solid: #fffcf6;
+  --art-raised: #f4ece0;
+  --art-hover: #ebe0cf;
+  --art-input-bg: #fffdf9;
+  --art-header-bg: rgb(250 245 236 / 0.95);
+  --art-subheader-bg: rgb(252 248 240 / 0.90);
+  --art-sidebar-bg: rgb(252 247 238 / 0.95);
+  --art-pill-bg: rgb(236 227 212 / 0.90);
+  --art-canvas-bg:
+    radial-gradient(660px 380px at 14% 12%, rgb(245 184 96 / 0.30), transparent 64%),
+    radial-gradient(720px 440px at 84% 16%, rgb(116 178 214 / 0.26), transparent 64%),
+    radial-gradient(640px 400px at 74% 86%, rgb(232 138 148 / 0.24), transparent 64%),
+    radial-gradient(560px 340px at 20% 82%, rgb(126 196 168 / 0.22), transparent 62%),
+    #f8f3e9;
+  --art-cut-bg: #f5eee2;
+  --art-crash-backdrop: rgb(248 243 233 / 0.94);
+  --art-text: #221a14;
+  --art-dim: #625345;
+  --art-accent: #b8541a;
+  --art-accent-wash: rgb(201 100 36 / 0.14);
+  --art-accent-ink: #fffaf2;
+  --art-card-shadow: 0 10px 26px rgb(84 58 28 / 0.09), inset 0 1px 0 #ffffff;
+  --art-primary-bg: linear-gradient(135deg, #a34610 0%, #8e2e2a 100%);
+  --art-primary-hover: linear-gradient(135deg, #b04e14 0%, #9b3531 100%);
+  --art-primary-ink: #fffaf2;
+  --art-primary-border: #8e2e2a;
+  --art-primary-shadow: 0 5px 18px rgb(142 46 42 / 0.24);
+
+  --fu-bg: var(--art-bg);
+  --fu-canvas: #f2eadc;
+  --fu-panel: var(--art-panel-solid);
+  --fu-sidebar: #faf4e8;
+  --fu-card: var(--art-panel-solid);
+  --fu-button: var(--art-panel-solid);
+  --fu-button-hover: var(--art-raised);
+  --fu-line: var(--art-line);
+  --fu-text: var(--art-text);
+  --fu-dim: var(--art-dim);
+  --fu-gold: var(--art-accent);
+  color: var(--art-text);
+}
+
+.app.film-ui.light[data-style="painterly"] .film-dark {
+  --fd-bg: var(--art-bg);
+  --fd-panel: var(--art-panel-solid);
+  --fd-raised: var(--art-raised);
+  --fd-line: var(--art-line);
+  --fd-text: var(--art-text);
+  --fd-dim: var(--art-dim);
+  --fd-gold: var(--art-accent);
+  color-scheme: light;
+}
+
+.app.film-ui.light[data-style="painterly"] .chat-panel {
+  --ch-bg: #faf4e8;
+  --ch-card: #fffcf6;
+  --ch-line: var(--art-line);
+  --ch-text: var(--art-text);
+  --ch-muted: var(--art-dim);
+  --ch-gold: var(--art-accent);
+}
+
+.app.film-ui.light[data-style="painterly"] .scene-studio.ss2 {
+  --ss-bg: #f6efe2;
+  --ss-panel: #fffcf6;
+  --ss-raised: #f3eadb;
+  --ss-line: var(--art-line);
+  --ss-text: var(--art-text);
+  --ss-dim: var(--art-dim);
+  --ss-gold: var(--art-accent);
+  --ss-gold-wash: var(--art-accent-wash);
+}
+
+.app.film-ui.light[data-style="painterly"] .about-page .about-card {
+  --ab-bg: #fffcf6;
+  --ab-card: #fffdf9;
+  --ab-card-2: #f5ede0;
+  --ab-line: var(--art-line);
+  --ab-soft: #efe5d5;
+  --ab-text: var(--art-text);
+  --ab-dim: var(--art-dim);
+  --ab-gold: var(--art-accent);
+  --ab-gold-text: #9e4512;
+  background: var(--ab-bg);
+  border-color: var(--art-line-strong);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui.light[data-style="painterly"]::after {
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+}
+
+.app.film-ui.light[data-style="painterly"] .workspace-tab {
+  color: #625345;
+}
+
+.app.film-ui.light[data-style="painterly"] .workspace-tab.active {
+  background: #fffdf9;
+  color: #221a14;
+  border-color: var(--art-line);
+  box-shadow: 0 2px 8px rgb(80 55 25 / 0.12);
+}
+
+.app.film-ui.light[data-style="painterly"] .start-v2 h1 em {
+  background: linear-gradient(95deg, #c96424 0%, #b83b5e 55%, #3d6cb9 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.app.film-ui.light[data-style="painterly"] .sound-studio .music-hero {
+  background: linear-gradient(125deg, rgb(245 184 96 / 0.24), rgb(116 178 214 / 0.18), rgb(255 252 246 / 0.90));
+  border: 1px solid var(--art-line);
+  border-left: 4px solid #c96424;
+  color: var(--art-text);
+}
+
+.app.film-ui.film-ui.light[data-style="painterly"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="painterly"] .film-dark button.primary.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="painterly"] .scene-studio.ss2 button.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="painterly"] .run-btn:not(:disabled),
+.app.film-ui.film-ui.light[data-style="painterly"] .simple-view .simple-make:not(:disabled):not(.stop) {
+  background: var(--art-primary-bg);
+  color: var(--art-primary-ink);
+  border-color: var(--art-primary-border);
+  box-shadow: var(--art-primary-shadow);
+}
+
+.app.film-ui.film-ui.light[data-style="painterly"] button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="painterly"] .film-dark button.primary.primary:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="painterly"] .scene-studio.ss2 button.primary:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="painterly"] .run-btn:hover:not(:disabled),
+.app.film-ui.film-ui.light[data-style="painterly"] .simple-view .simple-make:hover:not(:disabled):not(.stop) {
+  background: var(--art-primary-hover);
+}
+
+body:has(.app.light[data-style="painterly"]) .flows-picklist-menu {
+  background: #fffcf6;
+  color: #221a14;
+  border-color: rgb(138 106 72 / 0.38);
+}
+body:has(.app.light[data-style="painterly"]) .flows-picklist-item {
+  color: #221a14;
+}
+body:has(.app.light[data-style="painterly"]) .flows-picklist-item[data-highlighted] {
+  background: #f4ece0;
+  color: #221a14;
+}
+body:has(.app.light[data-style="painterly"]) .flows-picklist-item[data-state=checked] {
+  background: rgb(201 100 36 / 0.14);
+  color: #9e4512;
+}
+
+
+
+.app.film-ui[data-style="painterly"] .scene-studio.ss2 :is(.ss-prop-tile-btn, .ss-pose-card, .ss-light-chip, .ss-cam-preset-chip),
+.app.film-ui[data-style="sunset"] .scene-studio.ss2 :is(.ss-prop-tile-btn, .ss-pose-card, .ss-light-chip, .ss-cam-preset-chip) {
+  border-radius: 10px;
+}
+
+}

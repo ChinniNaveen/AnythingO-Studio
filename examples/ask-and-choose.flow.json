@@ -1,0 +1,233 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "Ask and choose",
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "data": {
+        "stepType": "start",
+        "title": "Start",
+        "execution": {
+          "variables": []
+        }
+      }
+    },
+    {
+      "id": "ask",
+      "position": {
+        "x": 260,
+        "y": 160
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "What should we make?",
+        "execution": {
+          "prompt": "Describe your idea and pick what to make.",
+          "fields": [
+            {
+              "name": "idea",
+              "label": "Your idea",
+              "type": "text",
+              "options": "",
+              "value": "a cat astronaut"
+            },
+            {
+              "name": "kind",
+              "label": "What should we make?",
+              "type": "choice",
+              "options": "image, video, audio, game",
+              "value": "image"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "which",
+      "position": {
+        "x": 540,
+        "y": 160
+      },
+      "data": {
+        "stepType": "decision",
+        "title": "Which kind?",
+        "execution": {
+          "outcomes": [
+            {
+              "id": "is-image",
+              "label": "Image",
+              "left": "{{vars.kind}}",
+              "op": "equals",
+              "right": "image"
+            },
+            {
+              "id": "is-video",
+              "label": "Video",
+              "left": "{{vars.kind}}",
+              "op": "equals",
+              "right": "video"
+            },
+            {
+              "id": "is-audio",
+              "label": "Audio",
+              "left": "{{vars.kind}}",
+              "op": "equals",
+              "right": "audio"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "img",
+      "position": {
+        "x": 860,
+        "y": -60
+      },
+      "data": {
+        "stepType": "image",
+        "title": "Make an image",
+        "execution": {
+          "action": "demo",
+          "text": "{{vars.idea}}"
+        }
+      }
+    },
+    {
+      "id": "vid",
+      "position": {
+        "x": 860,
+        "y": 90
+      },
+      "data": {
+        "stepType": "video",
+        "title": "Make a video",
+        "execution": {
+          "action": "demo",
+          "text": "{{vars.idea}}"
+        }
+      }
+    },
+    {
+      "id": "aud",
+      "position": {
+        "x": 860,
+        "y": 240
+      },
+      "data": {
+        "stepType": "audio",
+        "title": "Make a sound",
+        "execution": {
+          "action": "demo",
+          "text": "{{vars.idea}}"
+        }
+      }
+    },
+    {
+      "id": "game",
+      "position": {
+        "x": 860,
+        "y": 390
+      },
+      "data": {
+        "stepType": "game",
+        "title": "Make a game",
+        "execution": {
+          "action": "demo",
+          "text": "{{vars.idea}}"
+        }
+      }
+    },
+    {
+      "id": "result",
+      "position": {
+        "x": 1160,
+        "y": 160
+      },
+      "data": {
+        "stepType": "output",
+        "title": "Result",
+        "execution": {
+          "action": "output"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "position": {
+        "x": 1420,
+        "y": 160
+      },
+      "data": {
+        "stepType": "end",
+        "title": "End"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-ask-",
+      "source": "start",
+      "target": "ask"
+    },
+    {
+      "id": "ask-which-",
+      "source": "ask",
+      "target": "which"
+    },
+    {
+      "id": "which-is-image-img-",
+      "source": "which",
+      "target": "img",
+      "sourceHandle": "is-image"
+    },
+    {
+      "id": "which-is-video-vid-",
+      "source": "which",
+      "target": "vid",
+      "sourceHandle": "is-video"
+    },
+    {
+      "id": "which-is-audio-aud-",
+      "source": "which",
+      "target": "aud",
+      "sourceHandle": "is-audio"
+    },
+    {
+      "id": "which-default-game-",
+      "source": "which",
+      "target": "game",
+      "sourceHandle": "default"
+    },
+    {
+      "id": "img-result-",
+      "source": "img",
+      "target": "result"
+    },
+    {
+      "id": "vid-result-",
+      "source": "vid",
+      "target": "result"
+    },
+    {
+      "id": "aud-result-",
+      "source": "aud",
+      "target": "result"
+    },
+    {
+      "id": "game-result-",
+      "source": "game",
+      "target": "result"
+    },
+    {
+      "id": "result-end-",
+      "source": "result",
+      "target": "end"
+    }
+  ]
+}

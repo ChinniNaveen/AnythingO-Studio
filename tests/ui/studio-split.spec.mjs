@@ -1,0 +1,40 @@
+import { test, expect } from '@playwright/test';
+test.use({ channel: 'chrome' });
+test('3D workspace offers adjustable split and focused views', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: '3D Studio', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Split view', exact: true })).toBeVisible();
+  const divider = page.getByRole('separator', { name: 'Resize scene and camera views' });
+  await expect(divider).toHaveAttribute('aria-valuenow', '50');
+  await divider.focus(); await page.keyboard.press('ArrowRight');
+  await expect(divider).toHaveAttribute('aria-valuenow', '55');
+  await page.getByRole('button', { name: 'Scene only', exact: true }).click();
+  await expect(page.locator('.ss-camera-preview')).toBeHidden();
+  await page.getByRole('button', { name: 'Camera only', exact: true }).click();
+  await expect(page.locator('.ss-stage-wrap')).toBeHidden();
+  await page.getByRole('button', { name: 'Split view', exact: true }).click();
+  await expect(page.locator('.ss-camera-preview')).toBeVisible();
+  await expect(page.locator('.ss-stage-wrap')).toBeVisible();
+  await page.screenshot({ path: 'test-results/studio-split.png', fullPage: false });
+});
+
+for (const theme of ['Light', 'Dark']) test(`split workspace fits in ${theme} theme`, async ({page}) => {
+  await page.setViewportSize({width:1600,height:1000});
+  await page.goto('/');
+  await page.getByRole('button',{name:'Settings',exact:true}).click();
+  await page.getByRole('button',{name:theme,exact:true}).click();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'3D Studio',exact:true}).click();
+  const scene = page.locator('.ss-stage-wrap'); const camera = page.locator('.ss-camera-preview');
+  await expect(scene.locator('canvas')).toBeVisible(); await expect(camera.locator('canvas')).toBeVisible();
+  const a=await scene.boundingBox(), b=await camera.boundingBox();
+  expect(a.x+a.width).toBeLessThanOrEqual(b.x+1);
+  expect(b.x+b.width).toBeLessThanOrEqual(1600);
+  await page.getByRole('region',{name:'Shot workspace'}).getByRole('button',{name:'+ Box',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Box',exact:true})).toBeVisible();
+  await page.locator('.ss-body').evaluate(el=>el.scrollTop=0);
+  await page.screenshot({path:`test-results/studio-${theme}.png`});
+  await page.setViewportSize({width:760,height:900});
+  await expect(page.getByRole('separator',{name:'Resize scene and camera views'})).toBeHidden();
+  expect(await page.locator('.ss-workspace-center').evaluate(el=>el.scrollWidth <= el.clientWidth+1)).toBeTruthy();
+});

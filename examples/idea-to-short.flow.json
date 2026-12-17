@@ -1,0 +1,91 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "Idea to YouTube Short (drawn in code)",
+  "nodes": [
+    {
+      "id": "idea",
+      "position": {
+        "x": 0,
+        "y": 80
+      },
+      "data": {
+        "stepType": "input",
+        "title": "Short idea",
+        "execution": {
+          "action": "text",
+          "text": "A falling star dives into the sea beside a girl in a small boat, and comes back up as a whale made of stars."
+        }
+      }
+    },
+    {
+      "id": "make",
+      "position": {
+        "x": 280,
+        "y": 80
+      },
+      "data": {
+        "stepType": "video",
+        "title": "Write and draw the Short",
+        "description": "A writer model makes the story and a page that draws every frame and its sound in code. Studio renders it here with no graphics card.",
+        "execution": {
+          "action": "motion",
+          "text": "{{input}}",
+          "motionWriter": "claude:claude-opus-5-5",
+          "motionSeconds": 30,
+          "motionFormat": "vertical",
+          "motionFolder": "",
+          "motionName": "",
+          "motionCaptions": "",
+          "motionLogo": "",
+          "motionCheck": 2
+        }
+      }
+    },
+    {
+      "id": "watch",
+      "position": {
+        "x": 560,
+        "y": 80
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Watch and approve",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "position": {
+        "x": 840,
+        "y": 80
+      },
+      "data": {
+        "stepType": "output",
+        "title": "Short",
+        "execution": {
+          "action": "output"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "idea-make",
+      "source": "idea",
+      "target": "make"
+    },
+    {
+      "id": "make-watch",
+      "source": "make",
+      "target": "watch"
+    },
+    {
+      "id": "watch-save",
+      "source": "watch",
+      "target": "save"
+    }
+  ]
+}

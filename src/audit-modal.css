@@ -1,0 +1,1355 @@
+@layer components {
+/* Audit & Preview — Unified tokens & layout for both inline Films tab and native <dialog> modal */
+/* Local design tokens harmonize across Dark + Light + all 5 Studio themes
+   (Classic, Painterly, Anime, Pencil, Sunset) without low-contrast light-mode --fd-gold leaks. */
+.audit-view {
+  --au-bg: var(--art-bg, var(--fd-bg, var(--st-bg, #0b0c10)));
+  --au-canvas: var(--art-bg, var(--st-canvas, var(--fd-bg, #0e1015)));
+  --au-panel: var(--art-panel-solid, var(--fd-panel, var(--st-panel, #13151c)));
+  --au-raised: var(--art-raised, var(--fd-raised, var(--st-raised, #1a1d26)));
+  --au-hover: var(--art-hover, var(--st-hover, #222633));
+  --au-line: var(--art-line, var(--fd-line, var(--st-line, rgb(255 255 255 / 0.11))));
+  --au-line-strong: var(--art-line-strong, var(--st-line-strong, var(--fd-line, rgb(255 255 255 / 0.18))));
+  --au-text: var(--art-text, var(--fd-text, var(--st-text, #f0f2f6)));
+  --au-dim: var(--art-dim, var(--fd-dim, var(--st-dim, #929aa8)));
+  --au-accent: var(--art-accent, var(--st-gold, var(--fd-gold, #e6b84c)));
+  --au-accent-wash: var(--art-accent-wash, var(--st-gold-wash, rgb(230 184 76 / 0.14)));
+  --au-radius: var(--art-radius, 14px);
+  color: var(--au-text);
+}
+.app.light .audit-view {
+  --au-accent: var(--art-accent, var(--st-gold, #9a6500));
+  --au-accent-wash: var(--art-accent-wash, var(--st-gold-wash, rgb(184 123 0 / 0.12)));
+}
+/* Keep crisp outer frames in Anime/Pencil Light while softening internal hairlines */
+.app.light[data-style="anime"] .audit-view,
+.app.light[data-style="pencil"] .audit-view {
+  --au-line: var(--fd-line, rgb(34 46 84 / 0.3));
+}
+/* Native <dialog> top-layer modal */
+dialog.audit-modal[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(1340px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  height: min(880px, calc(100dvh - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: var(--art-border-width, 1px) solid var(--au-line-strong);
+  border-radius: var(--au-radius);
+  background: var(--au-panel);
+  color: var(--au-text);
+  box-shadow: var(--art-card-shadow, 0 24px 64px rgb(0 0 0 / 0.52));
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+dialog.audit-modal:modal {
+  overscroll-behavior: contain;
+}
+dialog.audit-modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(6 10 18 / 0.72);
+  backdrop-filter: blur(4px);
+}
+.audit-modal-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+/* Inline Films -> Audit & Preview tab host + workspace card */
+.movie-content.audit-tab-main,
+.movie-content:has(> .audit-inline-panel),
+.movie-content:has(> .audit-tab-workspace) {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  padding: 10px 14px 14px;
+}
+.movie-content.audit-tab-main > :not(.audit-inline-panel):not(.audit-tab-workspace),
+.movie-content:has(> .audit-inline-panel) > :not(.audit-inline-panel),
+.movie-content:has(> .audit-tab-workspace) > :not(.audit-tab-workspace) {
+  flex: 0 0 auto;
+}
+.audit-tab-workspace {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.audit-inline-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: var(--art-border-width, 1px) solid var(--au-line-strong);
+  border-radius: var(--au-radius);
+  background: var(--au-panel);
+  color: var(--au-text);
+  box-shadow: var(--art-card-shadow, var(--st-shadow, 0 10px 28px rgb(0 0 0 / 0.22)));
+}
+.audit-tab-workspace > .audit-inline-panel,
+.movie-content.audit-tab-main > .audit-inline-panel,
+.movie-content:has(> .audit-inline-panel) > .audit-inline-panel,
+.movie-page > .audit-inline-panel {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+/* Panel Header (uses <div>, never <header>, to avoid top-shell header button & drag overrides) */
+.audit-modal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--au-line);
+  background: var(--au-panel);
+  flex: 0 0 auto;
+}
+.audit-modal-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 300px;
+}
+.audit-modal-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.audit-modal-title-row h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--au-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: min(440px, 100%);
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.audit-mode-badge {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-raised);
+  color: var(--au-dim);
+}
+.audit-status-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+.audit-status-pill.pass {
+  background: rgb(46 184 114 / 0.16);
+  border-color: rgb(62 194 130 / 0.42);
+  color: #5ee2a0;
+}
+.audit-status-pill.warn {
+  background: rgb(245 158 11 / 0.16);
+  border-color: rgb(245 158 11 / 0.45);
+  color: #fbbf24;
+}
+.audit-status-pill.error {
+  background: rgb(239 68 68 / 0.18);
+  border-color: rgb(239 68 68 / 0.48);
+  color: #f87171;
+}
+.app.light .audit-status-pill.pass {
+  background: rgb(22 138 83 / 0.12);
+  border-color: rgb(22 138 83 / 0.36);
+  color: #11633b;
+}
+.app.light .audit-status-pill.warn {
+  background: rgb(180 100 0 / 0.12);
+  border-color: rgb(180 100 0 / 0.38);
+  color: #7c4200;
+}
+.app.light .audit-status-pill.error {
+  background: rgb(185 28 28 / 0.11);
+  border-color: rgb(185 28 28 / 0.36);
+  color: #a31616;
+}
+.audit-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 11px;
+  font-size: 12px;
+  color: var(--au-dim);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.audit-stats strong {
+  color: var(--au-text);
+  font-weight: 600;
+}
+.audit-film-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 280px;
+  color: var(--au-dim);
+  padding-left: 8px;
+  border-left: 1px solid var(--au-line);
+}
+.audit-film-path:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.audit-film-path svg {
+  flex: 0 0 auto;
+  opacity: 0.8;
+}
+.audit-film-path > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.audit-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+}
+/* High-specificity button rules (>= 0,4,1) override src/styles.css:1644 (.app.film-ui button:not(..., .cast-strip button) = 0,3,2) */
+.audit-view .audit-modal-actions button.audit-head-btn,
+.app.film-ui .audit-view .audit-modal-actions button.audit-head-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-raised);
+  color: var(--au-text);
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1;
+  white-space: nowrap;
+}
+.audit-view .audit-modal-actions button.audit-head-btn:hover:not(:disabled),
+.app.film-ui .audit-view .audit-modal-actions button.audit-head-btn:hover:not(:disabled) {
+  background: var(--au-hover);
+  border-color: var(--au-accent);
+  color: var(--au-text);
+}
+.audit-view .audit-modal-actions button.audit-head-btn[aria-pressed="true"],
+.app.film-ui .audit-view .audit-modal-actions button.audit-head-btn[aria-pressed="true"] {
+  border-color: var(--au-accent);
+  background: var(--au-accent-wash);
+  color: var(--au-text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--au-accent) 45%, transparent);
+}
+.audit-view .audit-modal-actions button.audit-close-btn,
+.app.film-ui .audit-view .audit-modal-actions button.audit-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-raised);
+  color: var(--au-text);
+}
+.audit-view .audit-modal-actions button.audit-close-btn:hover:not(:disabled),
+.app.film-ui .audit-view .audit-modal-actions button.audit-close-btn:hover:not(:disabled) {
+  background: var(--au-hover);
+  border-color: var(--au-accent);
+}
+/* Pre-export warning banner */
+.audit-export-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 9px 16px;
+  background: rgb(239 68 68 / 0.14);
+  border-bottom: 1px solid rgb(239 68 68 / 0.35);
+  color: var(--au-text);
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+.app.light .audit-export-banner {
+  background: rgb(220 38 38 / 0.08);
+  border-bottom-color: rgb(220 38 38 / 0.28);
+}
+.audit-export-banner-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+/* Pre-render sign-off bar (Board mode) */
+.audit-signoff-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--au-line);
+  background: var(--au-raised);
+  font-size: 12.5px;
+  line-height: 1.35;
+  flex: 0 0 auto;
+}
+.audit-signoff-hint {
+  color: var(--au-dim);
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.audit-signoff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 650;
+  background: rgb(46 184 114 / 0.16);
+  border: 1px solid rgb(62 194 130 / 0.44);
+  color: #5ee2a0;
+  flex: 0 0 auto;
+}
+.app.light .audit-signoff-pill {
+  background: rgb(22 138 83 / 0.12);
+  border-color: rgb(22 138 83 / 0.35);
+  color: #11633b;
+}
+.audit-view button.audit-signoff-btn,
+.app.film-ui .audit-view button.audit-signoff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.audit-view button.audit-signoff-btn.warn,
+.app.film-ui .audit-view button.audit-signoff-btn.warn {
+  border: 1px solid rgb(245 158 11 / 0.65);
+  color: #fbbf24;
+  background: rgb(245 158 11 / 0.13);
+}
+.audit-view button.audit-signoff-btn.warn:hover:not(:disabled),
+.app.film-ui .audit-view button.audit-signoff-btn.warn:hover:not(:disabled) {
+  border-color: rgb(251 191 36 / 0.85);
+  background: rgb(245 158 11 / 0.22);
+  color: #fde68a;
+}
+.app.light.film-ui .audit-view button.audit-signoff-btn.warn,
+.app.light .audit-view button.audit-signoff-btn.warn {
+  border-color: rgb(180 100 0 / 0.55);
+  color: #7c4200;
+  background: rgb(180 100 0 / 0.1);
+}
+.app.light.film-ui .audit-view button.audit-signoff-btn.warn:hover:not(:disabled),
+.app.light .audit-view button.audit-signoff-btn.warn:hover:not(:disabled) {
+  border-color: rgb(180 100 0 / 0.78);
+  background: rgb(180 100 0 / 0.16);
+  color: #5c3000;
+}
+/* Loading, Error, and Empty states */
+.audit-modal-state {
+  flex: 1 1 0;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--au-bg);
+  color: var(--au-text);
+  overflow: auto;
+}
+.audit-modal-state p {
+  margin: 0;
+  color: var(--au-dim);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.audit-empty-card {
+  max-width: 460px;
+  width: 100%;
+  padding: 26px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--art-card-shadow, 0 8px 24px rgb(0 0 0 / 0.18));
+}
+.audit-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-accent-wash);
+  color: var(--au-accent);
+}
+.audit-empty-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--au-text);
+}
+.audit-empty-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--au-dim);
+}
+.audit-empty-hint {
+  font-style: italic;
+}
+.audit-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--au-line-strong);
+  border-top-color: var(--au-accent);
+  animation: audit-spin 0.8s linear infinite;
+}
+@keyframes audit-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .audit-spinner {
+    animation: none;
+    border-top-color: var(--au-accent);
+  }
+}
+.audit-error-box {
+  max-width: 520px;
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid rgb(239 68 68 / 0.42);
+  background: rgb(239 68 68 / 0.12);
+  color: var(--au-text);
+  display: grid;
+  gap: 10px;
+}
+.app.light .audit-error-box {
+  background: rgb(220 38 38 / 0.08);
+  border-color: rgb(220 38 38 / 0.34);
+}
+.audit-error-box p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--au-text);
+}
+.audit-error-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+/* Main two-column workspace: Contact Sheets / Video Audit + Issues sidebar */
+.audit-modal-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(308px, 368px);
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .audit-modal-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(220px, 1fr) minmax(190px, 42%);
+  }
+}
+.audit-sheet-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--au-bg);
+  border-right: 1px solid var(--au-line);
+}
+@media (max-width: 900px) {
+  .audit-sheet-pane {
+    border-right: 0;
+    border-bottom: 1px solid var(--au-line);
+  }
+}
+/* Sub-toolbar inside Sheet/Video pane */
+.audit-sheet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--au-line);
+  background: var(--au-panel);
+  flex: 0 0 auto;
+}
+.audit-sheet-bar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+}
+.audit-view-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-bg);
+  gap: 3px;
+  flex: 0 0 auto;
+}
+.audit-view .audit-view-switch button,
+.app.film-ui .audit-view .audit-view-switch button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 26px;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--au-dim);
+  box-shadow: none;
+}
+.audit-view .audit-view-switch button:hover:not(:disabled),
+.app.film-ui .audit-view .audit-view-switch button:hover:not(:disabled) {
+  color: var(--au-text);
+  background: var(--au-raised);
+}
+.audit-view .audit-view-switch button[aria-selected="true"],
+.audit-view .audit-view-switch button.active,
+.app.film-ui .audit-view .audit-view-switch button[aria-selected="true"],
+.app.film-ui .audit-view .audit-view-switch button.active {
+  background: var(--au-raised);
+  border-color: var(--au-accent);
+  color: var(--au-text);
+  box-shadow: inset 0 -2px 0 var(--au-accent);
+}
+.audit-page-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  max-width: 100%;
+}
+.audit-view .audit-page-tabs button,
+.app.film-ui .audit-view .audit-page-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 26px;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 7px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-raised);
+  color: var(--au-dim);
+  box-shadow: none;
+}
+.audit-view .audit-page-tabs button:hover:not(:disabled),
+.app.film-ui .audit-view .audit-page-tabs button:hover:not(:disabled) {
+  color: var(--au-text);
+  background: var(--au-hover);
+}
+.audit-view .audit-page-tabs button[aria-selected="true"],
+.audit-view .audit-page-tabs button.active,
+.app.film-ui .audit-view .audit-page-tabs button[aria-selected="true"],
+.app.film-ui .audit-view .audit-page-tabs button.active {
+  border-color: var(--au-accent);
+  background: var(--au-accent-wash);
+  color: var(--au-text);
+  box-shadow: inset 0 -2px 0 var(--au-accent);
+}
+.audit-sheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 12px;
+  color: var(--au-dim);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+.audit-view .audit-sheet-meta button,
+.app.film-ui .audit-view .audit-sheet-meta button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 26px;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 7px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-raised);
+  color: var(--au-text);
+}
+.audit-view .audit-sheet-meta button:hover:not(:disabled),
+.app.film-ui .audit-view .audit-sheet-meta button:hover:not(:disabled) {
+  background: var(--au-hover);
+  border-color: var(--au-accent);
+}
+.audit-sheet-viewport {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.audit-sheet-viewport.zoomed {
+  justify-content: flex-start;
+}
+.audit-sheet-viewport img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--au-line-strong);
+  background: #0b0e14;
+  cursor: zoom-in;
+}
+.audit-sheet-viewport.zoomed img {
+  width: 150%;
+  max-width: none;
+  cursor: zoom-out;
+}
+/* Video Audit player + Beat Timeline Strip (locked so video NEVER squeezes timeline at 1280x720 or 1024x640) */
+.audit-video-pane {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  overflow: hidden;
+}
+.audit-video-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 150px;
+  width: 100%;
+  background: #05070b;
+  border: 1px solid var(--au-line-strong);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.audit-video-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.audit-video-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--au-line);
+  background: var(--au-panel);
+  font-size: 12px;
+  color: var(--au-dim);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+.audit-video-meta-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.audit-video-audio-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-raised);
+  color: var(--au-text);
+}
+.audit-video-audio-badge.synced {
+  background: rgb(46 184 114 / 0.14);
+  border-color: rgb(62 194 130 / 0.4);
+  color: #5ee2a0;
+}
+.app.light .audit-video-audio-badge.synced {
+  background: rgb(22 138 83 / 0.12);
+  border-color: rgb(22 138 83 / 0.35);
+  color: #11633b;
+}
+.audit-view .audit-video-meta button,
+.app.film-ui .audit-view .audit-video-meta button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  min-height: 26px;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 7px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-raised);
+  color: var(--au-text);
+}
+.audit-view .audit-video-meta button:hover:not(:disabled),
+.app.film-ui .audit-view .audit-video-meta button:hover:not(:disabled) {
+  background: var(--au-hover);
+  border-color: var(--au-accent);
+}
+.audit-beat-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 3px 2px 6px;
+  flex: 0 0 auto;
+  scrollbar-width: thin;
+}
+.audit-view button.audit-beat-pill,
+.app.film-ui .audit-view button.audit-beat-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 3px;
+  flex: 0 0 auto;
+  min-width: 118px;
+  max-width: 164px;
+  height: auto;
+  min-height: 46px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--au-line-strong);
+  border-bottom-width: 3px;
+  background: var(--au-panel);
+  color: var(--au-text);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  white-space: normal;
+  box-shadow: none;
+}
+.audit-view button.audit-beat-pill:hover:not(:disabled),
+.app.film-ui .audit-view button.audit-beat-pill:hover:not(:disabled) {
+  background: var(--au-hover);
+  border-top-color: var(--au-accent);
+  border-left-color: var(--au-accent);
+  border-right-color: var(--au-accent);
+}
+.audit-view button.audit-beat-pill:active:not(:disabled),
+.app.film-ui .audit-view button.audit-beat-pill:active:not(:disabled) {
+  transform: none;
+}
+.audit-view button.audit-beat-pill.status-error,
+.app.film-ui .audit-view button.audit-beat-pill.status-error {
+  border-bottom-color: #ef4444;
+}
+.audit-view button.audit-beat-pill.status-warn,
+.app.film-ui .audit-view button.audit-beat-pill.status-warn {
+  border-bottom-color: #f59e0b;
+}
+.audit-view button.audit-beat-pill.status-pass,
+.app.film-ui .audit-view button.audit-beat-pill.status-pass {
+  border-bottom-color: #22c55e;
+}
+.audit-view button.audit-beat-pill.active,
+.app.film-ui .audit-view button.audit-beat-pill.active {
+  border-top-color: var(--au-accent);
+  border-left-color: var(--au-accent);
+  border-right-color: var(--au-accent);
+  background: var(--au-accent-wash);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--au-accent) 55%, transparent);
+}
+.audit-beat-pill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--au-text);
+}
+.audit-beat-pill-label {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--au-dim);
+  font-size: 11px;
+}
+/* Issues Sidebar */
+.audit-issues-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--au-panel);
+}
+.audit-issue-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--au-line);
+  background: var(--au-panel);
+  flex: 0 0 auto;
+}
+.audit-view .audit-issue-filters button,
+.app.film-ui .audit-view .audit-issue-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 26px;
+  height: 26px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 7px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-raised);
+  color: var(--au-dim);
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+.audit-view .audit-issue-filters button:hover:not(:disabled),
+.app.film-ui .audit-view .audit-issue-filters button:hover:not(:disabled) {
+  background: var(--au-hover);
+  color: var(--au-text);
+}
+.audit-view .audit-issue-filters button.active,
+.audit-view .audit-issue-filters button[aria-pressed="true"],
+.app.film-ui .audit-view .audit-issue-filters button.active,
+.app.film-ui .audit-view .audit-issue-filters button[aria-pressed="true"] {
+  border-color: var(--au-accent);
+  background: var(--au-accent-wash);
+  color: var(--au-text);
+  box-shadow: inset 0 -2px 0 var(--au-accent);
+}
+.audit-view .audit-issue-filters button.filter-error.active,
+.app.film-ui .audit-view .audit-issue-filters button.filter-error.active {
+  border-color: rgb(239 68 68 / 0.65);
+  background: rgb(239 68 68 / 0.16);
+  box-shadow: inset 0 -2px 0 #ef4444;
+}
+.audit-view .audit-issue-filters button.filter-warn.active,
+.app.film-ui .audit-view .audit-issue-filters button.filter-warn.active {
+  border-color: rgb(245 158 11 / 0.65);
+  background: rgb(245 158 11 / 0.16);
+  box-shadow: inset 0 -2px 0 #f59e0b;
+}
+.audit-view .audit-issue-filters button.filter-info.active,
+.app.film-ui .audit-view .audit-issue-filters button.filter-info.active {
+  border-color: rgb(96 165 250 / 0.65);
+  background: rgb(96 165 250 / 0.16);
+  box-shadow: inset 0 -2px 0 #60a5fa;
+}
+.audit-issues-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 10px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* Keep the bottom Audit issue card scrollable clear of the bottom-right floating Chat FAB */
+.audit-inline-panel .audit-issues-list {
+  padding-bottom: 72px;
+}
+/* CRITICAL FIX: Issue rows & cards MUST have flex: 0 0 auto, height: auto, white-space: normal,
+   and specificity >= (0,4,1) so styles.css:1644 (0,3,2) NEVER crushes rows to 34px or overlaps text. */
+.audit-view .audit-issue-row,
+.audit-view button.audit-issue-row,
+.app.film-ui .audit-view .audit-issue-row,
+.app.film-ui .audit-view button.audit-issue-row,
+.audit-view .audit-issue-card,
+.app.film-ui .audit-view .audit-issue-card {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 10px 11px;
+  text-align: left;
+  white-space: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  border-radius: 10px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-raised);
+  color: var(--au-text);
+  box-sizing: border-box;
+  box-shadow: none;
+  overflow: visible;
+}
+.audit-view button.audit-issue-row,
+.app.film-ui .audit-view button.audit-issue-row {
+  cursor: pointer;
+}
+.audit-view .audit-issue-row.static,
+.audit-view .audit-issue-card.static {
+  cursor: default;
+}
+.audit-view button.audit-issue-row:hover:not(:disabled),
+.app.film-ui .audit-view button.audit-issue-row:hover:not(:disabled),
+.audit-view .audit-issue-card:not(.static):hover,
+.app.film-ui .audit-view .audit-issue-card:not(.static):hover {
+  border-color: var(--au-accent);
+  background: var(--au-hover);
+  box-shadow: none;
+}
+.audit-view button.audit-issue-row:active:not(:disabled),
+.app.film-ui .audit-view button.audit-issue-row:active:not(:disabled) {
+  transform: none;
+}
+.audit-view .audit-issue-row.severity-error,
+.audit-view button.audit-issue-row.severity-error,
+.app.film-ui .audit-view .audit-issue-row.severity-error,
+.app.film-ui .audit-view button.audit-issue-row.severity-error,
+.audit-view .audit-issue-card.severity-error {
+  border-left: 3px solid #ef4444;
+}
+.audit-view .audit-issue-row.severity-warn,
+.audit-view button.audit-issue-row.severity-warn,
+.app.film-ui .audit-view .audit-issue-row.severity-warn,
+.app.film-ui .audit-view button.audit-issue-row.severity-warn,
+.audit-view .audit-issue-card.severity-warn {
+  border-left: 3px solid #f59e0b;
+}
+.audit-view .audit-issue-row.severity-info,
+.audit-view button.audit-issue-row.severity-info,
+.app.film-ui .audit-view .audit-issue-row.severity-info,
+.app.film-ui .audit-view button.audit-issue-row.severity-info,
+.audit-view .audit-issue-card.severity-info {
+  border-left: 3px solid #60a5fa;
+}
+/* Video Audit issue card body (interactive button or static summary div) */
+.audit-view .audit-issue-main,
+.audit-view button.audit-issue-main,
+.app.film-ui .audit-view .audit-issue-main,
+.app.film-ui .audit-view button.audit-issue-main {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  box-shadow: none;
+  cursor: pointer;
+}
+.audit-view .audit-issue-main.static {
+  cursor: default;
+}
+.audit-view button.audit-issue-main:hover:not(:disabled),
+.app.film-ui .audit-view button.audit-issue-main:hover:not(:disabled) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.audit-view button.audit-issue-main:active:not(:disabled),
+.app.film-ui .audit-view button.audit-issue-main:active:not(:disabled) {
+  transform: none;
+}
+.audit-view button.audit-issue-main:focus-visible,
+.app.film-ui .audit-view button.audit-issue-main:focus-visible {
+  outline: 2px solid var(--au-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.audit-issue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  flex: 0 0 auto;
+}
+.audit-view button.audit-issue-act,
+.app.film-ui .audit-view button.audit-issue-act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  min-height: 24px;
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 6px;
+  border: 1px solid var(--au-line-strong);
+  background: var(--au-panel);
+  color: var(--au-text);
+  box-shadow: none;
+}
+.audit-view button.audit-issue-act:hover:not(:disabled),
+.app.film-ui .audit-view button.audit-issue-act:hover:not(:disabled) {
+  background: var(--au-accent-wash);
+  border-color: var(--au-accent);
+  color: var(--au-text);
+}
+.audit-issue-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  width: 100%;
+  flex: 0 0 auto;
+}
+.audit-issue-badge {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.audit-issue-badge.error {
+  background: rgb(239 68 68 / 0.2);
+  color: #fca5a5;
+}
+.audit-issue-badge.warn {
+  background: rgb(245 158 11 / 0.2);
+  color: #fcd34d;
+}
+.audit-issue-badge.info {
+  background: rgb(96 165 250 / 0.2);
+  color: #93c5fd;
+}
+.app.light .audit-issue-badge.error {
+  background: rgb(220 38 38 / 0.12);
+  color: #a31616;
+}
+.app.light .audit-issue-badge.warn {
+  background: rgb(180 100 0 / 0.14);
+  color: #7c4200;
+}
+.app.light .audit-issue-badge.info {
+  background: rgb(37 99 235 / 0.12);
+  color: #1d4ed8;
+}
+.audit-issue-where {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--au-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.audit-issue-msg {
+  display: block;
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--au-text);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.audit-issues-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--au-dim);
+}
+/* Explicit disabled & unclipped keyboard focus rings across all 5 styles and overflow containers */
+.audit-view .audit-modal-actions button:disabled,
+.app.film-ui .audit-view .audit-modal-actions button:disabled,
+.audit-view button.audit-signoff-btn:disabled,
+.app.film-ui .audit-view button.audit-signoff-btn:disabled,
+.audit-view .audit-sheet-meta button:disabled,
+.app.film-ui .audit-view .audit-sheet-meta button:disabled,
+.audit-view .audit-video-meta button:disabled,
+.app.film-ui .audit-view .audit-video-meta button:disabled,
+.audit-view button.audit-issue-act:disabled,
+.app.film-ui .audit-view button.audit-issue-act:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+.audit-view button:focus-visible,
+.app.film-ui .audit-view button:focus-visible {
+  outline: 2px solid var(--au-accent);
+  outline-offset: 2px;
+}
+.audit-view :is(.audit-issue-row, .audit-beat-pill, .audit-view-switch button, .audit-page-tabs button, .audit-issue-filters button):focus-visible,
+.app.film-ui .audit-view :is(.audit-issue-row, .audit-beat-pill, .audit-view-switch button, .audit-page-tabs button, .audit-issue-filters button):focus-visible {
+  outline: 2px solid var(--au-accent);
+  outline-offset: -2px;
+}
+/* Compact 1024x640 / narrow-window fit: keeps sheet bar & issue filters on single rows */
+@media (max-width: 1120px) {
+  .movie-content.audit-tab-main,
+  .movie-content:has(> .audit-inline-panel),
+  .movie-content:has(> .audit-tab-workspace) {
+    padding: 8px 10px 10px;
+  }
+
+  .audit-modal-head {
+    padding: 8px 12px;
+    gap: 6px 10px;
+  }
+
+  .audit-modal-title-group {
+    flex: 1 1 240px;
+  }
+
+  .audit-modal-title-row h2 {
+    font-size: 15px;
+    max-width: min(290px, 100%);
+  }
+
+  .audit-film-path {
+    max-width: 165px;
+  }
+
+  .audit-view .audit-modal-actions button.audit-head-btn,
+  .app.film-ui .audit-view .audit-modal-actions button.audit-head-btn {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .audit-signoff-bar {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .audit-modal-body {
+    grid-template-columns: minmax(0, 1fr) minmax(276px, 304px);
+  }
+
+  .audit-sheet-bar {
+    padding: 6px 10px;
+    gap: 6px 8px;
+  }
+
+  .audit-sheet-bar-left {
+    gap: 6px;
+  }
+
+  .audit-view .audit-view-switch button,
+  .app.film-ui .audit-view .audit-view-switch button,
+  .audit-view .audit-page-tabs button,
+  .app.film-ui .audit-view .audit-page-tabs button,
+  .audit-view .audit-sheet-meta button,
+  .app.film-ui .audit-view .audit-sheet-meta button {
+    padding: 0 6.5px;
+    font-size: 11px;
+  }
+
+  .audit-sheet-meta {
+    gap: 5px 7px;
+    font-size: 11px;
+  }
+
+  .audit-video-pane {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .audit-issue-filters {
+    padding: 7px 8px;
+    gap: 4px;
+  }
+
+  .audit-view .audit-issue-filters button,
+  .app.film-ui .audit-view .audit-issue-filters button {
+    padding: 0 6.5px;
+    font-size: 11px;
+  }
+
+  .audit-issues-list {
+    padding: 8px 10px 12px;
+    gap: 7px;
+  }
+
+  .audit-inline-panel .audit-issues-list {
+    padding-bottom: 72px;
+  }
+}
+/* Forced Colors (Windows High Contrast): keep active states & severity markers clear without relying on box-shadow */
+@media (forced-colors: active) {
+  .audit-view .audit-view-switch button[aria-selected="true"],
+  .audit-view .audit-page-tabs button[aria-selected="true"],
+  .audit-view .audit-issue-filters button[aria-pressed="true"],
+  .audit-view .audit-modal-actions button.audit-head-btn[aria-pressed="true"],
+  .audit-view button.audit-beat-pill.active {
+    border: 2px solid Highlight;
+    outline: 1px solid Highlight;
+  }
+
+  .audit-status-pill,
+  .audit-issue-badge,
+  .audit-signoff-pill,
+  .audit-video-audio-badge {
+    border: 1px solid CanvasText;
+  }
+}
+/* Pre-export soft warning banner inside CutEditor's <dialog ref={exportBox}> */
+.cut-export-audit-warn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid rgb(245 158 11 / 0.45);
+  background: rgb(245 158 11 / 0.13);
+  color: var(--fd-text, var(--st-text, #f0f2f6));
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.app.light .cut-export-audit-warn {
+  background: rgb(217 119 6 / 0.1);
+  border-color: rgb(217 119 6 / 0.35);
+}
+.cut-export-audit-warn button {
+  flex: none;
+}
+}

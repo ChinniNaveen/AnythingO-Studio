@@ -1,0 +1,49 @@
+@layer components {
+/* Films → Brain (#115). Scoped under .film-dark like the other film pages. */
+.film-dark .brain-page .brain-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 8px 0 14px; }
+.film-dark .brain-page .brain-tools label { display: grid; gap: 4px; font-size: 13px; color: var(--fd-dim); }
+.film-dark .brain-page .brain-search input { min-width: min(320px, 70vw); }
+.film-dark .brain-page .brain-lists { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+@media (max-width: 1100px) { .film-dark .brain-page .brain-lists { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .film-dark .brain-page .brain-lists { grid-template-columns: 1fr; } }
+.film-dark .brain-page .brain-list { background: var(--fd-panel); border: 1px solid var(--fd-line); border-radius: 8px; padding: 12px; min-width: 0; }
+.film-dark .brain-page .brain-list header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.film-dark .brain-page .brain-list h3 { margin: 0; font-size: 16px; }
+.film-dark .brain-page .brain-list ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.film-dark .brain-page .brain-item { background: var(--fd-raised); border-radius: 6px; padding: 8px 10px; display: grid; gap: 4px; }
+.film-dark .brain-page .brain-item p { margin: 0; color: var(--fd-text); overflow-wrap: anywhere; }
+.film-dark .brain-page .brain-item small { color: var(--fd-dim); }
+.film-dark .brain-page .brain-item.paused p { opacity: 0.55; text-decoration: line-through; }
+.film-dark .brain-page .brain-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.film-dark .brain-page .brain-actions button { padding: 3px 9px; font-size: 12px; }
+.film-dark .brain-page .brain-form { display: grid; gap: 8px; background: var(--fd-panel); border: 1px solid var(--fd-gold); border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+.film-dark .brain-page .brain-list .brain-form { margin: 0; }
+.film-dark .brain-page .brain-form label { display: grid; gap: 4px; font-size: 13px; color: var(--fd-dim); }
+.film-dark .brain-page .brain-form textarea { width: 100%; box-sizing: border-box; }
+.film-dark .brain-page .brain-form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.film-dark .brain-page .brain-none { margin: 8px 0 0; }
+/* The drawer's "Remember this" and "Brain used" (ShotDrawer). */
+.film-dark .brain-used { color: var(--fd-dim); font-size: 12px; cursor: help; }
+.film-dark .remember-this { margin-top: 8px; }
+/* The Studio brain popup (top bar), 0.6.164: the same window as About and Templates. A fixed header with the close
+   button in the corner; the brain scrolls below it. */
+.brain-popup .brain-card { box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; width: min(1180px, 100%); max-width: 100%; height: min(760px, calc(100vh - var(--flows-header, 52px) - 36px)); max-height: 100%;
+  border-radius: 16px; background: var(--fd-bg); color: var(--fd-text); border: 1px solid var(--fd-line); box-shadow: 0 30px 80px rgb(0 0 0 / .5); }
+.app.light .brain-popup .brain-card { box-shadow: 0 30px 80px rgb(15 23 42 / .25); }
+.brain-popup .brain-card-head { flex: none; display: flex; align-items: center; gap: 14px; padding: 16px 18px 16px 22px; border-bottom: 1px solid var(--fd-line); background: transparent; }
+.brain-popup .brain-card-head > div { flex: 1; min-width: 0; }
+.brain-popup .brain-card-head h2 { margin: 0; font-size: 19px; line-height: 1.25; }
+.brain-popup .brain-card-head p { margin: 2px 0 0; font-size: 13px; color: var(--fd-dim); }
+.brain-popup .brain-card-mark { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; color: #1a1306; background: linear-gradient(135deg, #f3cf72, #d99a2b); box-shadow: 0 6px 18px rgb(224 176 74 / .25); }
+.app.film-ui .brain-popup .brain-card .brain-card-close { flex: none; width: 34px; min-width: 34px; height: 34px; min-height: 34px; padding: 0; display: grid; place-items: center; border-radius: 9px; background: transparent; border: 1px solid var(--fd-line); color: var(--fd-dim); box-shadow: none; }
+.app.film-ui .brain-popup .brain-card .brain-card-close:hover { background: var(--fd-raised); color: var(--fd-text); }
+.brain-popup .brain-page { flex: 1; min-height: 0; overflow: auto; padding: 4px 22px 22px; scrollbar-width: thin; }
+/* The header already names the brain; the page keeps only its Add button on that row. */
+.brain-popup .brain-page > .film-section-heading { position: relative; z-index: 1; justify-content: flex-end; margin: 14px 0 -50px; pointer-events: none; }
+.brain-popup .brain-page > .film-section-heading > button { pointer-events: auto; }
+/* Add sits on the same row as the brain tabs */
+.brain-popup .brain-page .brain-scopes { justify-content: flex-start; margin-top: 14px; }
+.brain-popup .brain-page > .film-section-heading > div { display: none; }
+.film-dark .brain-page .brain-scopes { margin: 4px 0 10px; }
+.film-dark .brain-page .brain-scopes small { opacity: 0.7; margin-left: 4px; }
+}

@@ -1,0 +1,49 @@
+name: music-skill setup
+
+# The real "Write the notes" setup and render on Windows (issue #97 part 1, #98): downloads music-skill at the pinned
+# commit, checks every file, makes the venv, runs its bootstrap and sound-bank fetch (about 1.3 GB), doctor, and renders
+# the test song twice. Only runs when the music-skill code changes, or by hand.
+on:
+  pull_request:
+    paths:
+      - electron/music-skill.mjs
+      - electron/music-skill-files.json
+      - electron/music-instruments.mjs
+      - electron/dspreset_to_sf2.py
+      - electron/notes_expression.py
+      - src/music-notes.mjs
+      - scripts/music-skill-check.mjs
+      - tests/fixtures/music-notes/**
+      - .github/workflows/music-skill-setup.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: music-skill-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  setup-and-render:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up music-skill in an empty folder and render the test song twice
+        run: node scripts/music-skill-check.mjs "${{ runner.temp }}\studio tools\music-skill" "${{ runner.temp }}\Music\Notes"
+      - name: Keep the test piece to listen to
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: music-skill-test-piece
+          path: |
+            ${{ runner.temp }}\Music\Notes\Station-in-the-rain-v001\preview.mp3
+            ${{ runner.temp }}\Music\Notes\Station-in-the-rain-v001\midi
+          retention-days: 7

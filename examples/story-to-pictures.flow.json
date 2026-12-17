@@ -1,0 +1,163 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "Story to pictures",
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 0,
+        "y": 120
+      },
+      "data": {
+        "stepType": "start",
+        "title": "Story settings",
+        "execution": {
+          "variables": [
+            {
+              "name": "topic",
+              "value": "a robot learning to paint"
+            },
+            {
+              "name": "scenes",
+              "value": "[\"the robot finds an old brush\", \"its first messy painting\", \"a gallery full of colour\"]"
+            },
+            {
+              "name": "pictures",
+              "value": "0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "loop",
+      "position": {
+        "x": 300,
+        "y": 120
+      },
+      "data": {
+        "stepType": "loop",
+        "title": "For each scene",
+        "execution": {
+          "collection": "{{vars.scenes}}"
+        }
+      }
+    },
+    {
+      "id": "count",
+      "position": {
+        "x": 600,
+        "y": 0
+      },
+      "data": {
+        "stepType": "assign",
+        "title": "Count pictures",
+        "execution": {
+          "assignments": [
+            {
+              "variable": "pictures",
+              "op": "add",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "draw",
+      "position": {
+        "x": 900,
+        "y": 0
+      },
+      "data": {
+        "stepType": "image",
+        "title": "Draw the scene",
+        "description": "Switch Action to a quick setup like ComfyUI to make real pictures.",
+        "execution": {
+          "action": "demo",
+          "text": "{{vars.topic}}: {{item}}"
+        }
+      }
+    },
+    {
+      "id": "check",
+      "position": {
+        "x": 620,
+        "y": 300
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Check the pictures",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "done",
+      "position": {
+        "x": 920,
+        "y": 300
+      },
+      "data": {
+        "stepType": "output",
+        "title": "Storyboard",
+        "execution": {
+          "action": "output"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "position": {
+        "x": 1200,
+        "y": 300
+      },
+      "data": {
+        "stepType": "end",
+        "title": "End"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-loop-",
+      "source": "start",
+      "target": "loop"
+    },
+    {
+      "id": "loop-each-count-",
+      "source": "loop",
+      "target": "count",
+      "sourceHandle": "each"
+    },
+    {
+      "id": "count-draw-",
+      "source": "count",
+      "target": "draw"
+    },
+    {
+      "id": "draw-loop-next",
+      "source": "draw",
+      "target": "loop",
+      "targetHandle": "next"
+    },
+    {
+      "id": "loop-done-check-",
+      "source": "loop",
+      "target": "check",
+      "sourceHandle": "done"
+    },
+    {
+      "id": "check-done-",
+      "source": "check",
+      "target": "done"
+    },
+    {
+      "id": "done-end-",
+      "source": "done",
+      "target": "end"
+    }
+  ]
+}

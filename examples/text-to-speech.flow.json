@@ -1,0 +1,83 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "Text to speech",
+  "nodes": [
+    {
+      "id": "line",
+      "position": {
+        "x": 0,
+        "y": 80
+      },
+      "data": {
+        "stepType": "input",
+        "title": "What should be said?",
+        "execution": {
+          "action": "text",
+          "text": "Welcome to Flows. Let's make something today."
+        }
+      }
+    },
+    {
+      "id": "speak",
+      "position": {
+        "x": 280,
+        "y": 80
+      },
+      "data": {
+        "stepType": "audio",
+        "title": "Speak it",
+        "description": "Runs offline as a demo tone. Pick the Sarvam quick setup for real English or Indian-language speech.",
+        "execution": {
+          "action": "demo",
+          "text": "{{input}}"
+        }
+      }
+    },
+    {
+      "id": "listen",
+      "position": {
+        "x": 560,
+        "y": 80
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Listen and approve",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "position": {
+        "x": 840,
+        "y": 80
+      },
+      "data": {
+        "stepType": "output",
+        "title": "Voice file",
+        "execution": {
+          "action": "output"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "line-speak",
+      "source": "line",
+      "target": "speak"
+    },
+    {
+      "id": "speak-listen",
+      "source": "speak",
+      "target": "listen"
+    },
+    {
+      "id": "listen-save",
+      "source": "listen",
+      "target": "save"
+    }
+  ]
+}

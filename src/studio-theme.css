@@ -1,0 +1,1527 @@
+@layer themes {
+
+/*
+ * AnythingO Studio — Unified Visual Theme & 5 Selectable Artistic Styles (0.6.245)
+ * Color-accurate Neutral Obsidian (zero blue cast for image/video judging) + Warm Cinema Gold accents,
+ * paired with a clean Gallery Paper light mode and 4 artistic styles (Oil & Paint, Anime, Pencil, Sunset)
+ * across all 18 Studio pages, Make sub-forms, dialogs, popovers, and drawers.
+ */
+
+/* 1. Unified design tokens: Dark (Neutral Obsidian + Cinema Gold) & Light (Gallery Paper + Rich Gold) */
+.app.film-ui {
+  --st-bg: #0b0c10;
+  --st-canvas: var(--ao-elev, #0e1015);
+  --st-panel: var(--ao-surface, #13151c);
+  --st-raised: var(--ao-raised, #1a1d26);
+  --st-hover: var(--ao-hover, #222633);
+  --st-line: var(--ao-line, rgb(255 255 255 / 0.085));
+  --st-line-strong: var(--ao-line-strong, rgb(255 255 255 / 0.16));
+  --st-text: var(--ao-text, #f0f2f6);
+  --st-dim: var(--ao-muted, #929aa8);
+  --st-gold: var(--ao-accent, #e6b84c);
+  --st-gold-hover: var(--ao-accent-hover, #f2c866);
+  --st-gold-ink: var(--ao-accent-ink, #171104);
+  --st-gold-wash: var(--ao-accent-wash, rgb(230 184 76 / 0.13));
+  --st-shadow: var(--ao-shadow, 0 12px 32px rgb(0 0 0 / 0.36));
+
+  --fu-bg: var(--st-bg);
+  --fu-canvas: var(--st-canvas);
+  --fu-panel: var(--st-panel);
+  --fu-sidebar: var(--st-panel);
+  --fu-card: var(--st-raised);
+  --fu-button: var(--st-raised);
+  --fu-button-hover: var(--st-hover);
+  --fu-line: var(--st-line);
+  --fu-text: var(--st-text);
+  --fu-dim: var(--st-dim);
+  --fu-gold: var(--st-gold);
+}
+
+.app.film-ui.dark .film-dark,
+.app.film-ui .film-dark {
+  --fd-bg: var(--st-bg);
+  --fd-panel: var(--st-panel);
+  --fd-raised: var(--st-raised);
+  --fd-line: var(--st-line);
+  --fd-text: var(--st-text);
+  --fd-dim: var(--st-dim);
+  --fd-gold: var(--st-gold);
+  --fd-green: #3ec282;
+  background: var(--fd-bg);
+  color: var(--fd-text);
+}
+
+.app.film-ui .scene-studio.ss2.dark {
+  --ss-bg: var(--st-bg);
+  --ss-panel: var(--st-panel);
+  --ss-raised: var(--st-raised);
+  --ss-line: var(--st-line);
+  --ss-hairline: rgb(255 255 255 / 0.085);
+  --ss-text: var(--st-text);
+  --ss-dim: var(--st-dim);
+  --ss-gold: var(--st-gold);
+  --ss-gold-wash: var(--st-gold-wash);
+}
+
+.app.film-ui .chat-panel {
+  --ch-bg: var(--st-panel);
+  --ch-card: var(--st-raised);
+  --ch-line: var(--st-line);
+  --ch-text: var(--st-text);
+  --ch-muted: var(--st-dim);
+  --ch-gold: var(--st-gold);
+}
+
+.app.light,
+.app.film-ui.light {
+  --st-bg: #f5f6f8;
+  --st-canvas: #eef0f4;
+  --st-panel: #ffffff;
+  --st-raised: #f0f2f6;
+  --st-hover: #e5e8ef;
+  --st-line: #dadfe8;
+  --st-line-strong: #c2c9d6;
+  --st-text: #111520;
+  --st-dim: #5b6475;
+  --st-gold: #b87b00;
+  --st-gold-hover: #c98908;
+  --st-gold-ink: #171104;
+  --st-gold-wash: rgb(184 123 0 / 0.11);
+  --st-shadow: 0 10px 28px rgb(15 23 42 / 0.08);
+
+  --fu-bg: var(--st-bg);
+  --fu-canvas: var(--st-canvas);
+  --fu-panel: var(--st-panel);
+  --fu-sidebar: var(--st-panel);
+  --fu-card: var(--st-panel);
+  --fu-button: var(--st-panel);
+  --fu-button-hover: var(--st-raised);
+  --fu-line: var(--st-line);
+  --fu-text: var(--st-text);
+  --fu-dim: var(--st-dim);
+  --fu-gold: #946600;
+}
+
+.app.film-ui.light .film-dark {
+  --fd-bg: var(--st-bg);
+  --fd-panel: var(--st-panel);
+  --fd-raised: var(--st-raised);
+  --fd-line: var(--st-line);
+  --fd-text: var(--st-text);
+  --fd-dim: var(--st-dim);
+  --fd-gold: #946600;
+  --fd-green: #168a53;
+  color-scheme: light;
+}
+
+.app.film-ui.light .scene-studio.ss2 {
+  --ss-bg: var(--st-bg);
+  --ss-panel: var(--st-panel);
+  --ss-raised: var(--st-raised);
+  --ss-line: var(--st-line);
+  --ss-hairline: rgb(15 23 42 / 0.10);
+  --ss-text: var(--st-text);
+  --ss-dim: var(--st-dim);
+  --ss-gold: #7d5000;
+  --ss-gold-wash: rgb(184 123 0 / 0.12);
+}
+
+/* 2. Crisp focus rings, smooth transitions, refined inputs */
+.app.film-ui :is(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--st-gold);
+  outline-offset: 2px;
+}
+
+.app.film-ui :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
+  background-color: var(--st-canvas);
+  color: var(--st-text);
+  border: 1px solid var(--st-line);
+  border-radius: 9px;
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+.app.film-ui.light :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
+  background-color: #ffffff;
+}
+
+.app.film-ui :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select):focus {
+  border-color: var(--st-gold);
+  box-shadow: 0 0 0 3px var(--st-gold-wash);
+  outline: none;
+}
+
+.app.film-ui button {
+  transition: background .14s ease, border-color .14s ease, color .14s ease, transform .12s ease, box-shadow .14s ease;
+}
+
+.app.film-ui button.primary,
+.app.film-ui .film-dark button.primary,
+.app.film-ui .film-dark .film-next button.primary,
+.app.film-ui .run-btn {
+  background: linear-gradient(180deg, #f0c45c 0%, #dfa938 100%);
+  color: #171104;
+  border-color: #e6b84c;
+  font-weight: 600;
+  box-shadow: 0 2px 12px rgb(230 184 76 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.app.film-ui button.primary:hover:not(:disabled),
+.app.film-ui .film-dark button.primary:hover:not(:disabled),
+.app.film-ui .film-dark .film-next button.primary:hover:not(:disabled),
+.app.film-ui .run-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f5cf72 0%, #e7b546 100%);
+  border-color: #f2c866;
+  box-shadow: 0 4px 16px rgb(230 184 76 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.45);
+}
+
+.app.film-ui button.primary:disabled,
+.app.film-ui .film-dark button.primary:disabled {
+  background: var(--st-raised);
+  color: var(--st-dim);
+  border-color: var(--st-line);
+  box-shadow: none;
+}
+
+/* 3. Top shell header & workspace sub-headers (slimmer, unified, segmented pills) */
+.app.film-ui > header.app-shell-header {
+  background: var(--st-bg);
+  border-bottom: 1px solid var(--st-line);
+}
+
+.app.film-ui .workspace-tabs {
+  background: var(--st-panel);
+  border: 1px solid var(--st-line);
+  border-radius: 11px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.app.film-ui .workspace-tab {
+  font-weight: 500;
+  border-radius: 8px;
+}
+
+.app.film-ui .workspace-tab:hover:not(.active) {
+  background: rgb(255 255 255 / 0.05);
+  color: var(--st-text);
+}
+
+.app.film-ui.light .workspace-tab:hover:not(.active) {
+  background: rgb(15 23 42 / 0.05);
+}
+
+.app.film-ui .workspace-tab.active {
+  background: var(--st-raised);
+  color: var(--st-text);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 1px 3px rgb(0 0 0 / 0.25);
+}
+
+.app.film-ui.light .workspace-tab.active {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.1);
+}
+
+.app.film-ui .workspace-tab.active .line-icon,
+.app.film-ui .workspace-tab.active svg {
+  color: var(--st-gold);
+}
+
+.app.film-ui .film-dark .help-header {
+  background: var(--st-panel);
+  border-bottom: 1px solid var(--st-line);
+  padding: 7px 20px;
+  min-height: 44px;
+}
+
+.app.film-ui .film-dark .help-header h1 {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.app.film-ui .film-dark .movie-tabs {
+  background: var(--st-canvas);
+  border: 1px solid var(--st-line);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.app.film-ui.light .film-dark .movie-tabs {
+  background: var(--st-raised);
+}
+
+.app.film-ui .film-dark .movie-tabs button {
+  padding: 5px 12px;
+  min-height: 28px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border-radius: 7px;
+  border: 1px solid transparent;
+}
+
+.app.film-ui .film-dark .movie-tabs button.active {
+  background: var(--st-raised);
+  border-color: var(--st-line-strong);
+  color: var(--st-text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.22);
+}
+
+.app.film-ui.light .film-dark .movie-tabs button.active {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.08);
+}
+
+/* 4. Make screen (SimpleView.jsx): subtle cinema glow + elevated cards */
+.app.film-ui .simple-view.simple-start {
+  background:
+    radial-gradient(640px 260px at 32% 8%, rgb(230 184 76 / 0.08), transparent 70%),
+    var(--st-bg);
+}
+
+.app.film-ui.light .simple-view.simple-start {
+  background:
+    radial-gradient(640px 260px at 32% 8%, rgb(230 184 76 / 0.12), transparent 70%),
+    var(--st-bg);
+}
+
+.app.film-ui .start-v2 .start-choice {
+  background: var(--st-panel);
+  border: 1px solid var(--st-line);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+.app.film-ui .start-v2 .start-choice:hover {
+  background: var(--st-raised);
+  border-color: color-mix(in srgb, var(--st-gold) 45%, var(--st-line-strong));
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.28);
+}
+
+.app.film-ui.light .start-v2 .start-choice:hover {
+  box-shadow: 0 10px 24px rgb(15 23 42 / 0.08);
+}
+
+.app.film-ui .start-v2 .start-action {
+  background: var(--st-panel);
+  border-color: var(--st-line);
+  border-radius: 10px;
+}
+
+/* 5. Steps (Workflows): borderless grouped palette + calm Quick start + refined Inspector */
+.app.film-ui .quick-start {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--st-gold) 9%, var(--st-raised)) 0%, var(--st-raised) 100%);
+  border: 1px solid color-mix(in srgb, var(--st-gold) 30%, var(--st-line));
+  border-radius: 12px;
+  margin-bottom: 14px;
+  padding: 12px;
+}
+
+.app.film-ui .quick-start p {
+  color: var(--st-dim);
+}
+
+.app.film-ui .quick-start .quick-start-btn {
+  background: var(--st-panel);
+  color: var(--st-text);
+  border: 1px solid var(--st-line-strong);
+  border-radius: 9px;
+}
+
+.app.film-ui .quick-start .quick-start-btn:hover {
+  background: var(--st-gold-wash);
+  border-color: color-mix(in srgb, var(--st-gold) 60%, transparent);
+  color: var(--st-gold);
+}
+
+.app.film-ui .palette {
+  padding: 12px 10px;
+}
+
+.app.film-ui .palette-group {
+  font-size: 10.5px;
+  letter-spacing: .09em;
+  margin-top: 12px;
+  margin-bottom: 4px;
+  padding-inline: 8px;
+}
+
+.app.film-ui .palette-item {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+
+.app.film-ui .palette-item:hover {
+  background: var(--st-raised);
+  border-color: var(--st-line);
+}
+
+.app.film-ui .inspector-empty h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--st-dim);
+  margin: 18px 0 8px;
+}
+
+.app.film-ui .shortcuts > div {
+  padding: 4px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--st-line) 55%, transparent);
+}
+
+.app.film-ui .shortcuts kbd {
+  background: var(--st-raised);
+  border: 1px solid var(--st-line-strong);
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 2px 6px;
+}
+
+.app.film-ui.light .react-flow__controls button {
+  background: #ffffff;
+  border-color: var(--st-line-strong);
+  color: var(--st-text);
+  fill: var(--st-text);
+}
+
+.app.film-ui.light .react-flow__controls button:hover {
+  background: var(--st-raised);
+}
+
+/* 6. Image & Video: calm elevated dropzone + cleanly docked chooser */
+.app.film-ui .picture-editor .pe-start {
+  background:
+    radial-gradient(520px 220px at 50% 18%, rgb(230 184 76 / 0.06), transparent 72%),
+    var(--fd-bg);
+}
+
+.app.film-ui .picture-editor .pe-drop {
+  background: var(--fd-panel);
+  border: 1.5px dashed var(--st-line-strong);
+  border-radius: 18px;
+  box-shadow: var(--st-shadow);
+  padding: 36px 32px 28px;
+}
+
+.app.film-ui .picture-editor .model-picker,
+.app.film-ui .picture-editor .model-pick-now,
+.app.film-ui .picture-editor .model-pick-list,
+.app.film-ui .picture-editor .pe-drop fieldset {
+  border-color: var(--st-line-strong);
+  border-radius: 12px;
+}
+
+/* 7. Films: fix 860px clipping + elevate Start a new film & Storyboard cards */
+.app.film-ui .film-dark .film-new {
+  margin: 14px auto 16px;
+  padding: 20px 24px;
+  gap: 10px;
+  background: var(--fd-panel);
+  border: 1px solid var(--st-line);
+  border-radius: 16px;
+  box-shadow: var(--st-shadow);
+}
+
+.app.film-ui .film-dark .film-new h2 {
+  font-size: 21px;
+  letter-spacing: -.015em;
+}
+
+.app.film-ui .film-dark .film-new > p {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.app.film-ui .film-dark .film-new label {
+  gap: 4px;
+  font-size: 12.5px;
+}
+
+.app.film-ui .film-dark .film-new textarea {
+  min-height: 68px;
+  max-height: 120px;
+}
+
+.app.film-ui .film-dark .shot-tile {
+  border-radius: 12px;
+  border: 1px solid var(--st-line);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.16);
+  transition: border-color .15s ease, transform .14s ease, box-shadow .15s ease;
+}
+
+.app.film-ui .film-dark .shot-tile:hover {
+  border-color: var(--st-line-strong);
+  transform: translateY(-2px);
+}
+
+.app.film-ui .film-dark .shot-tile.active {
+  border-color: var(--st-gold);
+  box-shadow: 0 0 0 1px var(--st-gold), 0 8px 22px rgb(230 184 76 / 0.14);
+}
+
+/* 8. Sound: tighter hero accent, crisp composer + library cards, clean segmented tabs */
+.app.film-ui .sound-studio {
+  padding-top: 14px;
+}
+
+.app.film-ui .sound-studio .music-hero {
+  background: var(--fd-panel);
+  border: 1px solid var(--st-line);
+  border-left: 3px solid var(--st-gold);
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+}
+
+.app.film-ui .sound-studio .music-hero h2 {
+  margin: 2px 0;
+  font-size: 18px;
+}
+
+.app.film-ui .sound-studio .music-card {
+  background: var(--fd-panel);
+  border: 1px solid var(--st-line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--st-shadow);
+}
+
+.app.film-ui .sound-studio .narrate-modes {
+  background: var(--st-canvas);
+  border: 1px solid var(--st-line);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.app.film-ui .sound-studio .narrate-modes button {
+  border-radius: 7px;
+  color: var(--st-dim);
+}
+
+.app.film-ui .sound-studio .narrate-modes button[aria-pressed="true"],
+.app.film-ui .sound-studio .narrate-modes button.active {
+  background: var(--st-raised);
+  color: var(--st-text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+
+.app.film-ui.light .sound-studio .narrate-modes button[aria-pressed="true"],
+.app.film-ui.light .sound-studio .narrate-modes button.active {
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 0.1);
+}
+
+.app.film-ui .sound-studio .music-empty {
+  background: var(--st-canvas);
+  border: 1.5px dashed var(--st-line-strong);
+  border-radius: 12px;
+}
+
+/* 9. Editor (Studio Cut): harmonized obsidian shell + inviting color-true cinema stage */
+.app.film-ui .film-dark .cut-editor {
+  background: var(--st-bg);
+}
+
+.app.film-ui .film-dark .cut-side,
+.app.film-ui .film-dark .cut-inspector {
+  background: var(--st-panel);
+  border: 1px solid var(--st-line);
+  border-radius: 12px;
+}
+
+.app.film-ui .film-dark .cut-screen {
+  background:
+    radial-gradient(circle at 50% 45%, rgb(255 255 255 / 0.035), transparent 68%),
+    #08090c;
+  border: 1px solid var(--st-line);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+.cut-empty-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 20px;
+}
+
+.cut-empty-stage .line-icon,
+.cut-empty-stage svg {
+  color: var(--st-gold);
+  opacity: .8;
+}
+
+/* 10. Plugins, Menus, Upgrade Toast, 3D Stage Bar & MediaZoom Base Contrast Fixes */
+.app.film-ui .plugins-page {
+  background: var(--st-bg);
+}
+
+.app.film-ui .menu-list,
+.app.film-ui .gallery,
+.app.film-ui .template-card,
+.app.film-ui .save-settings-menu {
+  background: var(--st-panel);
+  border-color: var(--st-line-strong);
+  box-shadow: var(--st-shadow);
+}
+
+/* Upgrade toast: guaranteed crisp contrast in both Dark & Light modes across all 5 styles */
+.app.film-ui .app-upgrade {
+  background: var(--st-panel);
+  color: var(--st-text);
+  border: 1px solid color-mix(in srgb, var(--st-gold) 65%, var(--st-line-strong));
+  box-shadow: var(--st-shadow);
+}
+
+.app.film-ui .app-upgrade small {
+  color: var(--st-dim);
+  opacity: 1;
+}
+
+.app.film-ui.light .app-upgrade {
+  background: #ffffff;
+  color: #111520;
+  border-color: #c78b0e;
+  box-shadow: 0 14px 36px rgb(15 23 42 / 0.16);
+}
+
+.app.film-ui.light .app-upgrade small {
+  color: #4b5568;
+}
+
+/* MediaZoom light-mode header/footer legibility while keeping .media-zoom-view neutral dark */
+.app.film-ui.light .media-zoom-dialog {
+  background: var(--st-panel);
+  color: var(--st-text);
+  border-color: var(--st-line-strong);
+}
+
+.app.film-ui.light .media-zoom-header {
+  border-bottom-color: var(--st-line);
+  color: var(--st-text);
+}
+
+.app.film-ui.light .media-zoom-header button {
+  background: var(--st-raised);
+  color: var(--st-text);
+  border-color: var(--st-line-strong);
+}
+
+.app.film-ui.light .media-zoom-zoom output,
+.app.film-ui.light .media-zoom-help {
+  color: var(--st-dim);
+  border-top-color: var(--st-line);
+}
+
+
+/* ==========================================================================
+   11. Settings Style Picker (5 Selectable Studio Styles: 0.6.244–0.6.245)
+   ========================================================================== */
+@font-face {
+  font-family: 'AtelierSerif';
+  src: url('./fonts/PlayfairDisplay.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AnimeDisplay';
+  src: url('./fonts/Poppins-ExtraBold.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SketchMarker';
+  src: url('./fonts/PermanentMarker-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SketchType';
+  src: url('./fonts/SpecialElite-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+.app.film-ui .save-settings-menu {
+  background: var(--st-panel);
+  border: 1px solid var(--st-line-strong);
+  box-shadow: var(--st-shadow);
+  color: var(--st-text);
+  min-width: 288px;
+}
+
+.app.film-ui .style-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.app.film-ui .style-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--st-line);
+  background: var(--st-raised);
+  color: var(--st-text);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app.film-ui .style-chip:hover {
+  border-color: var(--st-line-strong);
+  background: var(--st-hover);
+}
+
+.app.film-ui .style-chip.active,
+.app.film-ui .style-chip[aria-pressed="true"] {
+  border-color: var(--st-gold);
+  box-shadow: 0 0 0 1px var(--st-gold), 0 2px 10px var(--st-gold-wash);
+}
+
+.app.film-ui .style-swatches {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.app.film-ui .style-swatches i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.32);
+  margin-left: -3px;
+}
+
+.app.film-ui .style-swatches i:first-child {
+  margin-left: 0;
+}
+
+.app.film-ui .style-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+
+/* 17. Phase 2 — Global Project Pill, Smart Recent Hub, Default Folders Modal & Drop States */
+.app.film-ui .save-settings-menu {
+  max-height: calc(100vh - 68px);
+  overflow-y: auto;
+}
+
+.app.film-ui > header .save-settings-menu button.settings-setup,
+.app.film-ui.light > header .save-settings-menu button.settings-setup {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  text-align: left;
+  justify-items: start;
+  align-items: start;
+  height: auto;
+  padding: 9px 10px;
+}
+
+.app.film-ui .project-pill-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.app.film-ui .project-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  max-width: 148px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--st-line-strong);
+  background: var(--st-raised);
+  color: var(--st-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .14s ease, border-color .14s ease;
+}
+
+.app.film-ui .project-pill:hover,
+.app.film-ui .project-pill[aria-expanded="true"] {
+  background: var(--st-hover);
+  border-color: var(--st-gold);
+}
+
+.app.film-ui .project-pill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app.film-ui .project-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--st-gold);
+  flex-shrink: 0;
+}
+
+.app.film-ui .project-pill-menu {
+  left: 0;
+  min-width: 220px;
+  z-index: 190;
+}
+
+@media (max-width: 1180px) {
+  .app.film-ui .logo-text {
+    display: none;
+  }
+  .app.film-ui .project-pill {
+    max-width: 116px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+
+/* Smart Recent Hub */
+.app.film-ui .start-recent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.app.film-ui .start-recent-head h2 {
+  margin: 0;
+}
+
+.app.film-ui .start-recent-filters {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--st-line);
+  background: var(--st-panel);
+}
+
+.app.film-ui .start-recent-filters button {
+  border: 0;
+  background: transparent;
+  color: var(--st-dim);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease;
+}
+
+.app.film-ui .start-recent-filters button:hover {
+  color: var(--st-text);
+}
+
+.app.film-ui .start-recent-filters button.active {
+  background: var(--st-gold-wash);
+  color: var(--st-gold);
+}
+
+.app.film-ui.light .start-recent-filters button.active {
+  color: #7a5200;
+}
+
+.app.film-ui .recent-kind-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--st-line-strong);
+  background: var(--st-raised);
+  color: var(--st-dim);
+  flex-shrink: 0;
+}
+
+.app.film-ui .recent-kind-badge.kind-project {
+  border-color: color-mix(in srgb, var(--st-gold) 45%, transparent);
+  background: var(--st-gold-wash);
+  color: var(--st-gold);
+}
+
+.app.film-ui.light .recent-kind-badge.kind-project {
+  color: #7a5200;
+}
+
+.app.film-ui .recent-kind-badge.kind-film {
+  border-color: rgb(91 141 239 / 0.42);
+  background: rgb(91 141 239 / 0.14);
+  color: #7ea8ff;
+}
+
+.app.film-ui.light .recent-kind-badge.kind-film {
+  color: #1f4ea8;
+}
+
+.app.film-ui .recent-kind-badge.kind-scene {
+  border-color: rgb(167 123 234 / 0.42);
+  background: rgb(167 123 234 / 0.14);
+  color: #c4a1ff;
+}
+
+.app.film-ui.light .recent-kind-badge.kind-scene {
+  color: #5b2ba6;
+}
+
+.app.film-ui .recent-kind-badge.kind-workflow,
+.app.film-ui .recent-kind-badge.kind-flow {
+  border-color: rgb(63 191 127 / 0.42);
+  background: rgb(63 191 127 / 0.14);
+  color: #5cd497;
+}
+
+.app.film-ui.light .recent-kind-badge.kind-workflow,
+.app.film-ui.light .recent-kind-badge.kind-flow {
+  color: #176c41;
+}
+
+.app.film-ui .start-recent-missing {
+  cursor: default;
+  opacity: 0.92;
+  border-style: dashed;
+}
+
+.app.film-ui .start-recent-where.missing-note {
+  color: #e07b53;
+}
+
+.app.film-ui .start-recent-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.app.film-ui .recent-mini-btn {
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--st-line-strong);
+  background: var(--st-raised);
+  color: var(--st-text);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.app.film-ui .recent-mini-btn:hover {
+  background: var(--st-hover);
+  border-color: var(--st-gold);
+}
+
+.app.film-ui .start-recent-empty {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--st-dim);
+}
+
+.app.film-ui .menu-recent-title,
+.app.film-ui .menu-recent button .menu-recent-title {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.app.film-ui .menu-recent-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--st-raised) 70%, transparent);
+  margin: 3px 4px;
+}
+
+.app.film-ui .menu-recent-missing-note {
+  font-size: 11px;
+  color: #e07b53;
+}
+
+.app.film-ui .menu-recent-missing-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Default Folders Modal */
+
+/* ==========================================================================
+   Phase 3 (0.6.248): Media Health Bar, RestorePointsModal, MediaHealthModal
+   ========================================================================== */
+
+.app.film-ui.has-health-bar {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.app.film-ui > .media-health-bar {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  position: relative;
+  z-index: 105;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 5px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--st-gold) 42%, var(--st-line));
+  background: color-mix(in srgb, var(--st-gold-wash) 45%, var(--st-panel));
+  color: var(--st-text);
+  font-size: 12.5px;
+}
+
+.app.film-ui.chat-open > .media-health-bar {
+  margin-right: calc(-1 * var(--chat-w));
+}
+
+.app.film-ui.light > .media-health-bar {
+  background: color-mix(in srgb, #fef3c7 52%, var(--st-panel));
+  border-bottom-color: color-mix(in srgb, #b7791f 35%, var(--st-line-strong));
+}
+
+.app.film-ui .media-health-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--st-gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--st-gold) 24%, transparent);
+  flex-shrink: 0;
+}
+
+.app.film-ui .media-health-text {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app.film-ui .media-health-fix {
+  flex-shrink: 0;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--st-gold);
+  color: var(--st-gold-ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.app.film-ui .media-health-fix:hover {
+  background: var(--st-gold-hover);
+}
+
+.app.film-ui .media-health-dismiss {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--st-dim);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.app.film-ui .media-health-dismiss:hover {
+  background: var(--st-hover);
+  color: var(--st-text);
+}
+
+/* Shared backdrop & dialog frame for RestorePointsModal (.rp-*) and MediaHealthModal (.mh-*) */
+
+/* ==========================================================================
+   20. VIEWPORT SCROLL LOCK & BOUNDED HEADER POPOVERS (0.6.249)
+       Prevents tall menus (e.g. File -> Open recent with 10+ items) from
+       creating an outer document scrollbar or pushing the shell header off-screen.
+   ========================================================================== */
+html:has(.app.film-ui),
+body:has(.app.film-ui) {
+  overflow: hidden;
+  height: 100%;
+}
+
+.app.film-ui {
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+.app.film-ui > header .menu-list,
+.app.film-ui .file-menu .menu-list,
+.app.film-ui .project-pill-menu,
+.app.film-ui .save-settings-menu,
+.app.film-ui .more-list {
+  max-height: calc(100vh - var(--flows-header, 56px) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.app.film-ui .file-menu-recent-scroll {
+  max-height: 210px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 2px;
+}
+
+/* Compact single-row shell header at 920–1420px (e.g. 1024x640, 1280x720 / 1920px at 150% DPI, including desktop window-controls reserve) */
+@media (min-width: 920px) and (max-width: 1420px) {
+  .app.film-ui > header.app-shell-header {
+    gap: 4px 6px;
+    padding-left: 10px;
+  }
+
+  .app.film-ui .app-shell-header .logo {
+    margin-right: 2px;
+  }
+
+  .app.film-ui .app-shell-header .header-left,
+  .app.film-ui .app-shell-header .header-right {
+    gap: 4px;
+  }
+
+  .app.film-ui .app-shell-header .project-pill {
+    max-width: 108px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .app.film-ui .app-shell-header .template-shortcut,
+  .app.film-ui .app-shell-header .brain-shortcut {
+    width: 30px;
+    height: 30px;
+  }
+
+  .app.film-ui .app-shell-header .workspace-tabs {
+    flex-wrap: nowrap;
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .app.film-ui .app-shell-header .workspace-tab {
+    padding: 4px 6px;
+    gap: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .app.film-ui .app-shell-header .workspace-tab svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .app.film-ui > header.app-shell-header .bar-tools {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .app.film-ui > header.app-shell-header .bar-tools .bar-tool.with-word span {
+    display: none;
+  }
+
+  .app.film-ui > header.app-shell-header .bar-tools .bar-tool.with-word {
+    width: 30px;
+    padding-inline: 0;
+  }
+}
+
+/* Extra-compact single-row shell header at 920–1239px (1024x640 stays 1 row with zero overflow) */
+@media (min-width: 920px) and (max-width: 1239px) {
+  .app.film-ui > header.app-shell-header {
+    gap: 4px 5px;
+    padding-left: 8px;
+    min-height: 46px;
+  }
+
+  .app.film-ui.desktop-app > header.app-shell-header {
+    padding-right: max(142px, calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + 12px));
+  }
+
+  .app.film-ui .app-shell-header .logo img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .app.film-ui .app-shell-header .header-left {
+    gap: 3px;
+  }
+
+  .app.film-ui > header.app-shell-header .header-left .file-menu {
+    margin-left: 2px;
+  }
+
+  .app.film-ui > header.app-shell-header .file-menu > button.file-menu-btn {
+    height: 30px;
+    padding: 0 7px 0 6px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .app.film-ui .app-shell-header .project-pill {
+    max-width: 80px;
+    height: 28px;
+    padding: 0 7px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+
+  .app.film-ui .app-shell-header .template-shortcut,
+  .app.film-ui .app-shell-header .brain-shortcut {
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+
+  .app.film-ui .app-shell-header .workspace-tabs {
+    gap: 1px;
+    padding: 2px;
+  }
+
+  .app.film-ui .app-shell-header .workspace-tab {
+    padding: 4px 5px;
+    gap: 3px;
+    font-size: 11.5px;
+  }
+
+  .app.film-ui .app-shell-header .workspace-tab svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .app.film-ui > header.app-shell-header .bar-tools {
+    gap: 1px;
+    padding: 2px;
+  }
+
+  .app.film-ui > header.app-shell-header .bar-tools .bar-tool,
+  .app.film-ui > header.app-shell-header .bar-tools .bar-tool.with-word,
+  .app.film-ui > header.app-shell-header .bar-tools .save-settings > button.settings-btn,
+  .app.film-ui.light > header.app-shell-header .bar-tools .save-settings > button.settings-btn {
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+
+  .app.film-ui > header.app-shell-header .bar-tool svg.line-icon,
+  .app.film-ui > header.app-shell-header .bar-tools .save-settings > button.settings-btn svg.line-icon {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+
+.app.film-ui .start-section-head {
+  color: var(--fu-dim, var(--st-dim));
+}
+
+.app.film-ui.light .song-advanced {
+  background: var(--st-raised);
+  border-color: var(--st-line);
+}
+
+.app.film-ui .first-run-recheck,
+.app.film-ui .first-run-locate {
+  border: 1px solid var(--st-line-strong);
+  background: var(--st-raised);
+  color: var(--st-text);
+  cursor: pointer;
+}
+
+.app.film-ui .first-run-recheck:hover:not(:disabled),
+.app.film-ui .first-run-locate:hover:not(:disabled) {
+  border-color: var(--st-gold);
+  color: var(--st-gold);
+}
+
+.app.film-ui .brain-cue-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--st-line);
+  background: color-mix(in srgb, var(--st-raised) 72%, transparent);
+  color: var(--st-text);
+  font-size: 12.5px;
+}
+
+.app.film-ui .brain-cue-bar.off {
+  opacity: 0.72;
+}
+
+.app.film-ui .brain-cue-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.app.film-ui .brain-cue-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app.film-ui .brain-cue-title svg {
+  color: var(--st-gold);
+}
+
+.app.film-ui .brain-cue-count {
+  color: var(--st-dim);
+  font-size: 11.5px;
+}
+
+.app.film-ui label.brain-cue-toggle,
+.app.film-ui .brain-cue-toggle {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: var(--st-dim);
+  font-size: 12px;
+  margin: 0;
+  width: auto;
+}
+
+.app.film-ui label.brain-cue-toggle input[type="checkbox"] {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.app.film-ui .brain-cue-details summary {
+  cursor: pointer;
+  color: var(--st-dim);
+  font-size: 11.5px;
+}
+
+.app.film-ui .brain-cue-list {
+  margin: 6px 0 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--st-dim);
+  font-size: 12px;
+}
+
+.app.film-ui .chat-ai-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.app.film-ui .chat-save-brain {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--st-line);
+  background: var(--st-raised);
+  color: var(--st-dim);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.app.film-ui .chat-save-brain:hover:not(:disabled) {
+  border-color: var(--st-gold);
+  color: var(--st-text);
+  background: var(--st-gold-wash);
+}
+
+.app.film-ui .chat-save-brain.saved {
+  border-color: rgb(34 197 94 / 0.45);
+  background: rgb(34 197 94 / 0.14);
+  color: var(--st-text);
+  cursor: default;
+}
+
+.app.film-ui .chat-brain-toast {
+  margin: 0 12px 8px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid rgb(34 197 94 / 0.42);
+  background: rgb(34 197 94 / 0.14);
+  color: var(--st-text);
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.app.film-ui label.h3-exact-toggle,
+.app.film-ui .h3-exact-toggle {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--st-line);
+  background: var(--st-raised);
+  cursor: pointer;
+}
+
+.app.film-ui label.h3-exact-toggle input[type="checkbox"],
+.app.film-ui .h3-exact-toggle input {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 3px 0 0;
+}
+
+.app.film-ui .h3-exact-toggle strong {
+  display: block;
+  font-size: 13px;
+  color: var(--st-text);
+}
+
+.app.film-ui .h3-exact-toggle small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--st-dim);
+}
+
+.app.film-ui .h3-mode-controls {
+  display: grid;
+  gap: 8px;
+}
+
+.app.film-ui label.h3-mode-picker,
+.app.film-ui .h3-mode-picker {
+  display: grid;
+  gap: 5px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--st-line);
+  background: var(--st-raised);
+}
+
+.app.film-ui .h3-mode-picker > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--st-text);
+}
+
+.app.film-ui .h3-mode-picker select.h3-mode-select {
+  width: 100%;
+}
+
+.app.film-ui .h3-mode-picker small {
+  font-size: 12px;
+  color: var(--st-dim);
+}
+
+.app.film-ui .drift-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid rgb(245 158 11 / 0.48);
+  background: rgb(245 158 11 / 0.13);
+  color: var(--st-text);
+  font-size: 12.5px;
+}
+
+.app.film-ui.light .drift-badge {
+  border-color: rgb(180 83 9 / 0.35);
+  background: rgb(254 243 199 / 0.8);
+  color: #78350f;
+}
+
+
+/* Zero-FOUC lightweight token bridges for the 4 lazy-loaded artistic themes (full painted textures load from src/themes/*.css on selection).
+   Keep --st-* tokens canonical (#0b0c10 obsidian / #f5f6f8 gallery paper) and style artistic overrides via --art-*. */
+.app.film-ui[data-style="painterly"] { --art-bg: #0f1528; --art-panel-solid: #151c33; --art-raised: #1e2745; --art-text: #faf2df; --art-accent: #f2be5c; }
+.app.film-ui.light[data-style="painterly"] { --art-bg: #f8f3e9; --art-panel-solid: #fffcf6; --art-raised: #f4ece0; --art-text: #221a14; --art-accent: #b8541a; }
+.app.film-ui[data-style="anime"] { --art-bg: #13112e; --art-panel-solid: #1c1942; --art-raised: #262259; --art-text: #f6f4ff; --art-accent: #ff74ad; }
+.app.film-ui.light[data-style="anime"] { --art-bg: #f3f7ff; --art-panel-solid: #ffffff; --art-raised: #e8f0ff; --art-text: #191a38; --art-accent: #e03e84; }
+.app.film-ui[data-style="pencil"] { --art-bg: #22201d; --art-panel-solid: #2b2824; --art-raised: #35312c; --art-text: #f3ede0; --art-accent: #e69d5c; }
+.app.film-ui.light[data-style="pencil"] { --art-bg: #f4efe3; --art-panel-solid: #fbf7ee; --art-raised: #ece4d3; --art-text: #231f1b; --art-accent: #b84225; }
+.app.film-ui[data-style="sunset"] { --art-bg: #211119; --art-panel-solid: #2d1722; --art-raised: #3b202d; --art-text: #fff2eb; --art-accent: #f7824a; }
+.app.film-ui.light[data-style="sunset"] { --art-bg: #fff5ee; --art-panel-solid: #fffbf8; --art-raised: #fde9dc; --art-text: #2e151d; --art-accent: #d4522a; }
+
+.app.film-ui[data-style="painterly"] .film-dark,
+.app.film-ui.light[data-style="painterly"] .film-dark,
+.app.film-ui[data-style="anime"] .film-dark,
+.app.film-ui.light[data-style="anime"] .film-dark,
+.app.film-ui[data-style="pencil"] .film-dark,
+.app.film-ui.light[data-style="pencil"] .film-dark,
+.app.film-ui[data-style="sunset"] .film-dark,
+.app.film-ui.light[data-style="sunset"] .film-dark { --fd-bg: var(--art-bg); --fd-panel: var(--art-panel-solid); --fd-raised: var(--art-raised); --fd-text: var(--art-text); --fd-gold: var(--art-accent); }
+
+.app.film-ui[data-style="painterly"] .chat-panel,
+.app.film-ui.light[data-style="painterly"] .chat-panel,
+.app.film-ui[data-style="anime"] .chat-panel,
+.app.film-ui.light[data-style="anime"] .chat-panel,
+.app.film-ui[data-style="pencil"] .chat-panel,
+.app.film-ui.light[data-style="pencil"] .chat-panel,
+.app.film-ui[data-style="sunset"] .chat-panel,
+.app.film-ui.light[data-style="sunset"] .chat-panel { --ch-bg: var(--art-panel-solid); --ch-card: var(--art-raised); --ch-text: var(--art-text); --ch-gold: var(--art-accent); }
+
+.app.film-ui[data-style="painterly"] .about-page .about-card,
+.app.film-ui.light[data-style="painterly"] .about-page .about-card,
+.app.film-ui[data-style="anime"] .about-page .about-card,
+.app.film-ui.light[data-style="anime"] .about-page .about-card,
+.app.film-ui[data-style="pencil"] .about-page .about-card,
+.app.film-ui.light[data-style="pencil"] .about-page .about-card,
+.app.film-ui[data-style="sunset"] .about-page .about-card,
+.app.film-ui.light[data-style="sunset"] .about-page .about-card { background: var(--art-panel-solid); color: var(--art-text); }
+
+.app.film-ui.film-ui[data-style="painterly"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="painterly"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="anime"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="anime"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="pencil"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="pencil"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui[data-style="sunset"] button.primary.primary:not(:disabled),
+.app.film-ui.film-ui.light[data-style="sunset"] button.primary.primary:not(:disabled),
+.app.film-ui .scene-studio.ss2 button.primary { border-color: var(--art-accent, var(--st-gold)); }
+
+.app.film-ui :is(.gallery, .help-page, .plugins-page, .brain-page, .scene-studio, .panel-crashed-card, .panel-crashed-page, .update-card, .simple-view.simple-run, .simple-run .simple-card, .simple-run .simple-make, .start-recent-list ul, .app-upgrade, main .react-flow, aside.panel, .step, .react-flow__controls button, .board-main, .shot-tile, .story-hero, .video-maker, .song-step, .film-dark .movie-card, .film-dark .movie-actions button.primary:disabled, header .save-settings-menu button.style-chip, .brain-page .brain-list, .cut-inspector, .cut-timeline-box, .plugin-cards .plugin-row, .plugin-detail, .model-card, .brain-popup .brain-card, .template-gallery .template-card, .schedule-form, .first-run-jobs, .welcome-steps, .help-content, .media-zoom-header, .ss-recovery-banner) { color: var(--st-text); }
+.app.film-ui .update-title h3 { color: var(--st-text); }
+
+
+}

@@ -1,0 +1,604 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "Filmmaker — production and languages",
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 0,
+        "y": 120
+      },
+      "data": {
+        "stepType": "start",
+        "title": "Start production",
+        "description": "",
+        "execution": {
+          "variables": []
+        }
+      }
+    },
+    {
+      "id": "project",
+      "position": {
+        "x": 280,
+        "y": 120
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "1. Project and audience",
+        "description": "",
+        "execution": {
+          "prompt": "Set your film or video brief. File paths and URLs are references; the workflow will not upload the files.",
+          "fields": [
+            {
+              "name": "project_title",
+              "label": "Project title",
+              "type": "text",
+              "value": "My film",
+              "options": ""
+            },
+            {
+              "name": "story",
+              "label": "Story, purpose and audience",
+              "type": "long text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "primary_language",
+              "label": "Original language",
+              "type": "text",
+              "value": "English",
+              "options": ""
+            },
+            {
+              "name": "format",
+              "label": "Target format and aspect ratio",
+              "type": "text",
+              "value": "16:9, 1080p",
+              "options": ""
+            },
+            {
+              "name": "budget",
+              "label": "Budget and delivery deadline",
+              "type": "long text",
+              "value": "",
+              "options": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "script",
+      "position": {
+        "x": 560,
+        "y": 120
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "2. Script and shot list",
+        "description": "",
+        "execution": {
+          "prompt": "Write or attach your script and shot list in your chosen tool. Keep dialogue and narration separated by speaker.",
+          "fields": [
+            {
+              "name": "script_path",
+              "label": "Approved script path or URL",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "shot_list",
+              "label": "Shot list path or URL",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "story_notes",
+              "label": "Story and continuity notes",
+              "type": "long text",
+              "value": "",
+              "options": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "visuals",
+      "position": {
+        "x": 840,
+        "y": 120
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "3. Characters and visual references",
+        "description": "",
+        "execution": {
+          "prompt": "Create or select approved character references and scene stills. Keep names, versions and important visual details together.",
+          "fields": [
+            {
+              "name": "characters",
+              "label": "Characters and approved references",
+              "type": "long text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "visual_style",
+              "label": "Visual style, lighting and continuity",
+              "type": "long text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "visual_assets",
+              "label": "Approved stills or asset folder path",
+              "type": "text",
+              "value": "",
+              "options": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "previs",
+      "position": {
+        "x": 1120,
+        "y": 120
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "4. Scene layout and shots",
+        "description": "",
+        "execution": {
+          "prompt": "Use Scene Studio, Topview or Blender if helpful. Record the project and the selected camera frames for shot planning.",
+          "fields": [
+            {
+              "name": "scene_project",
+              "label": "3D scene project path or URL",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "storyboard",
+              "label": "Storyboard or camera frame path",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "shot_direction",
+              "label": "Shot timing, camera, movement and framing",
+              "type": "long text",
+              "value": "",
+              "options": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "visual_review",
+      "position": {
+        "x": 1400,
+        "y": 120
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Approve visual plan",
+        "description": "Check references, scene layout and shot continuity before making clips.",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "footage",
+      "position": {
+        "x": 1680,
+        "y": 120
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "5. Video generation and edit",
+        "description": "",
+        "execution": {
+          "prompt": "Generate or reuse your shots in your selected local or API tool. Assemble a picture edit externally and save the approved takes.",
+          "fields": [
+            {
+              "name": "video_source",
+              "label": "Generator or source of footage",
+              "type": "text",
+              "value": "Local Wan / chosen provider",
+              "options": ""
+            },
+            {
+              "name": "approved_clips",
+              "label": "Approved clips folder or URLs",
+              "type": "long text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "picture_edit",
+              "label": "Picture edit or editor project path",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "video_notes",
+              "label": "Resolution, timing and continuity notes",
+              "type": "long text",
+              "value": "",
+              "options": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "audio",
+      "position": {
+        "x": 1960,
+        "y": 120
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "6. Original audio and mix",
+        "description": "",
+        "execution": {
+          "prompt": "Produce or reuse dialogue, narration, ambience, sound effects and music in your audio tools. Keep dialogue separate from music and effects for dubbing.",
+          "fields": [
+            {
+              "name": "dialogue",
+              "label": "Original dialogue and narration tracks",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "music",
+              "label": "Music, ambience and sound effects",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "mix",
+              "label": "Original-language mix or audio project",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "audio_notes",
+              "label": "Voice, synchronization and mix notes",
+              "type": "long text",
+              "value": "",
+              "options": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "master_review",
+      "position": {
+        "x": 2240,
+        "y": 120
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Approve original edit and audio",
+        "description": "Review picture, dialogue timing and the original-language mix.",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "language_plan",
+      "position": {
+        "x": 2520,
+        "y": 120
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "7. Plan language versions",
+        "description": "",
+        "execution": {
+          "prompt": "Enter one target language per line, including the original language if you want it listed. Translations, dubbing and subtitle creation happen in your selected tools.",
+          "fields": [
+            {
+              "name": "language_lines",
+              "label": "Languages, one per line",
+              "type": "long text",
+              "value": "English\nHindi",
+              "options": ""
+            },
+            {
+              "name": "translation_notes",
+              "label": "Translation and pronunciation notes",
+              "type": "long text",
+              "value": "",
+              "options": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "split_languages",
+      "position": {
+        "x": 2800,
+        "y": 120
+      },
+      "data": {
+        "stepType": "assign",
+        "title": "Prepare language list",
+        "description": "",
+        "execution": {
+          "assignments": [
+            {
+              "variable": "languages",
+              "op": "split",
+              "value": "{{vars.language_lines}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "each_language",
+      "position": {
+        "x": 3080,
+        "y": 120
+      },
+      "data": {
+        "stepType": "loop",
+        "title": "For each language",
+        "description": "Record and review one language version at a time.",
+        "execution": {
+          "collection": "{{vars.languages}}"
+        }
+      }
+    },
+    {
+      "id": "language",
+      "position": {
+        "x": 3360,
+        "y": -100
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "8. Create language version",
+        "description": "",
+        "execution": {
+          "prompt": "Working on {{item}}. Prepare and review translated dialogue, voices and subtitles in your chosen tools. Match dialogue timing to the approved picture and check pronunciation.",
+          "fields": [
+            {
+              "name": "language_name",
+              "label": "Language",
+              "type": "text",
+              "value": "{{item}}",
+              "options": ""
+            },
+            {
+              "name": "translated_script",
+              "label": "Reviewed translated script path",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "dub_track",
+              "label": "Dialogue or narration track path",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "subtitle_track",
+              "label": "Subtitle file path",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "language_export",
+              "label": "Finished language export path",
+              "type": "text",
+              "value": "",
+              "options": ""
+            },
+            {
+              "name": "language_check",
+              "label": "Review and synchronization notes",
+              "type": "long text",
+              "value": "",
+              "options": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "language_summary",
+      "position": {
+        "x": 3640,
+        "y": -100
+      },
+      "data": {
+        "stepType": "script",
+        "title": "Language handoff",
+        "description": "",
+        "execution": {
+          "action": "text",
+          "text": "Language: {{vars.language_name}}\nReviewed script: {{vars.translated_script}}\nDialogue: {{vars.dub_track}}\nSubtitles: {{vars.subtitle_track}}\nExport: {{vars.language_export}}\nReview notes: {{vars.language_check}}"
+        }
+      }
+    },
+    {
+      "id": "language_review",
+      "position": {
+        "x": 3920,
+        "y": -100
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Approve language version",
+        "description": "Reject stops the run; revise the version and run again.",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "delivery",
+      "position": {
+        "x": 3360,
+        "y": 330
+      },
+      "data": {
+        "stepType": "script",
+        "title": "9. Delivery package",
+        "description": "",
+        "execution": {
+          "action": "text",
+          "text": "PROJECT: {{vars.project_title}}\nStory and audience: {{vars.story}}\nPrimary language: {{vars.primary_language}}\nFormat: {{vars.format}}\nScript: {{vars.script_path}}\nShot list: {{vars.shot_list}}\nCharacters: {{vars.characters}}\nVisual style: {{vars.visual_style}}\nAsset folder: {{vars.visual_assets}}\n3D project: {{vars.scene_project}}\nStoryboard: {{vars.storyboard}}\nApproved clips: {{vars.approved_clips}}\nPicture edit: {{vars.picture_edit}}\nOriginal dialogue: {{vars.dialogue}}\nMusic and effects: {{vars.music}}\nOriginal mix: {{vars.mix}}\nTranslation notes: {{vars.translation_notes}}\n\nLANGUAGE VERSIONS:\n{{input}}"
+        }
+      }
+    },
+    {
+      "id": "output",
+      "position": {
+        "x": 3640,
+        "y": 330
+      },
+      "data": {
+        "stepType": "output",
+        "title": "Collect and download handoff",
+        "description": "",
+        "execution": {
+          "action": "output"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "position": {
+        "x": 3920,
+        "y": 330
+      },
+      "data": {
+        "stepType": "end",
+        "title": "Finish",
+        "description": "",
+        "execution": {}
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "project"
+    },
+    {
+      "id": "e2",
+      "source": "project",
+      "target": "script"
+    },
+    {
+      "id": "e3",
+      "source": "script",
+      "target": "visuals"
+    },
+    {
+      "id": "e4",
+      "source": "visuals",
+      "target": "previs"
+    },
+    {
+      "id": "e5",
+      "source": "previs",
+      "target": "visual_review"
+    },
+    {
+      "id": "e6",
+      "source": "visual_review",
+      "target": "footage"
+    },
+    {
+      "id": "e7",
+      "source": "footage",
+      "target": "audio"
+    },
+    {
+      "id": "e8",
+      "source": "audio",
+      "target": "master_review"
+    },
+    {
+      "id": "e9",
+      "source": "master_review",
+      "target": "language_plan"
+    },
+    {
+      "id": "e10",
+      "source": "language_plan",
+      "target": "split_languages"
+    },
+    {
+      "id": "e11",
+      "source": "split_languages",
+      "target": "each_language"
+    },
+    {
+      "id": "e12",
+      "source": "language",
+      "target": "language_summary"
+    },
+    {
+      "id": "e13",
+      "source": "language_summary",
+      "target": "language_review"
+    },
+    {
+      "id": "e14",
+      "source": "delivery",
+      "target": "output"
+    },
+    {
+      "id": "e15",
+      "source": "output",
+      "target": "end"
+    },
+    {
+      "id": "language_each",
+      "source": "each_language",
+      "target": "language",
+      "sourceHandle": "each"
+    },
+    {
+      "id": "language_next",
+      "source": "language_review",
+      "target": "each_language",
+      "targetHandle": "next"
+    },
+    {
+      "id": "language_done",
+      "source": "each_language",
+      "target": "delivery",
+      "sourceHandle": "done"
+    }
+  ]
+}

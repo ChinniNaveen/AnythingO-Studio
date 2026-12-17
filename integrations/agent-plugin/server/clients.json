@@ -1,0 +1,100 @@
+[
+  {
+    "id": "claude",
+    "name": "Claude Code",
+    "short": "C",
+    "made": "Anthropic",
+    "mode": "cli",
+    "configHint": "",
+    "ready": "Studio is added to Claude Code. Start a new Claude Code chat to use it.",
+    "keywords": "claude anthropic cli mcp agent ai"
+  },
+  {
+    "id": "codex",
+    "name": "Codex",
+    "short": "X",
+    "made": "OpenAI",
+    "mode": "toml",
+    "configHint": "~/.codex/config.toml",
+    "ready": "Studio is added to Codex. Close and reopen Codex to use it.",
+    "keywords": "codex openai mcp agent ai"
+  },
+  {
+    "id": "antigravity",
+    "name": "Antigravity",
+    "short": "A",
+    "made": "Google",
+    "mode": "json",
+    "rootKey": "mcpServers",
+    "configHint": "~/.gemini/config/mcp_config.json",
+    "ready": "Studio is added to Antigravity. Start a new Antigravity chat to use it.",
+    "keywords": "antigravity google gemini mcp agent ai"
+  },
+  {
+    "id": "claude-desktop",
+    "name": "Claude Desktop",
+    "short": "D",
+    "made": "Anthropic",
+    "mode": "json",
+    "rootKey": "mcpServers",
+    "configHint": "claude_desktop_config.json",
+    "ready": "Studio is added to Claude Desktop. Restart Claude Desktop to use it.",
+    "keywords": "claude desktop anthropic mcp agent ai"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "short": "Cu",
+    "made": "Cursor",
+    "mode": "json",
+    "rootKey": "mcpServers",
+    "configHint": "~/.cursor/mcp.json",
+    "ready": "Studio is added to Cursor. Restart Cursor or reload MCP tools to use it.",
+    "keywords": "cursor ide editor mcp agent ai"
+  },
+  {
+    "id": "windsurf",
+    "name": "Windsurf",
+    "short": "W",
+    "made": "Codeium",
+    "mode": "json",
+    "rootKey": "mcpServers",
+    "configHint": "~/.codeium/windsurf/mcp_config.json",
+    "ready": "Studio is added to Windsurf. Reload Windsurf MCP servers to use it.",
+    "keywords": "windsurf codeium ide mcp agent ai"
+  },
+  {
+    "id": "vscode",
+    "name": "VS Code",
+    "short": "VS",
+    "made": "Microsoft",
+    "mode": "json",
+    "rootKey": "servers",
+    "entryType": "stdio",
+    "configHint": "VS Code User mcp.json",
+    "ready": "Studio is added to VS Code. Reload VS Code or start the MCP server from mcp.json.",
+    "keywords": "vscode visual studio code copilot microsoft mcp agent ai"
+  },
+  {
+    "id": "gemini-cli",
+    "name": "Gemini CLI",
+    "short": "G",
+    "made": "Google",
+    "mode": "json",
+    "rootKey": "mcpServers",
+    "configHint": "~/.gemini/settings.json",
+    "ready": "Studio is added to Gemini CLI. Start a new Gemini CLI session to use it.",
+    "keywords": "gemini cli google mcp agent ai"
+  },
+  {
+    "id": "custom",
+    "name": "Other MCP client",
+    "short": "M",
+    "made": "Any MCP-compatible AI",
+    "mode": "manual",
+    "rootKey": "mcpServers",
+    "configHint": "your AI client's MCP config",
+    "ready": "Studio is ready for your MCP client. Paste the JSON or stdio command below into your AI tool.",
+    "keywords": "custom other generic cline roo zed continue opencode mcp agent ai"
+  }
+]

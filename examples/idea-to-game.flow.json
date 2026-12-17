@@ -1,0 +1,83 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "Idea to mini game",
+  "nodes": [
+    {
+      "id": "idea",
+      "position": {
+        "x": 0,
+        "y": 80
+      },
+      "data": {
+        "stepType": "input",
+        "title": "Game idea",
+        "execution": {
+          "action": "text",
+          "text": "Catch the falling stars before they hit the ground."
+        }
+      }
+    },
+    {
+      "id": "build",
+      "position": {
+        "x": 280,
+        "y": 80
+      },
+      "data": {
+        "stepType": "game",
+        "title": "Build the game",
+        "description": "Builds a tiny playable game in the preview. Runs offline.",
+        "execution": {
+          "action": "demo",
+          "text": "{{input}}"
+        }
+      }
+    },
+    {
+      "id": "play",
+      "position": {
+        "x": 560,
+        "y": 80
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Play and approve",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "position": {
+        "x": 840,
+        "y": 80
+      },
+      "data": {
+        "stepType": "output",
+        "title": "Game",
+        "execution": {
+          "action": "output"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "idea-build",
+      "source": "idea",
+      "target": "build"
+    },
+    {
+      "id": "build-play",
+      "source": "build",
+      "target": "play"
+    },
+    {
+      "id": "play-save",
+      "source": "play",
+      "target": "save"
+    }
+  ]
+}

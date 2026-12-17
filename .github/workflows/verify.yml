@@ -1,0 +1,59 @@
+name: Verify
+
+# #203 (17 Nov 2026): runs only when started by hand (Actions > Verify > Run workflow). The free Actions minutes ran
+# out on 14 Nov, so every PR showed a red tick that meant nothing. The checks are now: the agent's local `npm test` and
+# `node scripts/check-pr.mjs` before a PR, and Update now on Naveen's PC, which runs the tests on Windows before it
+# builds. To go back to automatic runs, put back the pull_request (types: opened, synchronize, reopened, edited) and
+# push (branches: main) triggers.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # Windows, because Flows only ships on Windows and some tests use Windows paths.
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # --ignore-scripts skips the Electron download and exe renaming; the tests don't need them.
+      - run: npm ci --ignore-scripts
+      # ffmpeg-static's own download, which --ignore-scripts skipped: the tests that render with real ffmpeg
+      # (Studio Cut export, film export, contact sheet) then run here with the ffmpeg Studio ships.
+      - run: node node_modules/ffmpeg-static/install.js
+      - run: npm test
+      - run: npm run build
+      - name: Pull request rules
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node scripts/check-pr.mjs
+
+  screen:
+    # The Playwright screen tests (tests/ui) in Chrome. They were not in this check before 0.6.162, and 17 of them had
+    # gone stale without anyone seeing it. Linux, because 3D Studio draws in software there fast enough (the whole
+    # suite takes about 2 minutes), while on windows-latest the same tests took 16 minutes and still timed out; Linux
+    # minutes also cost half. Windows-only behaviour stays in the test job above.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright test -c tests/playwright.config.mjs --trace off

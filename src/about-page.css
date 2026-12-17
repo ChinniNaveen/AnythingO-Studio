@@ -1,0 +1,139 @@
+@layer components {
+/* About AnythingO Studio and its update card (0.6.163). Same window as Templates and Plugins: a fixed header with the
+   close button, sections on the left, the chosen section scrolling on the right. Gold is Studio's accent. */
+.about-page .about-card {
+  --ab-bg: #13171e; --ab-card: #161b23; --ab-card-2: #1a2029; --ab-line: #262e3b; --ab-soft: #1f2632;
+  --ab-text: #e6e9ef; --ab-dim: #8b95a5; --ab-gold: #e0b04a; --ab-gold-text: #f0c766; --ab-green: #3fb27f; --ab-red: #e5534b;
+  box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden;
+  width: min(900px, 100%); max-width: 100%; height: min(640px, calc(100vh - var(--flows-header, 52px) - 36px)); max-height: 100%;
+  border-radius: 16px; background: var(--ab-bg); color: var(--ab-text); border: 1px solid var(--ab-line);
+  box-shadow: 0 30px 80px rgb(0 0 0 / .5);
+}
+.app.light .about-page .about-card {
+  --ab-bg: #fff; --ab-card: #fff; --ab-card-2: #f8fafc; --ab-line: #dfe5ee; --ab-soft: #eef2f7;
+  --ab-text: #0f172a; --ab-dim: #5b6779; --ab-gold: #c08a12; --ab-gold-text: #8a6200; --ab-green: #1f8a5b; --ab-red: #c62f27;
+  box-shadow: 0 30px 80px rgb(15 23 42 / .25);
+}
+/* Header: always visible, close button top right. */
+.about-page .about-head { flex: none; display: flex; align-items: center; gap: 14px; padding: 16px 18px 16px 22px; border-bottom: 1px solid var(--ab-line); background: transparent; }
+.about-page .about-head > div { flex: 1; min-width: 0; }
+.about-page .about-head h2 { margin: 0; font-size: 19px; line-height: 1.25; }
+.about-page .about-head p { margin: 2px 0 0; font-size: 13px; color: var(--ab-dim); }
+.about-page .about-logo { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; font-weight: 800; font-size: 15px; letter-spacing: -.02em; color: #1a1306; background: linear-gradient(135deg, #f3cf72, #d99a2b); box-shadow: 0 6px 18px rgb(224 176 74 / .25); }
+.about-page .about-logo.big { width: 64px; height: 64px; border-radius: 18px; font-size: 24px; }
+.app.film-ui .about-page .about-card .about-close { flex: none; width: 34px; min-width: 34px; height: 34px; min-height: 34px; padding: 0; display: grid; place-items: center; border-radius: 9px; background: transparent; border: 1px solid var(--ab-line); color: var(--ab-dim); box-shadow: none; }
+.app.film-ui .about-page .about-card .about-close:hover { background: var(--ab-soft); color: var(--ab-text); }
+/* Sections on the left, as in Templates. */
+.about-page .about-body { flex: 1 1 auto; min-height: 0; min-width: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+.about-page .about-nav { display: flex; flex-direction: column; gap: 2px; padding: 12px 10px 12px 14px; border-right: 1px solid var(--ab-line); overflow-y: auto; }
+.app.film-ui .about-page .about-card .about-nav button { display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ab-dim); font-size: 13px; font-weight: 600; text-align: left; box-shadow: none; }
+.app.film-ui .about-page .about-card .about-nav button span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app.film-ui .about-page .about-card .about-nav button small { flex: none; padding: 1px 7px; border-radius: 10px; background: var(--ab-gold); color: #1a1306; font-size: 10.5px; font-weight: 700; }
+.app.film-ui .about-page .about-card .about-nav button:hover { background: var(--ab-card-2); color: var(--ab-text); }
+.app.film-ui .about-page .about-card .about-nav button.on { background: rgb(224 176 74 / .12); color: var(--ab-gold-text); }
+.about-page .about-pane { min-width: 0; overflow-y: auto; padding: 18px 22px 22px; scrollbar-width: thin; }
+.about-page .about-pane > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; min-width: 0; }
+.about-page .about-pane > section[hidden] { display: none; }
+.about-page h3 { margin: 0; font-size: 14px; }
+.about-page code { font-size: 12px; padding: 1px 6px; border-radius: 6px; background: var(--ab-soft); overflow-wrap: anywhere; }
+/* Shared pieces */
+.about-page .about-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.about-page .about-small { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ab-dim); }
+.about-page .about-note { margin: 0; font-size: 13px; color: var(--ab-dim); overflow-wrap: anywhere; }
+.about-page .about-alert { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; color: var(--ab-red); background: rgb(229 83 75 / .1); border: 1px solid rgb(229 83 75 / .35); }
+.about-page .about-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; padding: 14px 16px; border-radius: 12px; background: var(--ab-card); border: 1px solid var(--ab-line); }
+.about-page .about-box p { margin: 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.about-page .about-ready, .about-page .about-uptodate { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 12px; border: 1px solid var(--ab-line); background: var(--ab-card); }
+.about-page .about-ready { border-color: rgb(224 176 74 / .55); background: linear-gradient(135deg, rgb(224 176 74 / .12), transparent 60%), var(--ab-card); }
+.about-page .about-ready > div, .about-page .about-uptodate > div { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.about-page .about-ready > div > span, .about-page .about-uptodate > div > span { font-size: 13px; color: var(--ab-dim); }
+/* not the tick's own circle (0.6.164: the tick went grey) */
+.about-page .about-ok { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--ab-green); }
+.about-page .about-ok .line-icon { stroke-width: 2.6; }
+/* This copy */
+.about-page .about-facts { display: grid; margin: 0; border: 1px solid var(--ab-line); border-radius: 12px; overflow: hidden; }
+.about-page .about-facts > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; padding: 10px 14px; font-size: 13px; }
+.about-page .about-facts > div + div { border-top: 1px solid var(--ab-line); }
+.about-page .about-facts > div:nth-child(even) { background: var(--ab-card-2); }
+.about-page .about-facts dt { color: var(--ab-dim); }
+.about-page .about-facts dd { margin: 0; overflow-wrap: anywhere; }
+/* Licences */
+.about-page .about-notices { margin: 0; max-height: none; padding: 14px; border-radius: 12px; background: var(--ab-card-2); border: 1px solid var(--ab-line); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.5; }
+/* About us */
+.about-page .about-us { justify-items: center; text-align: center; padding-top: 24px; }
+.about-page .about-us h3 { font-size: 18px; }
+.about-page .about-us p { margin: 0; }
+.about-page .about-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+.about-page .about-links a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--ab-line); color: inherit; text-decoration: none; font-size: 13px; }
+.about-page .about-links a:hover { border-color: var(--ab-gold); color: var(--ab-gold-text); }
+/* ── Update card ───────────────────────────────────────────────────────────────────────── */
+.about-page .update-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; padding: 18px; border-radius: 14px; border: 1px solid rgb(224 176 74 / .45); background: linear-gradient(160deg, rgb(224 176 74 / .1), transparent 45%), var(--ab-card); }
+.about-page .update-hero { display: flex; align-items: center; gap: 14px; }
+.about-page .update-badge { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--ab-gold-text); background: rgb(224 176 74 / .16); }
+.about-page .update-title { flex: 1; min-width: 0; }
+.about-page .update-title h3 { font-size: 16px; line-height: 1.3; }
+.about-page .update-title p { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.about-page .update-chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; background: var(--ab-soft); color: var(--ab-text); white-space: nowrap; }
+.about-page .update-chip.dim { color: var(--ab-dim); }
+.about-page .update-chip.gold { background: rgb(224 176 74 / .16); color: var(--ab-gold-text); }
+.about-page .update-go { flex: none; }
+.app.film-ui .about-page .update-go button.primary { min-height: 40px; padding: 0 20px; font-size: 14px; }
+.about-page .update-card h4 { margin: 6px 0 0; font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--ab-dim); }
+.about-page .update-dim { margin: 0; font-size: 13px; color: var(--ab-dim); }
+/* Progress bar: Studio gold on a soft track. */
+.about-page .update-progress { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ab-dim); }
+.about-page .update-progress progress { flex: 1; appearance: none; border: 0 solid; overflow: clip; block-size: 6px; border-radius: 1e5px; background: var(--ab-soft); }
+.about-page .update-progress progress::-webkit-progress-bar { background: transparent; }
+.about-page .update-progress progress::-webkit-progress-value { background: var(--ab-gold); border-radius: 1e5px; transition: inline-size .3s; }
+.about-page .update-wait { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 10px; font-size: 13px; background: var(--ab-soft); color: var(--ab-text); }
+.about-page .update-wait p { margin: 0; flex: 1 1 240px; }
+.about-page .update-wait button { margin-inline-start: auto; }
+/* 18 Nov 2026: Stop the job and update */
+.about-page .update-note { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.5; border: 1px solid rgb(63 178 127 / .4); background: rgb(63 178 127 / .1); }
+.about-page .update-note > svg { flex: none; margin-top: 2px; color: var(--ab-green); }
+.about-page .update-note p { margin: 0; overflow-wrap: anywhere; }
+.about-page .update-note.bad { border-color: rgb(229 83 75 / .45); background: rgb(229 83 75 / .1); }
+.about-page .update-note.bad > svg { color: var(--ab-red); }
+.about-page .update-skip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0 0; }
+/* #203: Update without the tests */
+.about-page .update-skip small { color: var(--ab-dim, inherit); }
+.about-page .update-step.skipped .update-dot { border-style: dashed; }
+.about-page .update-log-box { min-width: 0; border-radius: 10px; border: 1px solid var(--ab-line); background: var(--ab-card-2); }
+.about-page .update-log-box summary { cursor: pointer; padding: 9px 12px; font-size: 13px; font-weight: 600; color: var(--ab-dim); }
+.about-page .update-log-box[open] summary { border-bottom: 1px solid var(--ab-line); }
+.about-page .update-log { margin: 0; max-height: 220px; overflow: auto; padding: 12px; font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.about-page .update-log-box > button { margin: 0 12px 12px; }
+.about-page .update-news { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.about-page .update-news li { display: flex; align-items: flex-start; gap: 10px; min-width: 0; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+/* Steps as a stepper: a dot per step joined by a line, ticked off as it runs. */
+.about-page .update-steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.about-page .update-step { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding-bottom: 14px; }
+.about-page .update-step:last-child { padding-bottom: 0; }
+.about-page .update-step:not(:last-child)::before { content: ""; position: absolute; left: 11px; top: 26px; bottom: 2px; width: 2px; border-radius: 2px; background: var(--ab-line); }
+.about-page .update-step.done:not(:last-child)::before { background: var(--ab-green); }
+.about-page .update-dot { box-sizing: border-box; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ab-line); background: var(--ab-bg); color: #fff; }
+.about-page .update-step.done .update-dot { border-color: var(--ab-green); background: var(--ab-green); }
+.about-page .update-step.failed .update-dot { border-color: var(--ab-red); background: var(--ab-red); }
+.about-page .update-step.running .update-dot { border-color: var(--ab-gold); }
+.about-page .update-step strong { display: block; font-size: 13.5px; line-height: 24px; }
+.about-page .update-step small { display: block; font-size: 12.5px; line-height: 1.45; color: var(--ab-dim); }
+.about-page .update-step.running strong { color: var(--ab-gold-text); }
+.about-page .update-step.failed strong { color: var(--ab-red); }
+.about-page .update-time { line-height: 24px; font-variant-numeric: tabular-nums; }
+.about-page .update-spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ab-gold); border-right-color: transparent; animation: about-spin .8s linear infinite; }
+@keyframes about-spin { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .about-page .update-spin { animation-duration: 4s; } }
+.about-page .update-before { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.about-page .update-before li { display: flex; align-items: flex-start; gap: 10px; min-width: 0; font-size: 13px; line-height: 1.5; color: var(--ab-dim); overflow-wrap: anywhere; }
+.about-page .update-before li > svg { flex: none; margin-top: 2px; color: var(--ab-gold-text); }
+.about-page .update-before li.warn { color: var(--ab-text); }
+.about-page .update-before li.warn > svg { color: var(--ab-red); }
+/* Small windows: sections become a row of tabs above the pane. */
+@media (max-width: 720px) {
+  .about-page .about-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .about-page .about-nav { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--ab-line); padding: 8px 12px; }
+  .app.film-ui .about-page .about-card .about-nav button { width: auto; flex: none; }
+  .about-page .update-hero { flex-wrap: wrap; }
+  .about-page .about-facts > div { grid-template-columns: 1fr; gap: 2px; }
+}
+}

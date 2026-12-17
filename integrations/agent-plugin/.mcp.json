@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "anythingo-studio": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/mcp-server.mjs", "--client", "claude"]
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "app": "AnythingOFlow",
+  "version": 1,
+  "name": "Script to image to video",
+  "nodes": [
+    {
+      "id": "start",
+      "position": {
+        "x": 0,
+        "y": 140
+      },
+      "data": {
+        "stepType": "start",
+        "title": "Start",
+        "execution": {
+          "variables": [
+            {
+              "name": "style",
+              "value": "cinematic, moody, 35mm film"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "script",
+      "position": {
+        "x": 260,
+        "y": 140
+      },
+      "data": {
+        "stepType": "screen",
+        "title": "Write the script",
+        "execution": {
+          "prompt": "Write one scene per line.",
+          "fields": [
+            {
+              "name": "script",
+              "label": "Script (one scene per line)",
+              "type": "long text",
+              "options": "",
+              "value": "A lone lighthouse at dusk, its lamp flickering\nA keeper climbs the spiral stairs with a lantern\nThe last light sweeps across a stormy sea"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "split",
+      "position": {
+        "x": 540,
+        "y": 140
+      },
+      "data": {
+        "stepType": "assign",
+        "title": "Split into scenes",
+        "execution": {
+          "assignments": [
+            {
+              "variable": "scenes",
+              "op": "split",
+              "value": "{{vars.script}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "loop",
+      "position": {
+        "x": 820,
+        "y": 140
+      },
+      "data": {
+        "stepType": "loop",
+        "title": "For each scene",
+        "execution": {
+          "collection": "{{vars.scenes}}"
+        }
+      }
+    },
+    {
+      "id": "image",
+      "position": {
+        "x": 1100,
+        "y": 0
+      },
+      "data": {
+        "stepType": "image",
+        "title": "Scene image",
+        "description": "Text to image. Use Generator to connect ComfyUI or Replicate.",
+        "execution": {
+          "action": "demo",
+          "text": "{{item}}, {{vars.style}}"
+        }
+      }
+    },
+    {
+      "id": "video",
+      "position": {
+        "x": 1380,
+        "y": 0
+      },
+      "data": {
+        "stepType": "video",
+        "title": "Image to video",
+        "description": "Image to video. Gets the picture from the step before.",
+        "execution": {
+          "action": "demo",
+          "text": "Animate scene {{index}}: {{input.prompt}}"
+        }
+      }
+    },
+    {
+      "id": "upscale",
+      "position": {
+        "x": 1660,
+        "y": 0
+      },
+      "data": {
+        "stepType": "upscale",
+        "title": "Upscale clip",
+        "description": "Makes each clip sharper and bigger.",
+        "execution": {
+          "action": "demo",
+          "text": "Upscale to 4K: {{input.prompt}}"
+        }
+      }
+    },
+    {
+      "id": "join",
+      "position": {
+        "x": 1100,
+        "y": 320
+      },
+      "data": {
+        "stepType": "custom",
+        "title": "Join clips into one video",
+        "description": "Puts the clips in order. Connect a video editor tool (e.g. ffmpeg) here later.",
+        "execution": {
+          "action": "demo",
+          "text": "Final video made from all scene clips"
+        }
+      }
+    },
+    {
+      "id": "check",
+      "position": {
+        "x": 1380,
+        "y": 320
+      },
+      "data": {
+        "stepType": "review",
+        "title": "Check the clips",
+        "execution": {
+          "action": "review"
+        }
+      }
+    },
+    {
+      "id": "final",
+      "position": {
+        "x": 1660,
+        "y": 320
+      },
+      "data": {
+        "stepType": "output",
+        "title": "Final clips",
+        "execution": {
+          "action": "output"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "position": {
+        "x": 1940,
+        "y": 320
+      },
+      "data": {
+        "stepType": "end",
+        "title": "End"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-out-script-in",
+      "source": "start",
+      "target": "script"
+    },
+    {
+      "id": "script-out-split-in",
+      "source": "script",
+      "target": "split"
+    },
+    {
+      "id": "split-out-loop-in",
+      "source": "split",
+      "target": "loop"
+    },
+    {
+      "id": "loop-each-image-in",
+      "source": "loop",
+      "target": "image",
+      "sourceHandle": "each"
+    },
+    {
+      "id": "image-out-video-in",
+      "source": "image",
+      "target": "video"
+    },
+    {
+      "id": "check-out-final-in",
+      "source": "check",
+      "target": "final"
+    },
+    {
+      "id": "final-out-end-in",
+      "source": "final",
+      "target": "end"
+    },
+    {
+      "id": "video-out-upscale-in",
+      "source": "video",
+      "target": "upscale"
+    },
+    {
+      "id": "upscale-out-loop-next",
+      "source": "upscale",
+      "target": "loop",
+      "targetHandle": "next"
+    },
+    {
+      "id": "loop-done-join-in",
+      "source": "loop",
+      "target": "join",
+      "sourceHandle": "done"
+    },
+    {
+      "id": "join-out-check-in",
+      "source": "join",
+      "target": "check"
+    }
+  ]
+}

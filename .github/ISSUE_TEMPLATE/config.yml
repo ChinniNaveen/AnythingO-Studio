@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Open-Source Roadmap ("Help Wanted")
+    url: ../../blob/main/ROADMAP.md
+    about: Check our priority areas (Mac/Linux ports, local model adapters, templates, MCP workflows) before opening an issue.

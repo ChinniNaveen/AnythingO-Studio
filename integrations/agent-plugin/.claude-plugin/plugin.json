@@ -1,0 +1,7 @@
+{
+  "name": "anythingo-studio",
+  "version": "1.0.0",
+  "description": "Drive AnythingO Studio on this PC: see what a scene costs, start a scene, and read the morning report.",
+  "author": { "name": "Naveen" },
+  "license": "MIT"
+}

@@ -1,0 +1,1746 @@
+/* Shared non-Classic artistic theme rules (lazy-loaded only by non-Classic theme chunks) */
+
+@layer themes {
+
+/* ==========================================================================
+   16. UNIFIED ARTISTIC COVERAGE ACROSS ALL 18 STUDIO AREAS (0.6.245)
+       Applies all 4 artistic themes (--art-* tokens) to every screen, sub-form,
+       card, modal, drawer, and overlay while preserving Classic & color-true stages.
+   ========================================================================== */
+
+/* 16.1 Shared Shell Chrome, Headers, Bars, Popovers, Toasts & Picklists */
+.app.film-ui:not([data-style="classic"]) > header.app-shell-header {
+  background: var(--art-header-bg);
+  border-bottom-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .workspace-tabs,
+.app.film-ui:not([data-style="classic"]) .bar-tools,
+.app.film-ui:not([data-style="classic"]) .window-controls .wc-capsule {
+  background: var(--art-pill-bg);
+  border: 1px solid var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) > header button:not(.primary, .stop, .workspace-tab, .bar-tool, .settings-btn, .style-chip, [role="menuitem"]),
+.app.film-ui.light:not([data-style="classic"]) > header button:not(.primary, .stop, .workspace-tab, .bar-tool, .settings-btn, .style-chip, [role="menuitem"]) {
+  background: var(--art-panel-solid);
+  color: var(--art-text);
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) > header button:not(.primary, .stop, .workspace-tab, .bar-tool, .settings-btn, .style-chip, [role="menuitem"]):hover:not(:disabled),
+.app.film-ui.light:not([data-style="classic"]) > header button:not(.primary, .stop, .workspace-tab, .bar-tool, .settings-btn, .style-chip, [role="menuitem"]):hover:not(:disabled) {
+  background: var(--art-raised);
+  border-color: var(--art-line-strong);
+}
+
+.app.film-ui:not([data-style="classic"]) > header .bar-tool,
+.app.film-ui.light:not([data-style="classic"]) > header .bar-tool,
+.app.film-ui:not([data-style="classic"]) > header .bar-tools .bar-tool,
+.app.film-ui.light:not([data-style="classic"]) > header .bar-tools .bar-tool,
+.app.film-ui.light:not([data-style="classic"]) > header .bar-tools .save-settings > button.settings-btn {
+  background: transparent;
+  border-color: transparent;
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) > header .bar-tool:hover:not(:disabled),
+.app.film-ui.light:not([data-style="classic"]) > header .bar-tool:hover:not(:disabled),
+.app.film-ui:not([data-style="classic"]) > header .bar-tools .bar-tool:hover:not(:disabled),
+.app.film-ui.light:not([data-style="classic"]) > header .bar-tools .bar-tool:hover:not(:disabled),
+.app.film-ui.light:not([data-style="classic"]) > header .bar-tools .save-settings > button.settings-btn:hover {
+  background: var(--art-raised);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .window-controls .wc-capsule > button {
+  color: var(--art-dim);
+  background: transparent;
+}
+
+.app.film-ui:not([data-style="classic"]) .window-controls .wc-capsule > button:hover:not(.wc-close) {
+  background: var(--art-raised);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .help-header,
+.app.film-ui:not([data-style="classic"]) .help-page .help-header,
+.app.film-ui:not([data-style="classic"]) .scene-studio.ss2 .ss-head {
+  background: var(--art-subheader-bg);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .movie-tabs {
+  background: var(--art-pill-bg);
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .movie-tabs button {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .movie-tabs button.active {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .movie-tabs button.active svg {
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .gallery-backdrop {
+  backdrop-filter: blur(8px);
+}
+
+.app.film-ui:not([data-style="classic"]) .app-upgrade,
+.app.film-ui:not([data-style="classic"]) .notice {
+  background: var(--art-panel-solid);
+  color: var(--art-text);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .app-upgrade small {
+  color: var(--art-dim);
+  opacity: 1;
+}
+
+.app.film-ui:not([data-style="classic"]) .box-helper,
+.app.film-ui:not([data-style="classic"]) .box-helper-button {
+  background: var(--art-panel-solid);
+  color: var(--art-text);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .box-helper-button {
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .box-helper-answer {
+  background: var(--art-input-bg);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .flows-picklist-trigger {
+  background-color: var(--art-input-bg);
+  color: var(--art-text);
+  border-color: var(--art-line-strong);
+}
+
+.app.film-ui:not([data-style="classic"]) .flows-picklist-trigger:hover {
+  background-color: var(--art-raised);
+  border-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .flows-picklist-chevron {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .workspace-loading {
+  background: var(--art-canvas-bg);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .workspace-loading-card {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  color: var(--art-text);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .workspace-loading-dot {
+  background: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
+  background-color: var(--art-input-bg);
+  color: var(--art-text);
+  border-color: var(--art-line-strong);
+}
+
+.app.film-ui:not([data-style="classic"]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select):focus {
+  border-color: var(--art-accent);
+  box-shadow: 0 0 0 3px var(--art-accent-wash);
+}
+
+.app.film-ui:not([data-style="classic"]) :is(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) button:disabled,
+.app.film-ui:not([data-style="classic"]) button.primary:disabled,
+.app.film-ui:not([data-style="classic"]) .film-dark button.primary:disabled,
+.app.film-ui.light:not([data-style="classic"]) .film-dark button.primary:disabled,
+.app.film-ui.light:not([data-style="classic"]) .film-dark .movie-actions button.primary:disabled,
+.app.film-ui.light:not([data-style="classic"]) .film-dark .scene-make button.primary:disabled {
+  background: var(--art-raised);
+  color: var(--art-dim);
+  border-color: var(--art-line);
+  box-shadow: none;
+}
+
+.app.film-ui:not([data-style="classic"]) :is(.brain-page .brain-list, .brain-popup .brain-card, .film-dark .shot-drawer, .about-page .about-card) > header {
+  background: transparent;
+  color: var(--art-text);
+}
+
+/* 16.2 Painted Canvas Grounds across all full-page workspaces */
+.app.film-ui:not([data-style="classic"]) .simple-view,
+.app.film-ui:not([data-style="classic"]) .simple-view.simple-start,
+.app.film-ui:not([data-style="classic"]) .simple-view.simple-run,
+.app.film-ui:not([data-style="classic"]) .film-dark,
+.app.film-ui:not([data-style="classic"]) .picture-editor .pe-start,
+.app.film-ui:not([data-style="classic"]) .plugins-page,
+.app.film-ui:not([data-style="classic"]) .help-page,
+.app.film-ui:not([data-style="classic"]) main .react-flow {
+  background: var(--art-canvas-bg);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-v2,
+.app.film-ui:not([data-style="classic"]) .film-dark .movie-content,
+.app.film-ui:not([data-style="classic"]) .film-dark .board-main,
+.app.film-ui:not([data-style="classic"]) .help-page .help-content,
+.app.film-ui:not([data-style="classic"]) .brain-popup .brain-page {
+  background: transparent;
+  background-image: none;
+}
+
+/* 16.3 Display Typography & Sketch Kickers across all 18 screens */
+.app.film-ui:not([data-style="classic"]) .start-v2 h1,
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-title,
+.app.film-ui:not([data-style="classic"]) .film-new h2,
+.app.film-ui:not([data-style="classic"]) .music-hero h2,
+.app.film-ui:not([data-style="classic"]) .pe-drop h2,
+.app.film-ui:not([data-style="classic"]) .video-maker h2,
+.app.film-ui:not([data-style="classic"]) .video-change h2,
+.app.film-ui:not([data-style="classic"]) .gallery-head h2,
+.app.film-ui:not([data-style="classic"]) .plugins-page > .help-header h1,
+.app.film-ui:not([data-style="classic"]) .store-title h2,
+.app.film-ui:not([data-style="classic"]) .help-page .help-header h1,
+.app.film-ui:not([data-style="classic"]) .help-content h2,
+.app.film-ui:not([data-style="classic"]) .about-head h2,
+.app.film-ui:not([data-style="classic"]) .update-title h3,
+.app.film-ui:not([data-style="classic"]) .brain-card-head h2,
+.app.film-ui:not([data-style="classic"]) .new-flow-details h2,
+.app.film-ui:not([data-style="classic"]) .panel-crashed-card h2 {
+  font-family: var(--art-display-font);
+  font-weight: var(--art-display-weight);
+  letter-spacing: var(--art-display-tracking);
+  text-shadow: var(--art-display-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-sub,
+.app.film-ui:not([data-style="classic"]) .simple-kicker,
+.app.film-ui:not([data-style="classic"]) .start-recent-list h2,
+.app.film-ui:not([data-style="classic"]) .story-kicker,
+.app.film-ui:not([data-style="classic"]) .help-kicker,
+.app.film-ui:not([data-style="classic"]) .cut-kicker {
+  font-family: var(--art-kicker-font);
+}
+
+/* 16.4 Area 1 — Make (StartScreen, Continue where you left off, and ALL .simple-run sub-forms) */
+.app.film-ui:not([data-style="classic"]) .start-v2 .start-choice,
+.app.film-ui:not([data-style="classic"]) .start-v2 .start-action,
+.app.film-ui:not([data-style="classic"]) .start-recent-list ul,
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-card {
+  background: var(--art-panel);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+  color: var(--art-text);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-v2 .start-choice:hover,
+.app.film-ui:not([data-style="classic"]) .start-v2 .start-action:hover {
+  border-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-v2 .start-text b {
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-v2 .start-text > span,
+.app.film-ui:not([data-style="classic"]) .start-v2 .start-sub,
+.app.film-ui:not([data-style="classic"]) .start-v2 .start-go {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-v2 .start-link-menu {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-v2 .start-link-menu button {
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-v2 .start-link-menu button:hover {
+  background: var(--art-raised);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-recent-list h2,
+.app.film-ui:not([data-style="classic"]) .start-recent-where,
+.app.film-ui:not([data-style="classic"]) .start-recent-list small {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-recent-list li + li {
+  border-top-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-recent-list .start-recent {
+  background: transparent;
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-recent-list .start-recent:hover {
+  background: var(--art-raised);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-recent-icon {
+  background: var(--art-raised);
+  color: var(--art-accent);
+  border: 1px solid var(--art-line);
+}
+
+/* Make sub-forms (.simple-run: A voice, Ask or write with AI, An AI agent, Shots from a story idea) */
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-kicker {
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-hint,
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-empty,
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-status,
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-card-head small {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-back,
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-advanced {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-back:hover:not(:disabled),
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-advanced:hover:not(:disabled) {
+  background: var(--art-raised);
+  border-color: var(--art-accent);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-card-head,
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-make-row {
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-step::before {
+  background: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-step-head {
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-num {
+  background: var(--art-raised);
+  color: var(--art-accent);
+  border: 1.5px solid var(--art-line-strong);
+  box-shadow: 0 0 0 4px var(--art-panel-solid);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-step:focus-within .simple-num {
+  background: var(--art-accent);
+  color: var(--art-accent-ink);
+  border-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select),
+.app.film-ui:not([data-style="classic"]) .simple-view textarea.simple-write {
+  background-color: var(--art-input-bg);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run :is(input, textarea)::placeholder {
+  color: var(--art-dim);
+  opacity: 0.78;
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-seg button {
+  background: var(--art-raised);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-seg button.on {
+  background: var(--art-accent-wash);
+  border-color: var(--art-accent);
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-bar {
+  background: var(--art-raised);
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-bar i {
+  background: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-empty-icon {
+  background: var(--art-accent-wash);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-ghosts i {
+  border-color: var(--art-line-strong);
+  background: color-mix(in srgb, var(--art-raised) 55%, transparent);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-text-result,
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-grid figure {
+  background: var(--art-raised);
+  border: var(--art-border-width) solid var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .simple-run .simple-text-result pre {
+  background: var(--art-input-bg);
+  color: var(--art-text);
+}
+
+/* 16.5 Area 2 — Steps (Canvas, Palette, Inspector aside.panel, Step cards, RunPanel, Flow tabs, Modals) */
+.app.film-ui:not([data-style="classic"]) .palette,
+.app.film-ui:not([data-style="classic"]) aside.panel,
+.app.film-ui:not([data-style="classic"]) .help-nav {
+  background: var(--art-sidebar-bg);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) main > .flow-tabs {
+  background: var(--art-header-bg);
+  border-bottom-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .flow-tab.active {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) main > .name-bar {
+  background: var(--art-subheader-bg);
+  border-bottom-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .name-bar .nb-group {
+  background: var(--art-pill-bg);
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .quick-start {
+  background: linear-gradient(180deg, var(--art-accent-wash) 0%, var(--art-panel-solid) 100%);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  border-radius: var(--art-radius);
+}
+
+.app.film-ui:not([data-style="classic"]) .quick-start .quick-start-btn {
+  background: var(--art-panel-solid);
+  color: var(--art-text);
+  border-color: var(--art-line-strong);
+}
+
+.app.film-ui:not([data-style="classic"]) .quick-start .quick-start-btn:hover {
+  background: var(--art-accent-wash);
+  border-color: var(--art-accent);
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .step {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .step.selected {
+  border-color: var(--art-accent);
+  box-shadow: 0 0 0 2px var(--art-accent-wash), var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .step-tabs {
+  background: var(--art-raised);
+}
+
+.app.film-ui:not([data-style="classic"]) .step-tabs button {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .step-tabs button.on {
+  background: var(--art-panel-solid);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .step-chips button {
+  background: var(--art-raised);
+  border-color: var(--art-line);
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .step-chips button.on {
+  border-color: var(--art-accent);
+  color: var(--art-accent);
+  background: var(--art-accent-wash);
+}
+
+.app.film-ui:not([data-style="classic"]) .step-text {
+  background-color: var(--art-input-bg);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .step-kind,
+.app.film-ui:not([data-style="classic"]) .step-field-label,
+.app.film-ui:not([data-style="classic"]) .inspector-kind {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .react-flow__background {
+  color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .react-flow__minimap {
+  background: var(--art-panel-solid);
+  border: 1px solid var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .react-flow__minimap-mask {
+  fill: color-mix(in srgb, var(--art-bg) 72%, transparent);
+}
+
+.app.film-ui:not([data-style="classic"]) .react-flow__controls button {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+  fill: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .react-flow__controls button:hover {
+  background: var(--art-raised);
+}
+
+.app.film-ui:not([data-style="classic"]) .canvas-actions,
+.app.film-ui:not([data-style="classic"]) .toolbar-more,
+.app.film-ui:not([data-style="classic"]) .run-panel,
+.app.film-ui:not([data-style="classic"]) .review-box,
+.app.film-ui:not([data-style="classic"]) .order,
+.app.film-ui:not([data-style="classic"]) .new-flow-details {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+  color: var(--art-text);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .review-box {
+  box-shadow: none;
+}
+
+/* 16.6 Area 3 — Image & Video (PictureEditor, VideoMaker, VideoChange, ShotChooser) */
+.app.film-ui:not([data-style="classic"]) .picture-editor .pe-drop,
+.app.film-ui:not([data-style="classic"]) .picture-editor .video-maker,
+.app.film-ui:not([data-style="classic"]) .picture-editor .video-change {
+  background: var(--art-panel);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .picture-editor .video-change {
+  padding: 20px;
+}
+
+.app.film-ui:not([data-style="classic"]) .picture-editor .pe-drop {
+  border-style: dashed;
+  border-color: var(--art-line-strong);
+}
+
+.app.film-ui:not([data-style="classic"]) .picture-editor .pe-image-toolbar button,
+.app.film-ui:not([data-style="classic"]) .picture-editor .pe-mic,
+.app.film-ui:not([data-style="classic"]) .picture-editor .pe-version {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .picture-editor .pe-seg {
+  background: var(--art-pill-bg);
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .picture-editor .pe-seg button.active {
+  background: var(--art-accent-wash);
+  color: var(--art-text);
+  box-shadow: inset 0 -2px 0 var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .picture-editor .pe-frame-request,
+.app.film-ui:not([data-style="classic"]) .picture-editor .pe-prompt,
+.app.film-ui:not([data-style="classic"]) .model-pick-list {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .model-pick-now {
+  border-color: var(--art-accent);
+  background: var(--art-accent-wash);
+}
+
+/* 16.7 Area 4 — Films (New film, Story, Characters, Locations, Storyboard, Progress, Dialogs) */
+.app.film-ui:not([data-style="classic"]) .film-dark .film-new,
+.app.film-ui:not([data-style="classic"]) .film-dark .story-hero,
+.app.film-ui:not([data-style="classic"]) .film-dark .story-step,
+.app.film-ui:not([data-style="classic"]) .film-dark .story-look,
+.app.film-ui:not([data-style="classic"]) .film-dark .board-panels,
+.app.film-ui:not([data-style="classic"]) .film-dark .shot-tile,
+.app.film-ui:not([data-style="classic"]) .film-dark .shot-add-tile,
+.app.film-ui:not([data-style="classic"]) .film-dark .character-profile,
+.app.film-ui:not([data-style="classic"]) .film-dark .location-profile,
+.app.film-ui:not([data-style="classic"]) .film-dark .board-card,
+.app.film-ui:not([data-style="classic"]) .film-dark .progress-tile,
+.app.film-ui:not([data-style="classic"]) .film-dark .progress-shot,
+.app.film-ui:not([data-style="classic"]) .film-dark .film-next,
+.app.film-ui:not([data-style="classic"]) .film-dark .shot-step,
+.app.film-ui:not([data-style="classic"]) .film-dark .run-memory {
+  background: var(--art-panel);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+  color: var(--art-text);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .shot-tile.active {
+  border-color: var(--art-accent);
+  box-shadow: 0 0 0 1px var(--art-accent), var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .board-scenes,
+.app.film-ui:not([data-style="classic"]) .film-dark .shot-drawer,
+.app.film-ui:not([data-style="classic"]) .film-dark .film-dialog,
+.app.film-ui:not([data-style="classic"]) .film-dark .film-dialog-top,
+.app.film-ui:not([data-style="classic"]) .film-dark .cast-pick-list {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .film-dialog {
+  border: var(--art-border-width) solid var(--art-line-strong);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .scene-head {
+  background: var(--art-panel);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .look-preview-box {
+  background: var(--art-raised);
+  border-color: var(--art-line-strong);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .board-toolbar .board-chips,
+.app.film-ui:not([data-style="classic"]) .film-dark .board-toolbar .film-search,
+.app.film-ui:not([data-style="classic"]) .film-dark .cast-pick > summary {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line);
+}
+
+.app.film-ui .film-dark .board-toolbar .film-search input,
+.app.film-ui.light .film-dark .board-toolbar .film-search input,
+.app.film-ui .film-dark .board-toolbar .film-search input:focus,
+.app.film-ui.light .film-dark .board-toolbar .film-search input:focus {
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .board-toolbar .board-chips button.active,
+.app.film-ui:not([data-style="classic"]) .film-dark .cast-strip button.active {
+  background: var(--art-accent-wash);
+  border-color: var(--art-accent);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .run-memory {
+  border-left: 3px solid var(--art-accent);
+}
+
+/* 16.8 Area 5 — 3D Studio (Keep WebGL viewport color-true; theme header/sidebars/ghost chrome) */
+.app.film-ui:not([data-style="classic"]) .scene-studio.ss2 {
+  --ss-hairline: color-mix(in srgb, var(--art-line) 78%, transparent);
+}
+
+.app.film-ui:not([data-style="classic"]) .scene-studio.ss2:is([data-style="anime"], [data-style="pencil"]),
+.app.film-ui[data-style="anime"] .scene-studio.ss2,
+.app.film-ui[data-style="pencil"] .scene-studio.ss2 {
+  --ss-hairline: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .scene-studio.ss2 :is(.ss-head-file, .ss-head-actions, .ss-add-tools) button:not(.primary) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ss-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .scene-studio.ss2 :is(.ss-head-file, .ss-head-actions, .ss-add-tools) button:not(.primary):hover:not(:disabled) {
+  background: var(--ss-ghost-hover);
+  border-color: var(--ss-hairline);
+  color: var(--ss-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .scene-studio.ss2 :is(.ss-head-file, .ss-head-actions, .ss-add-tools) button:not(.primary):disabled {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ss-dim);
+  opacity: .42;
+}
+
+.app.film-ui:not([data-style="classic"]) .scene-studio.ss2 :is(.ss-head-file, .ss-head-actions) button[aria-pressed="true"]:not(.primary) {
+  background: var(--ss-gold-wash);
+  border-color: color-mix(in srgb, var(--ss-gold) 45%, transparent);
+  color: var(--ss-gold);
+}
+
+.app.film-ui:not([data-style="classic"]) .scene-studio.ss2 .ss-card:not(.ss-workspace-side):not(.ss-sample):not(.ss-compare):not(.ss-transport):not(.ss-sequence) {
+  border-width: var(--art-border-width);
+  border-color: var(--art-line);
+  border-radius: var(--art-radius);
+}
+
+/* 16.9 Area 6 — Sound (Music, Song, Voice/Narrate, Film sound, Notes) */
+.app.film-ui:not([data-style="classic"]) .sound-studio .music-card,
+.app.film-ui:not([data-style="classic"]) .film-dark .movie-card {
+  background: var(--art-panel);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .sound-studio .song-step,
+.app.film-ui:not([data-style="classic"]) .sound-studio .music-cue,
+.app.film-ui:not([data-style="classic"]) .sound-studio .notes-setup,
+.app.film-ui:not([data-style="classic"]) .sound-studio .notes-bank,
+.app.film-ui:not([data-style="classic"]) .sound-studio .music-sound,
+.app.film-ui:not([data-style="classic"]) .sound-studio .voice-suggest {
+  background: var(--art-raised);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .sound-studio .narrate-modes {
+  background: var(--art-pill-bg);
+  border: 1px solid var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .sound-studio .narrate-modes button {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .sound-studio .narrate-modes button[aria-pressed="true"],
+.app.film-ui:not([data-style="classic"]) .sound-studio .narrate-modes button.active {
+  background: var(--art-panel-solid);
+  color: var(--art-text);
+  border: 1px solid var(--art-line-strong);
+}
+
+.app.film-ui:not([data-style="classic"]) .sound-studio .music-empty {
+  background: var(--art-raised);
+  border: 1.6px dashed var(--art-line-strong);
+  color: var(--art-dim);
+}
+
+/* 16.10 Area 7 — Editor (Studio Cut: keep .cut-screen color-true & timeline contrast >= 3:1) */
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-editor {
+  background: var(--art-cut-bg);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-side,
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-inspector,
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-timeline-box,
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-naming,
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-export,
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-export-choice,
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-thumb {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-timeline-box {
+  box-shadow: none;
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-editor .cut-toolbar button:not(.primary):not(:disabled) {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .film-dark .cut-editor .cut-toolbar button:not(.primary):hover:not(:disabled) {
+  background: var(--art-raised);
+  border-color: var(--art-line-strong);
+}
+
+/* 16.11 Area 8 — Plugins, ModelStore, StorePage, LocalTools, YouTube & ModelsFolder */
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugins-sub {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugins-pill,
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugins-filters,
+.app.film-ui:not([data-style="classic"]) .plugins-page .model-views,
+.app.film-ui:not([data-style="classic"]) .plugins-page .budget-strip,
+.app.film-ui:not([data-style="classic"]) .plugins-page .flows-account,
+.app.film-ui:not([data-style="classic"]) .plugins-page > .plugins-note {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugins-pill b {
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugins-pill em,
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugins-filters button,
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugin-list h4,
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugin-row-text small,
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugin-desc {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugins-filters button:hover {
+  color: var(--art-text);
+  background: var(--art-raised);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugins-filters button.on,
+.app.film-ui:not([data-style="classic"]) .plugins-page .model-views button[aria-pressed="true"] {
+  background: var(--art-accent-wash);
+  color: var(--art-text);
+  outline: 1px solid var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugins-search input {
+  background-color: var(--art-input-bg);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugin-cards .plugin-row,
+.app.film-ui:not([data-style="classic"]) .plugins-page .model-card,
+.app.film-ui:not([data-style="classic"]) .plugins-page .studio-tool,
+.app.film-ui:not([data-style="classic"]) .plugins-page .studio-add-card,
+.app.film-ui:not([data-style="classic"]) .plugins-page .youtube-setup,
+.app.film-ui:not([data-style="classic"]) .plugins-page .youtube-item,
+.app.film-ui:not([data-style="classic"]) .plugins-page .youtube-report {
+  background: var(--art-panel);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugin-cards .plugin-row:hover,
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugin-cards .plugin-row.active,
+.app.film-ui:not([data-style="classic"]) .plugins-page .model-card:has(.card-link:hover),
+.app.film-ui:not([data-style="classic"]) .plugins-page .model-card.active {
+  border-color: var(--art-accent);
+  box-shadow: 0 0 0 1px var(--art-accent), var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugin-detail {
+  background: var(--art-panel-solid);
+  border-left: var(--art-border-width) solid var(--art-line-strong);
+  border-top: var(--art-border-width) solid var(--art-line-strong);
+  color: var(--art-text);
+  box-shadow: -24px 0 60px rgb(0 0 0 / 0.35);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .plugin-drawer-close,
+.app.film-ui:not([data-style="classic"]) .plugins-page > .help-header .icon-btn {
+  background: var(--art-raised);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .store-tabs {
+  border-bottom-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .store-tabs [role="tab"][aria-selected="true"]::after {
+  border-block-end-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .store-fit,
+.app.film-ui:not([data-style="classic"]) .plugins-page .store-prices,
+.app.film-ui:not([data-style="classic"]) .plugins-page .store-gens li,
+.app.film-ui:not([data-style="classic"]) .plugins-page .models-folder-now,
+.app.film-ui:not([data-style="classic"]) .plugins-page .models-folder-place,
+.app.film-ui:not([data-style="classic"]) .plugins-page .model-licence-ask {
+  background: var(--art-raised);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .models-folder-place:has(:checked) {
+  border-color: var(--art-accent);
+  background: var(--art-accent-wash);
+}
+
+.app.film-ui:not([data-style="classic"]) .plugins-page .model-licence-ask a {
+  color: var(--art-accent);
+}
+
+/* 16.12 Area 9 — Studio Brain (BrainPage popup & inline) */
+.app.film-ui:not([data-style="classic"]) .brain-popup .brain-card {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .brain-popup .brain-card-head {
+  border-bottom-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .brain-page .brain-list,
+.app.film-ui:not([data-style="classic"]) .brain-page .brain-form {
+  background: var(--art-panel);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+}
+
+.app.film-ui:not([data-style="classic"]) .brain-page .brain-item {
+  background: var(--art-raised);
+  border: 1px solid var(--art-line);
+}
+
+/* 16.13 Area 10 — Chat Drawer */
+.app.film-ui:not([data-style="classic"]) .chat-panel {
+  background: var(--ch-bg);
+  border-left: var(--art-border-width) solid var(--art-line-strong);
+  color: var(--ch-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .chat-fab {
+  background: var(--art-panel-solid);
+  color: var(--art-text);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--art-text) 20%, transparent), var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .chat-fab:hover {
+  background: var(--art-raised);
+  color: var(--art-text);
+  border-color: var(--art-accent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--art-accent) 32%, transparent), var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .chat-fab.is-open {
+  border-color: var(--art-accent);
+  color: var(--art-accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--art-accent) 34%, transparent), var(--art-card-shadow);
+}
+
+.app.film-ui.light:not([data-style="classic"]) .chat-fab {
+  background: var(--art-panel-solid);
+  color: var(--art-text);
+  border-color: var(--art-line-strong);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--art-text) 14%, transparent), var(--art-card-shadow);
+}
+
+.app.film-ui.light:not([data-style="classic"]) .chat-fab.is-open {
+  border-color: var(--art-accent);
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .chat-panel .chat-example,
+.app.film-ui:not([data-style="classic"]) .chat-panel .chat-input,
+.app.film-ui:not([data-style="classic"]) .chat-panel .chat-item.text,
+.app.film-ui:not([data-style="classic"]) .chat-panel .chat-pick-menu,
+.app.film-ui:not([data-style="classic"]) .chat-panel .chat-saved {
+  border-width: var(--art-border-width);
+  border-color: var(--art-line);
+}
+
+/* 16.14 Areas 11, 12, 14, 15 — Gallery Modals (Templates, Schedules, FirstRun, Welcome, QuickStart) */
+.app.film-ui:not([data-style="classic"]) .gallery,
+.app.film-ui:not([data-style="classic"]) .gallery.template-gallery {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .gallery .template-card,
+.app.film-ui:not([data-style="classic"]) .template-gallery .template-card,
+.app.film-ui:not([data-style="classic"]) .welcome .template-card,
+.app.film-ui:not([data-style="classic"]) .quick-start-popup .template-card {
+  background: var(--art-panel);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+  color: var(--art-text);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .gallery .template-card:hover,
+.app.film-ui:not([data-style="classic"]) .template-gallery .template-card:hover {
+  background: var(--art-raised);
+  border-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .template-gallery .template-card small,
+.app.film-ui:not([data-style="classic"]) .template-gallery .gallery-head .hint,
+.app.film-ui:not([data-style="classic"]) .template-gallery .template-meta {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .template-gallery .template-icon,
+.app.film-ui:not([data-style="classic"]) .template-gallery .template-meta em {
+  background: var(--art-raised);
+  color: var(--art-text);
+  border: 1px solid var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .template-gallery .tg-body,
+.app.film-ui:not([data-style="classic"]) .template-gallery .tg-groups {
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .template-gallery .tg-groups button {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .template-gallery .tg-groups button:hover {
+  background: var(--art-raised);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .template-gallery .tg-groups button.on {
+  background: var(--art-accent-wash);
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .template-gallery .tg-groups button small {
+  background: var(--art-raised);
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .template-gallery .tg-groups button.on small {
+  background: var(--art-accent-wash);
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .template-gallery .gallery-search {
+  background-color: var(--art-input-bg);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .template-gallery .gallery-close {
+  background: var(--art-raised);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+/* Schedules */
+.app.film-ui:not([data-style="classic"]) .schedule-form,
+.app.film-ui:not([data-style="classic"]) .schedule-list li {
+  background: var(--art-raised);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .schedule-row label,
+.app.film-ui:not([data-style="classic"]) .schedule-info span {
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .schedule-info small {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .schedule-days label {
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+  background: var(--art-panel-solid);
+}
+
+.app.film-ui:not([data-style="classic"]) .schedule-days label.on {
+  background: var(--art-accent-wash);
+  border-color: var(--art-accent);
+  color: var(--art-accent);
+}
+
+/* FirstRun */
+.app.film-ui:not([data-style="classic"]) .first-run-pc,
+.app.film-ui:not([data-style="classic"]) .first-run-jobs small,
+.app.film-ui:not([data-style="classic"]) .first-run-option small,
+.app.film-ui:not([data-style="classic"]) .first-run-steps small {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .first-run-jobs li,
+.app.film-ui:not([data-style="classic"]) .first-run-steps {
+  background: var(--art-raised);
+  border: 1px solid var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .first-run-option {
+  background: var(--art-panel);
+  border: var(--art-border-width) solid var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .first-run-option:has(:checked) {
+  border-color: var(--art-accent);
+  box-shadow: 0 0 0 1px var(--art-accent);
+  background: var(--art-accent-wash);
+}
+
+.app.film-ui:not([data-style="classic"]) .first-run-option input {
+  accent-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .first-run-steps a {
+  color: var(--art-accent);
+}
+
+/* Welcome */
+.app.film-ui:not([data-style="classic"]) .welcome-steps {
+  background: var(--art-raised);
+  border: 1px solid var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .welcome-steps li span {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .welcome-links .link-btn {
+  color: var(--art-accent);
+}
+
+/* 16.15 Area 13 — Settings & FileMenu (Opaque popovers, warm surfaces, no cool grey menu blocks) */
+.app.film-ui:not([data-style="classic"]) .save-settings-menu,
+.app.film-ui:not([data-style="classic"]) .menu-list {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+  backdrop-filter: blur(18px);
+}
+
+.app.film-ui:not([data-style="classic"]) > header .menu .menu-list button[role="menuitem"],
+.app.film-ui:not([data-style="classic"]) .menu-file {
+  background: transparent;
+  color: var(--art-text);
+  border-color: transparent;
+}
+
+.app.film-ui:not([data-style="classic"]) > header .menu .menu-list button[role="menuitem"]:hover:not(:disabled),
+.app.film-ui:not([data-style="classic"]) .menu-file:hover {
+  background: var(--art-raised);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .menu-list hr {
+  border-top-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) > header .save-settings-menu button.style-chip,
+.app.film-ui.light:not([data-style="classic"]) > header .save-settings-menu button.style-chip,
+.app.film-ui:not([data-style="classic"]) > header .save-settings-menu .theme-options button,
+.app.film-ui.light:not([data-style="classic"]) > header .save-settings-menu .theme-options button,
+.app.film-ui:not([data-style="classic"]) > header .save-settings-menu button.settings-setup,
+.app.film-ui.light:not([data-style="classic"]) > header .save-settings-menu button.settings-setup {
+  background: var(--art-raised);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) > header .save-settings-menu button.style-chip:hover,
+.app.film-ui.light:not([data-style="classic"]) > header .save-settings-menu button.style-chip:hover,
+.app.film-ui:not([data-style="classic"]) > header .save-settings-menu .theme-options button:hover,
+.app.film-ui.light:not([data-style="classic"]) > header .save-settings-menu .theme-options button:hover,
+.app.film-ui:not([data-style="classic"]) > header .save-settings-menu button.settings-setup:hover,
+.app.film-ui.light:not([data-style="classic"]) > header .save-settings-menu button.settings-setup:hover {
+  background: var(--art-hover);
+  border-color: var(--art-line-strong);
+}
+
+.app.film-ui:not([data-style="classic"]) > header .save-settings-menu button.style-chip.active,
+.app.film-ui.light:not([data-style="classic"]) > header .save-settings-menu button.style-chip.active,
+.app.film-ui:not([data-style="classic"]) > header .save-settings-menu button.style-chip[aria-pressed="true"],
+.app.film-ui.light:not([data-style="classic"]) > header .save-settings-menu button.style-chip[aria-pressed="true"],
+.app.film-ui:not([data-style="classic"]) > header .save-settings-menu .theme-options button[aria-pressed="true"],
+.app.film-ui.light:not([data-style="classic"]) > header .save-settings-menu .theme-options button[aria-pressed="true"] {
+  border-color: var(--art-accent);
+  box-shadow: 0 0 0 1px var(--art-accent), 0 2px 10px var(--art-accent-wash);
+}
+
+.app.film-ui:not([data-style="classic"]) .save-settings-menu small,
+.app.film-ui:not([data-style="classic"]) .save-settings-menu p {
+  color: var(--art-dim);
+}
+
+/* 16.16 Area 16 — Help / Guide */
+.app.film-ui:not([data-style="classic"]) .help-content > section,
+.app.film-ui:not([data-style="classic"]) .help-content .help-welcome {
+  background: var(--art-panel);
+  border: var(--art-border-width) solid var(--art-line);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .help-content p,
+.app.film-ui:not([data-style="classic"]) .help-content li,
+.app.film-ui:not([data-style="classic"]) .help-nav a {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .help-content h3,
+.app.film-ui:not([data-style="classic"]) .help-kicker {
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .help-nav a:hover,
+.app.film-ui:not([data-style="classic"]) .help-nav a:focus-visible {
+  background: var(--art-raised);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .help-cards article,
+.app.film-ui:not([data-style="classic"]) .guide-entry-links a {
+  background: var(--art-raised);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .help-content .help-info {
+  background: var(--art-accent-wash);
+  border-left-color: var(--art-accent);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .help-content .help-info strong {
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .help-page .help-header .guide-close {
+  background: var(--art-raised);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+/* 16.17 Area 17 — About / UpdateCard */
+.app.film-ui:not([data-style="classic"]) .about-page .about-box,
+.app.film-ui:not([data-style="classic"]) .about-page .update-card,
+.app.film-ui:not([data-style="classic"]) .about-page .about-ready,
+.app.film-ui:not([data-style="classic"]) .about-page .about-uptodate,
+.app.film-ui:not([data-style="classic"]) .about-page .about-facts,
+.app.film-ui:not([data-style="classic"]) .about-page .about-notices {
+  border-color: var(--art-line);
+  border-radius: var(--art-radius);
+}
+
+.app.film-ui:not([data-style="classic"]) .about-page .about-card .about-nav button.on {
+  background: var(--art-accent-wash);
+  color: var(--ab-gold-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .about-page .about-card .about-nav button small {
+  color: var(--art-accent-ink);
+}
+
+.app.film-ui:not([data-style="classic"]) .about-page .update-title .update-chip {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* 16.18 Area 18 — PanelBoundary & MediaZoom */
+.app.film-ui:not([data-style="classic"]) .panel-crashed-page {
+  background: var(--art-crash-backdrop);
+  backdrop-filter: blur(8px);
+}
+
+.app.film-ui:not([data-style="classic"]) .panel-crashed-card {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .panel-crashed-card pre {
+  background: var(--art-input-bg);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .media-zoom-dialog {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .media-zoom-header {
+  border-bottom-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .media-zoom-header button {
+  background: var(--art-raised);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .media-zoom-zoom output,
+.app.film-ui:not([data-style="classic"]) .media-zoom-help {
+  color: var(--art-dim);
+  border-top-color: var(--art-line);
+}
+
+
+/* Non-classic artistic style overrides for Phase 2 surfaces */
+.app.film-ui:not([data-style="classic"]) .project-pill {
+  background: var(--art-raised);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .project-pill:hover,
+.app.film-ui:not([data-style="classic"]) .project-pill[aria-expanded="true"] {
+  background: var(--art-hover);
+  border-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .project-pill-dot {
+  background: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-recent-filters {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-recent-filters button {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-recent-filters button:hover {
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .start-recent-filters button.active {
+  background: var(--art-accent-wash);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .recent-mini-btn,
+.app.film-ui.light:not([data-style="classic"]) .recent-mini-btn {
+  background: var(--art-raised);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .recent-mini-btn:hover,
+.app.film-ui.light:not([data-style="classic"]) .recent-mini-btn:hover {
+  background: var(--art-hover);
+  border-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .menu-recent-missing {
+  background: var(--art-raised);
+  border: 1px solid var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .df-modal {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .df-head,
+.app.film-ui:not([data-style="classic"]) .df-foot {
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .df-sub,
+.app.film-ui:not([data-style="classic"]) .df-desc,
+.app.film-ui:not([data-style="classic"]) .df-free,
+.app.film-ui:not([data-style="classic"]) .df-foot {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .df-path {
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .df-row {
+  background: var(--art-raised);
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .df-close,
+.app.film-ui.light:not([data-style="classic"]) .df-close,
+.app.film-ui:not([data-style="classic"]) .df-btn:not(.primary),
+.app.film-ui.light:not([data-style="classic"]) .df-btn:not(.primary) {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .df-close:hover,
+.app.film-ui.light:not([data-style="classic"]) .df-close:hover,
+.app.film-ui:not([data-style="classic"]) .df-btn:not(.primary):hover:not(:disabled),
+.app.film-ui.light:not([data-style="classic"]) .df-btn:not(.primary):hover:not(:disabled) {
+  background: var(--art-hover);
+  border-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .df-btn.primary {
+  background: var(--art-accent);
+  color: var(--art-accent-ink);
+  border-color: transparent;
+}
+
+.app.film-ui:not([data-style="classic"]) .df-badge {
+  background: var(--art-accent-wash);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+
+/* Non-classic artistic style overrides for Phase 3 surfaces (Oil & Paint, Anime, Pencil, Sunset — Dark & Light) */
+.app.film-ui:not([data-style="classic"]) > .media-health-bar {
+  background: color-mix(in srgb, var(--art-accent-wash) 45%, var(--art-panel-solid));
+  border-bottom: var(--art-border-width) solid var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .media-health-dot {
+  background: var(--art-accent);
+  box-shadow: 0 0 0 3px var(--art-accent-wash);
+}
+
+.app.film-ui:not([data-style="classic"]) .media-health-fix {
+  background: var(--art-accent);
+  color: var(--art-accent-ink);
+  border-color: transparent;
+}
+
+.app.film-ui:not([data-style="classic"]) .media-health-dismiss {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .media-health-dismiss:hover {
+  background: var(--art-hover);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .rp-modal,
+.app.film-ui:not([data-style="classic"]) .mh-modal {
+  background: var(--art-panel-solid);
+  border: var(--art-border-width) solid var(--art-line-strong);
+  border-radius: var(--art-radius);
+  box-shadow: var(--art-card-shadow);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .rp-head,
+.app.film-ui:not([data-style="classic"]) .mh-head,
+.app.film-ui:not([data-style="classic"]) .rp-tabs,
+.app.film-ui:not([data-style="classic"]) .mh-tabs-bar,
+.app.film-ui:not([data-style="classic"]) .rp-foot,
+.app.film-ui:not([data-style="classic"]) .mh-foot {
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .rp-sub,
+.app.film-ui:not([data-style="classic"]) .mh-sub,
+.app.film-ui:not([data-style="classic"]) .rp-size,
+.app.film-ui:not([data-style="classic"]) .rp-summary,
+.app.film-ui:not([data-style="classic"]) .rp-target-path,
+.app.film-ui:not([data-style="classic"]) .mh-source,
+.app.film-ui:not([data-style="classic"]) .mh-desc,
+.app.film-ui:not([data-style="classic"]) .mh-section-title,
+.app.film-ui:not([data-style="classic"]) .mh-preview-head span,
+.app.film-ui:not([data-style="classic"]) .mh-collect-banner p,
+.app.film-ui:not([data-style="classic"]) .mh-tab-hint,
+.app.film-ui:not([data-style="classic"]) .rp-empty-card p,
+.app.film-ui:not([data-style="classic"]) .mh-empty-card p,
+.app.film-ui:not([data-style="classic"]) .rp-foot,
+.app.film-ui:not([data-style="classic"]) .mh-foot {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .rp-group,
+.app.film-ui:not([data-style="classic"]) .rp-row,
+.app.film-ui:not([data-style="classic"]) .mh-row,
+.app.film-ui:not([data-style="classic"]) .mh-collect-banner,
+.app.film-ui:not([data-style="classic"]) .mh-tab-hint,
+.app.film-ui:not([data-style="classic"]) .rp-empty-card,
+.app.film-ui:not([data-style="classic"]) .mh-empty-card {
+  background: var(--art-raised);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .mh-preview {
+  background: var(--art-accent-wash);
+  border-color: var(--art-accent);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .mh-preview-row {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .mh-path {
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .rp-tab,
+.app.film-ui:not([data-style="classic"]) .mh-tab {
+  background: var(--art-raised);
+  border-color: var(--art-line);
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .rp-tab.active,
+.app.film-ui:not([data-style="classic"]) .mh-tab.active {
+  background: var(--art-accent-wash);
+  border-color: var(--art-accent);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .rp-kind-badge,
+.app.film-ui:not([data-style="classic"]) .mh-kind-badge:not(.warn):not(.info),
+.app.film-ui:not([data-style="classic"]) .mh-match-tag {
+  background: var(--art-accent-wash);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .rp-close,
+.app.film-ui.light:not([data-style="classic"]) .rp-close,
+.app.film-ui:not([data-style="classic"]) .mh-close,
+.app.film-ui.light:not([data-style="classic"]) .mh-close,
+.app.film-ui:not([data-style="classic"]) .rp-btn:not(.primary),
+.app.film-ui.light:not([data-style="classic"]) .rp-btn:not(.primary),
+.app.film-ui:not([data-style="classic"]) .mh-btn:not(.primary),
+.app.film-ui.light:not([data-style="classic"]) .mh-btn:not(.primary),
+.app.film-ui:not([data-style="classic"]) .rp-mini-btn,
+.app.film-ui.light:not([data-style="classic"]) .rp-mini-btn {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .rp-close:hover,
+.app.film-ui.light:not([data-style="classic"]) .rp-close:hover,
+.app.film-ui:not([data-style="classic"]) .mh-close:hover,
+.app.film-ui.light:not([data-style="classic"]) .mh-close:hover,
+.app.film-ui:not([data-style="classic"]) .rp-btn:not(.primary):hover:not(:disabled),
+.app.film-ui.light:not([data-style="classic"]) .rp-btn:not(.primary):hover:not(:disabled),
+.app.film-ui:not([data-style="classic"]) .mh-btn:not(.primary):hover:not(:disabled),
+.app.film-ui.light:not([data-style="classic"]) .mh-btn:not(.primary):hover:not(:disabled),
+.app.film-ui:not([data-style="classic"]) .rp-mini-btn:hover:not(:disabled),
+.app.film-ui.light:not([data-style="classic"]) .rp-mini-btn:hover:not(:disabled) {
+  background: var(--art-hover);
+  border-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .rp-btn.primary,
+.app.film-ui:not([data-style="classic"]) .mh-btn.primary {
+  background: var(--art-accent);
+  color: var(--art-accent-ink);
+  border-color: transparent;
+}
+
+
+/* 19.4 Non-classic artistic style overrides (Oil & Paint, Anime, Pencil, Sunset — Dark & Light) */
+.app.film-ui:not([data-style="classic"]) .project-files-drawer,
+.app.film-ui:not([data-style="classic"]) .sm-modal,
+.app.film-ui:not([data-style="classic"]) .pk-modal {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+  box-shadow: var(--art-card-shadow);
+}
+
+.app.film-ui:not([data-style="classic"]) .sm-modal,
+.app.film-ui:not([data-style="classic"]) .pk-modal {
+  border-width: var(--art-border-width);
+  border-radius: var(--art-radius);
+}
+
+.app.film-ui:not([data-style="classic"]) .pf-head,
+.app.film-ui:not([data-style="classic"]) .pf-tabs,
+.app.film-ui:not([data-style="classic"]) .pf-foot,
+.app.film-ui:not([data-style="classic"]) .sm-head,
+.app.film-ui:not([data-style="classic"]) .sm-foot,
+.app.film-ui:not([data-style="classic"]) .pk-head,
+.app.film-ui:not([data-style="classic"]) .pk-foot {
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .pf-sub,
+.app.film-ui:not([data-style="classic"]) .pf-size,
+.app.film-ui:not([data-style="classic"]) .pf-rel,
+.app.film-ui:not([data-style="classic"]) .pf-foot,
+.app.film-ui:not([data-style="classic"]) .pf-empty p,
+.app.film-ui:not([data-style="classic"]) .sm-sub,
+.app.film-ui:not([data-style="classic"]) .sm-tier-desc,
+.app.film-ui:not([data-style="classic"]) .sm-list-label small,
+.app.film-ui:not([data-style="classic"]) .sm-legend-item span,
+.app.film-ui:not([data-style="classic"]) .sm-empty-note,
+.app.film-ui:not([data-style="classic"]) .sm-foot,
+.app.film-ui:not([data-style="classic"]) .pk-sub,
+.app.film-ui:not([data-style="classic"]) .pk-precheck-text p,
+.app.film-ui:not([data-style="classic"]) .pk-group legend,
+.app.film-ui:not([data-style="classic"]) .pk-choice span:not(.pk-tag),
+.app.film-ui:not([data-style="classic"]) .pk-done-stats,
+.app.film-ui:not([data-style="classic"]) .pk-foot {
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .pf-search-wrap,
+.app.film-ui:not([data-style="classic"]) .pf-row,
+.app.film-ui:not([data-style="classic"]) .pf-empty,
+.app.film-ui:not([data-style="classic"]) .sm-tier,
+.app.film-ui:not([data-style="classic"]) .pk-precheck:not(.warn),
+.app.film-ui:not([data-style="classic"]) .pk-choice:not(.active) {
+  background: var(--art-raised);
+  border-color: var(--art-line);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .pf-row:hover {
+  background: var(--art-hover);
+  border-color: var(--art-line-strong);
+}
+
+.app.film-ui:not([data-style="classic"]) .pf-thumb,
+.app.film-ui:not([data-style="classic"]) .sm-list-row,
+.app.film-ui:not([data-style="classic"]) .sm-legend-item,
+.app.film-ui:not([data-style="classic"]) .sm-bar {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line);
+}
+
+.app.film-ui:not([data-style="classic"]) .pf-thumb {
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .pf-tab {
+  background: var(--art-raised);
+  border-color: var(--art-line);
+  color: var(--art-dim);
+}
+
+.app.film-ui:not([data-style="classic"]) .pf-tab.active,
+.app.film-ui:not([data-style="classic"]) .pk-choice.active {
+  background: var(--art-accent-wash);
+  border-color: var(--art-accent);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .sm-badge:not(.safe):not(.info),
+.app.film-ui:not([data-style="classic"]) .pk-tag {
+  background: var(--art-accent-wash);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .sm-status {
+  color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .pf-icon-btn,
+.app.film-ui.light:not([data-style="classic"]) .pf-icon-btn,
+.app.film-ui:not([data-style="classic"]) .pf-action-btn:not(.primary),
+.app.film-ui.light:not([data-style="classic"]) .pf-action-btn:not(.primary),
+.app.film-ui:not([data-style="classic"]) .pf-mini-btn:not(.primary),
+.app.film-ui.light:not([data-style="classic"]) .pf-mini-btn:not(.primary),
+.app.film-ui:not([data-style="classic"]) .sm-close,
+.app.film-ui.light:not([data-style="classic"]) .sm-close,
+.app.film-ui:not([data-style="classic"]) .pk-close,
+.app.film-ui.light:not([data-style="classic"]) .pk-close,
+.app.film-ui:not([data-style="classic"]) .sm-btn:not(.primary),
+.app.film-ui.light:not([data-style="classic"]) .sm-btn:not(.primary),
+.app.film-ui:not([data-style="classic"]) .pk-btn:not(.primary),
+.app.film-ui.light:not([data-style="classic"]) .pk-btn:not(.primary) {
+  background: var(--art-panel-solid);
+  border-color: var(--art-line-strong);
+  color: var(--art-text);
+}
+
+.app.film-ui:not([data-style="classic"]) .pf-icon-btn:hover:not(:disabled),
+.app.film-ui:not([data-style="classic"]) .pf-action-btn:not(.primary):hover,
+.app.film-ui:not([data-style="classic"]) .sm-close:hover,
+.app.film-ui:not([data-style="classic"]) .pk-close:hover,
+.app.film-ui:not([data-style="classic"]) .sm-btn:not(.primary):hover:not(:disabled),
+.app.film-ui:not([data-style="classic"]) .pk-btn:not(.primary):hover:not(:disabled) {
+  background: var(--art-hover);
+  border-color: var(--art-accent);
+}
+
+.app.film-ui:not([data-style="classic"]) .pf-action-btn.primary,
+.app.film-ui:not([data-style="classic"]) .pf-mini-btn.primary,
+.app.film-ui:not([data-style="classic"]) .sm-btn.primary,
+.app.film-ui:not([data-style="classic"]) .pk-btn.primary {
+  background: var(--art-accent);
+  color: var(--art-accent-ink);
+  border-color: transparent;
+}
+
+
+}
