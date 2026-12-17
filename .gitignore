@@ -16,3 +16,6 @@ plugin-catalog-publish/
 release-*/
 __pycache__/
 model-list-publish/
+
+# Disposable Studio board index cache
+.studio-index.sqlite*
