@@ -1,0 +1,678 @@
+{
+  "version": 1,
+  "size": {
+    "w": 1080,
+    "h": 1920
+  },
+  "fps": 30,
+  "background": "#050814",
+  "nextId": 100,
+  "lanes": [
+    {
+      "id": "video",
+      "kind": "video",
+      "items": [
+        {
+          "id": "v1",
+          "start": 0,
+          "length": 2.5,
+          "path": "03-stills/scenes/scene-01/1.1-01a-cliff-establishing.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v2",
+          "start": 2.5,
+          "length": 1.8,
+          "path": "03-stills/scenes/scene-01/1.2-01b-lantern-cracks-rock.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v3",
+          "start": 4.3,
+          "length": 2.3,
+          "path": "03-stills/scenes/scene-01/1.3-01c-lantern-cracks-reaction.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v4",
+          "start": 6.3,
+          "length": 2.6,
+          "path": "03-stills/scenes/scene-01/1.4-s2-sky-hides-lantern.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "transitionIn": {
+            "kind": "dissolve",
+            "length": 0.3
+          },
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v5",
+          "start": 8.9,
+          "length": 2.2,
+          "path": "03-stills/scenes/scene-01/1.5-s3-whale-rises.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v6",
+          "start": 11.1,
+          "length": 2.6,
+          "path": "03-stills/scenes/scene-01/1.6-s4-whale-eye-level.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v7",
+          "start": 13.7,
+          "length": 2.2,
+          "path": "03-stills/scenes/scene-01/1.7-s5-sky-eyes-down.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v8",
+          "start": 15.6,
+          "length": 2.4,
+          "path": "03-stills/scenes/scene-01/1.8-s6-whale-eye-blink.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "transitionIn": {
+            "kind": "dissolve",
+            "length": 0.3
+          },
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v9",
+          "start": 18,
+          "length": 3.6,
+          "path": "03-stills/scenes/scene-01/1.9-s7-lantern-light.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v10",
+          "start": 21.2,
+          "length": 2.5,
+          "path": "03-stills/scenes/scene-01/1.10-s8-light-beams.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "transitionIn": {
+            "kind": "dissolve",
+            "length": 0.4
+          },
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v11",
+          "start": 23.4,
+          "length": 2.5,
+          "path": "03-stills/scenes/scene-01/1.11-s9-star-path-start.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "transitionIn": {
+            "kind": "dissolve",
+            "length": 0.3
+          },
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v12",
+          "start": 25.6,
+          "length": 3,
+          "path": "03-stills/scenes/scene-01/1.12-s10-boy-fog-medium.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "transitionIn": {
+            "kind": "dissolve",
+            "length": 0.3
+          },
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v13",
+          "start": 28.3,
+          "length": 2.8,
+          "path": "03-stills/scenes/scene-01/1.13-s11-boy-looks-up.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "transitionIn": {
+            "kind": "dissolve",
+            "length": 0.3
+          },
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v14",
+          "start": 30.8,
+          "length": 3.5,
+          "path": "03-stills/scenes/scene-01/1.14-s13-boy-wave-start.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "transitionIn": {
+            "kind": "dissolve",
+            "length": 0.3
+          },
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v15",
+          "start": 34,
+          "length": 5.5,
+          "path": "03-stills/scenes/scene-01/1.15-s14-sky-whale-eye-start.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "transitionIn": {
+            "kind": "dissolve",
+            "length": 0.3
+          },
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v16",
+          "start": 39.2,
+          "length": 3.2,
+          "path": "03-stills/scenes/scene-01/1.16-s12-kintsugi-bowl-start.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "transitionIn": {
+            "kind": "dissolve",
+            "length": 0.3
+          },
+          "fit": {
+            "mode": "fill"
+          }
+        },
+        {
+          "id": "v17",
+          "start": 42.1,
+          "length": 6,
+          "path": "03-stills/scenes/scene-01/1.17-s15-payoff-wide-start.jpg",
+          "in": 0,
+          "speed": 1,
+          "sourceLength": null,
+          "audio": false,
+          "transitionIn": {
+            "kind": "dissolve",
+            "length": 0.3
+          },
+          "fit": {
+            "mode": "fill"
+          }
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "kind": "title",
+      "items": [
+        {
+          "id": "t1",
+          "start": 0,
+          "length": 2.4,
+          "text": "Her lantern broke.\nThat's how she saved him.",
+          "style": {
+            "house": "hook",
+            "font": "Inter ExtraBold",
+            "size": 0.048,
+            "colour": "#FFFFFF",
+            "outline": 0,
+            "box": false,
+            "halo": 0.01,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.22
+          }
+        },
+        {
+          "id": "t2",
+          "start": 39.2,
+          "length": 3,
+          "text": "KINTSUGI · JAPAN",
+          "style": {
+            "house": "tag",
+            "font": "JetBrains Mono Medium",
+            "size": 0.022,
+            "colour": "#F5D076",
+            "outline": 0,
+            "box": true,
+            "boxColour": "#00000088",
+            "boxPadding": 0.45,
+            "boxRadius": 0.2,
+            "halo": 0,
+            "x": 0.5,
+            "y": 0.14
+          }
+        }
+      ]
+    },
+    {
+      "id": "caption",
+      "kind": "caption",
+      "items": [
+        {
+          "id": "c1",
+          "start": 0.1,
+          "length": 2.3,
+          "text": "OLD WHALE: \"Sky's only job was to light the cliff…\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c2",
+          "start": 2.6,
+          "length": 1.6,
+          "text": "OLD WHALE: \"…until her lantern broke.\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c3",
+          "start": 4.4,
+          "length": 2.1,
+          "text": "SKY: \"No… it's ruined!\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c4",
+          "start": 6.4,
+          "length": 2.4,
+          "text": "SKY: \"Nobody can see it.\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c5",
+          "start": 11.2,
+          "length": 2.4,
+          "text": "OLD WHALE: \"What are you hiding, little one?\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c6",
+          "start": 13.8,
+          "length": 2,
+          "text": "SKY: \"It's broken.\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c7",
+          "start": 15.7,
+          "length": 2.2,
+          "text": "OLD WHALE: \"Let me see it.\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c8",
+          "start": 21.3,
+          "length": 2.3,
+          "text": "OLD WHALE: \"Now look up, little one.\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c9",
+          "start": 23.5,
+          "length": 2.3,
+          "text": "SKY: \"It's… reaching the stars.\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c10",
+          "start": 25.7,
+          "length": 2.8,
+          "text": "BOY: \"Hello? …Anyone?\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c11",
+          "start": 28.4,
+          "length": 1.2,
+          "text": "BOY: \"A light…\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c12",
+          "start": 29.8,
+          "length": 1.2,
+          "text": "OLD WHALE: \"Far out in the fog, someone was waiting for a light just like yours.\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c13",
+          "start": 30.9,
+          "length": 3.3,
+          "text": "BOY: \"Thank you!\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c14",
+          "start": 34.1,
+          "length": 2.55,
+          "text": "SKY: \"My broken lantern… guided him home?\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c15",
+          "start": 36.85,
+          "length": 2.55,
+          "text": "OLD WHALE: \"Only your cracks let the light reach the sky.\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c16",
+          "start": 39.3,
+          "length": 3,
+          "text": "OLD WHALE: \"In Japan, broken bowls are mended with gold.\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        },
+        {
+          "id": "c17",
+          "start": 42.2,
+          "length": 5.8,
+          "text": "OLD WHALE: \"Don't hide the parts of you that broke. Someone may be finding their way by your light.\"",
+          "style": {
+            "house": "caption",
+            "font": "Inter SemiBold",
+            "size": 0.031,
+            "colour": "#F5F3EE",
+            "outline": 0,
+            "box": false,
+            "halo": 0.012,
+            "haloColour": "#000000B3",
+            "x": 0.5,
+            "y": 0.78
+          }
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "kind": "sound",
+      "items": [
+        {
+          "id": "s1",
+          "start": 0,
+          "length": 48.1,
+          "path": "05-music/lantern-score.mp3",
+          "in": 0,
+          "speed": 1,
+          "volume": 0.75,
+          "sourceLength": 50.14,
+          "audio": true,
+          "fadeOut": 2
+        }
+      ]
+    },
+    {
+      "id": "songs",
+      "kind": "sound",
+      "items": []
+    },
+    {
+      "id": "dialogue",
+      "kind": "sound",
+      "items": []
+    },
+    {
+      "id": "effects",
+      "kind": "sound",
+      "items": []
+    },
+    {
+      "id": "ambience",
+      "kind": "sound",
+      "items": []
+    },
+    {
+      "id": "overlay",
+      "kind": "overlay",
+      "items": []
+    }
+  ]
+}

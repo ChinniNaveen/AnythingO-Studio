@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "bmxqzg2ppexsna",
+      "text": "The film is tall, 9:16, for phones.",
+      "area": "all",
+      "about": "",
+      "source": "From the film",
+      "date": "2026-12-17",
+      "paused": false,
+      "seeded": true
+    },
+    {
+      "id": "bmxqzg2ppm5a1v",
+      "text": "SKY: girl of 8, round face, warm light-brown skin, freckles, small slim build, big dark brown eyes, rosy cheeks; hair: long wavy dark brown hair in one loose side braid with loose curly strands blowing; wears cream knee-length short-sleeved cotton dress with small gold star prints, frayed long red scarf, brown laced ankle boots, antique brass hand lantern with glass sides",
+      "area": "all",
+      "about": "SKY",
+      "source": "From the film",
+      "date": "2026-12-17",
+      "paused": false,
+      "seeded": true
+    },
+    {
+      "id": "bmxqzg2ppog3fq",
+      "text": "OLD WHALE: huge ancient whale made of night sky, translucent deep-indigo body full of tiny stars, glowing gold lines and star dust pouring off its fins, one large wise golden eye",
+      "area": "all",
+      "about": "OLD WHALE",
+      "source": "From the film",
+      "date": "2026-12-17",
+      "paused": false,
+      "seeded": true
+    },
+    {
+      "id": "bmxqzg2pps7oug",
+      "text": "BOY: boy of ~8, oval face, warm brown skin, freckles, slim build, big dark eyes; hair: messy thick dark curls; wears worn bright yellow hooded raincoat over grey shirt, rolled blue denim shorts, bare feet on shore or dark boots",
+      "area": "all",
+      "about": "BOY",
+      "source": "From the film",
+      "date": "2026-12-17",
+      "paused": false,
+      "seeded": true
+    },
+    {
+      "id": "bmxqzg2pp2jc3s",
+      "text": "CLIFF: a grassy rocky sea cliff at night, grey stone ledges with golden dry grass tufts, tall dark cliffs along a curving coast, deep indigo foggy sea below, small sandy cove at the foot, thin crescent moon",
+      "area": "all",
+      "about": "CLIFF",
+      "source": "From the film",
+      "date": "2026-12-17",
+      "paused": false,
+      "seeded": true
+    },
+    {
+      "id": "bmxqzg2ppk2f21",
+      "text": "lantern: small antique brass hand lantern with ring handle and glass sides, intact in 01A then cracked in a glowing star pattern from 01B onward, warm amber flame inside",
+      "area": "all",
+      "about": "lantern",
+      "source": "From the film",
+      "date": "2026-12-17",
+      "paused": false,
+      "seeded": true
+    },
+    {
+      "id": "bmxqzg2pple2af",
+      "text": "rowing boat: small worn wooden rowing boat with two wooden oars",
+      "area": "all",
+      "about": "rowing boat",
+      "source": "From the film",
+      "date": "2026-12-17",
+      "paused": false,
+      "seeded": true
+    },
+    {
+      "id": "bmxqzg2ppi0toi",
+      "text": "kintsugi bowl: antique cream porcelain bowl with painted blue cherry blossoms, cracks mended with glowing molten-gold seams",
+      "area": "all",
+      "about": "kintsugi bowl",
+      "source": "From the film",
+      "date": "2026-12-17",
+      "paused": false,
+      "seeded": true
+    }
+  ],
+  "rules": [],
+  "verdicts": [],
+  "decisions": [],
+  "seededAt": "2026-12-17"
+}

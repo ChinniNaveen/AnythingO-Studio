@@ -1,0 +1,20 @@
+{
+  "style": "Shot-synced celestial celesta & warm cosmic pad score (F major, 72 BPM)",
+  "chosen": "05-music/lantern-score.mp3",
+  "cues": [
+    {
+      "id": "lantern-score-original",
+      "target": "film",
+      "title": "Original Score — Celesta & Starlight Pad",
+      "seconds": 50,
+      "style": "Delicate celesta and sparkling chimes with chord-locked lush space synth pad and warm strings",
+      "bpm": 72,
+      "key": "F major",
+      "lyrics": "[Instrumental]",
+      "model": "Original AnythingO FluidSynth + Pad score",
+      "file": "05-music/lantern-score.mp3",
+      "at": "2026-12-17T00:00:00.000Z"
+    }
+  ],
+  "placed": []
+}

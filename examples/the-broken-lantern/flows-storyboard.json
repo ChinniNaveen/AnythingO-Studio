@@ -1,0 +1,917 @@
+{
+  "name": "The Broken Lantern",
+  "scenes": [
+    {
+      "scene": "1",
+      "title": "The Broken Lantern"
+    }
+  ],
+  "sets": [
+    {
+      "key": "CLIFF",
+      "name": "CLIFF",
+      "image": "02-look/place-cliff.jpg",
+      "description": "Grassy rocky sea cliff at night, grey stone ledges with golden dry grass tufts, tall dark cliffs along a curving coast, deep indigo foggy sea below, small sandy cove at the foot, thin crescent moon."
+    }
+  ],
+  "shots": [
+    {
+      "id": "1.1",
+      "number": "1.1",
+      "scene": "1",
+      "title": "01A — Cliff establish (intact lantern)",
+      "characters": "SKY",
+      "location": "CLIFF",
+      "lighting": "warm amber glow from intact brass lantern against cool indigo moonlit fog",
+      "camera": "Wide-to-medium shot on the foggy cliff edge at night",
+      "cameraMove": "static",
+      "emotion": "quiet determination, watchful duty",
+      "sound": "steady coastal night wind, rustling cliff grass, distant ocean swell below",
+      "duration": 2.5,
+      "action": "SKY stands firmly planted on the foggy cliff edge holding her intact glowing brass lantern out toward the dark foggy ocean, scanning the horizon as sea wind whips her curls and frayed red scarf.",
+      "lines": [
+        {
+          "speaker": "OLD WHALE",
+          "screen": "voice-over",
+          "line": "Sky's only job was to light the cliff…"
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "warm loving grandfather narration, calm",
+          "strength": "soft"
+        }
+      ],
+      "firstFrame": "Wide-to-medium shot: SKY stands near the grassy rocky cliff edge at night overlooking a vast foggy ocean under a thin golden crescent moon, holding her intact glowing brass lantern high and forward",
+      "lastFrame": "SKY leans gently into the coastal wind holding the intact glowing brass lantern forward across the rolling sea fog",
+      "mustKeep": "exact face, freckles, cream star dress, frayed red scarf, laced boots, intact brass lantern, two five-fingered hands, rough watercolour brushwork, paper texture",
+      "setting": "outside",
+      "neverShow": "only SKY on cliff edge; single intact brass lantern; clean borderless frame",
+      "physics": "steady sea wind blows right to left, streaming curls, side braid, red scarf, dress hem, cliff grass, and rolling sea fog",
+      "brief": "Hook opening (0.00-2.50s). On-screen hook title 0.0-2.4s: \"Her lantern broke. That's how she saved him.\"",
+      "inFrame": "only SKY on the foggy cliff edge",
+      "stillPrompt": "Vertical 9:16 watercolour storybook illustration of SKY on a foggy moonlit sea cliff holding an intact glowing brass lantern",
+      "videoPrompt": "STYLE: Hand-painted rough cold-press watercolour storybook animation with visible pigment wash, paper grain, torn white deckle edge, deep indigo moonlit sky, and warm amber lantern glow matching the first frame.\nBRIEF: Sky feels quiet determination and watchful duty as she lights the foggy sea from the high cliff alone at night.\nCAMERA: Locked wide-to-medium shot on the grassy rocky cliff edge overlooking the foggy ocean under a thin crescent moon.\nACTION: Already moving at frame 1 and continuously moving through the final frame. 0-3.0s: Sky stands firmly planted on the cliff ledge holding her bright intact glowing brass lantern high and forward with her outstretched left arm, sweeping the warm light slightly outward across the rolling sea fog as she leans gently into the wind and scans the misty horizon; her right hand holds her frayed red scarf close at her shoulder while golden lantern light pulses softly across her cream star-patterned dress and the cliff grass.\nPHYSICS: Steady sea wind blows from right to left, streaming her dark curly hair root-first with tips lagging, lifting her side braid, fluttering her frayed red scarf and dress hem left, swaying the golden cliff grass, and rolling thick white-blue sea fog across the dark water below.\nEYES & LIPS: Clear sharp dark brown eyes with bright catchlights scanning the foggy sea ahead; lips stay gently closed with calm breathing.\nHOLD: One continuous unbroken shot keeping the exact face, freckles, cream star dress, frayed red scarf, laced boots, intact brass lantern, two five-fingered hands, rough watercolour brushwork, and paper texture of the first frame.\nSound: steady coastal night wind, rustling cliff grass, distant ocean swell below.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.1-01a-cliff-establishing.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.2",
+      "number": "1.2",
+      "scene": "1",
+      "title": "01B — Lantern hits rock & cracks",
+      "characters": "SKY (hand)",
+      "location": "CLIFF",
+      "lighting": "intense molten-gold sparks and jagged star-shaped crack glow on wet dark cliff stone",
+      "camera": "Close-up low on wet grey cliff stone with moonlit sea and crescent moon beyond",
+      "cameraMove": "static",
+      "emotion": "sudden startled heartbreak",
+      "sound": "sharp cracking glass echo on stone around 2.55s, tiny tinkling shards settling, sizzling sparks, wind gust",
+      "duration": 1.8,
+      "action": "Fallen antique brass lantern rocks and settles on wet cliff stone as a jagged molten-gold star crack flares, tiny glass shards skitter, sparks burst upward, and SKY outstretched hand hovers trembling above beside her laced brown boot.",
+      "lines": [
+        {
+          "speaker": "OLD WHALE",
+          "screen": "voice-over",
+          "line": "…until her lantern broke."
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "warm grandfatherly gravity",
+          "strength": "soft"
+        }
+      ],
+      "firstFrame": "Close-up on wet cliff stone: fallen antique brass lantern on its side with glowing star-shaped crack and sparks, SKY outstretched five-fingered hand reaching down above it beside her laced brown boot and tattered red scarf",
+      "lastFrame": "Fallen cracked brass lantern settles firmly on wet stone as warm sparks drift sideways in the coastal wind above SKY hovering hand",
+      "mustKeep": "exact five-fingered hand, lace dress cuff, laced brown boot, frayed red scarf, fallen cracked brass lantern, rough watercolour brushwork, paper texture",
+      "setting": "outside",
+      "neverShow": "only SKY outstretched hand, cuff, boot, red scarf, and single fallen brass lantern",
+      "physics": "strong sea wind whips tattered red scarf; golden flame flickers inside cracked glass; amber sparks lift and drift sideways",
+      "brief": "NEW 01B rock crack beat (2.50-4.30s, hard cut at 2.50s, crack SFX ~2.55s).",
+      "inFrame": "only SKY outstretched hand, dress cuff, laced boot, red scarf, and fallen cracked brass lantern",
+      "stillPrompt": "Close-up watercolour illustration of a fallen cracked antique brass lantern sparking on wet cliff rock under SKY outstretched hand",
+      "videoPrompt": "STYLE: Hand-painted rough cold-press watercolour storybook animation with visible pigment wash, paper grain, torn white deckle edge, deep indigo night sky, and intense molten-gold sparks matching the first frame.\nBRIEF: Sudden startled heartbreak at the exact instant the dropped brass lantern strikes wet cliff stone and fractures.\nCAMERA: Locked close-up low on the wet grey cliff stone with the dark moonlit sea and crescent moon beyond.\nACTION: Already moving at frame 1 and continuously moving through the final frame. 0-2.3s: The fallen antique brass lantern rocks and settles firmly on its side on the wet stone as the jagged star-shaped crack across its glass flares brilliantly bright molten gold, tiny glass shards skitter slightly across the damp rock, a shower of warm amber sparks bursts upward into the wind, and Sky's outstretched five-fingered hand jerks downward and hovers trembling just above the broken lantern beside her laced brown boot.\nPHYSICS: Strong sea wind whips the tattered red scarf vigorously from left to right across the upper night sky; warm golden flame flickers inside the cracked glass, casting trembling amber reflections across the wet rock and grass blades; fine glowing sparks lift and drift sideways in the gust.\nHOLD: One continuous unbroken shot keeping the exact five-fingered hand, lace dress cuff, laced brown boot, frayed red scarf, fallen cracked brass lantern, rough watercolour brushwork, and paper texture of the first frame.\nSound: sharp cracking glass echo on stone, tiny tinkling glass shards settling, sizzling sparks, strong coastal wind gust.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.2-01b-lantern-cracks-rock.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.3",
+      "number": "1.3",
+      "scene": "1",
+      "title": "01C — Shocked reaction cradling cracked lantern",
+      "characters": "SKY",
+      "location": "CLIFF",
+      "lighting": "warm flickering amber lantern light and bright fractured golden rays across SKY face and hands",
+      "camera": "Medium close-up of SKY kneeling on the dark rocky cliff ledge at night",
+      "cameraMove": "static",
+      "emotion": "shock melting into tender heartbreak",
+      "sound": "soft crackling ember sparks, steady sea wind, gentle waves breaking far below",
+      "duration": 2.3,
+      "action": "SKY kneels on the cliff stone cradling the freshly cracked brass lantern between both five-fingered hands, brows knitting sorrowfully as her gaze lowers toward the glowing cracks and amber sparks drift across her freckled cheeks.",
+      "lines": [
+        {
+          "speaker": "SKY",
+          "screen": "voice-over",
+          "line": "No… it's ruined!"
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "shocked, worried, close to tears, steady restrained delivery",
+          "strength": "normal"
+        }
+      ],
+      "firstFrame": "Medium close-up: SKY kneels on dark cliff stone cradling the freshly cracked brass lantern in both five-fingered hands, wide shocked brown eyes and parted lips as golden rays cross her face",
+      "lastFrame": "SKY brows knit sorrowfully as she draws the glowing cracked lantern closer toward her chest while golden sparks drift across the blue waves",
+      "mustKeep": "SKY exact face, freckles, braid, cream star dress, frayed red scarf, two five-fingered hands cradling one cracked brass lantern, rough watercolour brushwork, paper texture",
+      "setting": "outside",
+      "neverShow": "only SKY cradling one cracked brass lantern",
+      "physics": "steady night wind streams curls root-first and ripples frayed red scarf left; amber sparks rise and drift right",
+      "brief": "Emotional reaction beat (4.30-6.60s, hard cut at 4.30s) before hiding the lantern in S2.",
+      "inFrame": "only SKY on the dark rocky cliff ledge",
+      "stillPrompt": "Medium close-up watercolour illustration of SKY kneeling on the cliff cradling her freshly cracked lantern in shock",
+      "videoPrompt": "STYLE: Hand-painted rough cold-press watercolour storybook animation with visible pigment wash, paper grain, torn white deckle edge, deep indigo night ocean, and warm flickering amber lantern light matching the first frame.\nBRIEF: Sudden shock melting into tender heartbreak as Sky realizes her prized lantern glass is cracked.\nCAMERA: Locked medium close-up of Sky kneeling on the dark rocky cliff ledge at night with the foggy moonlit ocean behind her.\nACTION: Already moving at frame 1 and continuously moving through the final frame. 0-1.4s: Sky's wide eyes stare in startled dismay as she cradles the freshly cracked glowing brass lantern gently between both five-fingered hands while jagged golden cracks flare brightly inside the glass. 1.4-3.0s: Her brows knit sorrowfully and her gaze lowers slowly toward the glowing cracked lantern as she draws it slightly closer toward her chest while warm golden sparks drift upward across her freckled cheeks.\nPHYSICS: Steady night wind streams her dark curly hair root-first with tips lagging and ripples her frayed red scarf toward the left; glowing amber sparks rise and drift right across the blue waves; warm fractured light flickers across her fingers, cream star dress, and face.\nEYES & LIPS: Clear sharp dark brown eyes with bright catchlights moving from shocked focus down toward the lantern; mouth stays softly parted in quiet silent dismay, settling into gently closed trembling lips.\nHOLD: One continuous unbroken shot keeping Sky's exact face, freckles, braid, cream star dress, frayed red scarf, two five-fingered hands cradling one cracked brass lantern, rough watercolour brushwork, and paper texture of the first frame.\nSound: soft crackling ember sparks, steady sea wind, gentle waves breaking far below.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.3-01c-lantern-cracks-reaction.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.4",
+      "number": "1.4",
+      "scene": "1",
+      "title": "S2 — Hiding the lantern",
+      "characters": "SKY",
+      "location": "CLIFF",
+      "lighting": "warm gold light leaking through the red scarf against cool indigo night",
+      "camera": "Medium shot of SKY kneeling on the cliff edge",
+      "cameraMove": "slow push in",
+      "emotion": "ashamed, nervous, secretive",
+      "sound": "sea wind",
+      "duration": 2.6,
+      "action": "SKY hugs her red scarf around the glowing cracked lantern and glances nervously around.",
+      "lines": [
+        {
+          "speaker": "SKY",
+          "screen": "voice-over",
+          "line": "Nobody can see it."
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "whispering to herself, worried, hiding something",
+          "strength": "soft"
+        }
+      ],
+      "firstFrame": "SKY kneels on the cliff edge hugging her red scarf over the glowing cracked lantern",
+      "lastFrame": "SKY glances left nervously while keeping the lantern wrapped in her red scarf",
+      "mustKeep": "SKY face, red scarf, cream star dress, watercolour look",
+      "setting": "outside",
+      "neverShow": "only SKY kneeling on the cliff edge",
+      "physics": "braid strands and scarf ends blow toward frame left",
+      "brief": "KEPT from approved proof scene route-A-v5-sky15 (6.30-8.90s, 0.3s dissolve in).",
+      "inFrame": "only SKY",
+      "stillPrompt": "SKY kneeling on the cliff hugging the lantern wrapped in her red scarf",
+      "videoPrompt": "0-2.6s: SKY pulls her red scarf tighter around the glowing cracked lantern and glances nervously aside while sea wind blows her curls and scarf.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.4-s2-sky-hides-lantern.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.5",
+      "number": "1.5",
+      "scene": "1",
+      "title": "S3 — The whale rises",
+      "characters": "SKY, OLD WHALE",
+      "location": "CLIFF",
+      "lighting": "deep glowing indigo sea with golden starlight cascading from OLD WHALE",
+      "camera": "Wide shot from behind SKY toward the sea",
+      "cameraMove": "slow push in",
+      "emotion": "awe, arrival",
+      "sound": "deep sea water swell",
+      "duration": 2.2,
+      "action": "Giant starlight OLD WHALE rises slowly from the sea in front of SKY as water and star dust cascade off its glowing flank.",
+      "lines": [],
+      "lineFeels": [],
+      "firstFrame": "SKY kneels on the cliff ledge seen from behind while OLD WHALE rises out of the sea beyond her",
+      "lastFrame": "OLD WHALE rises higher into the night air as water and star dust cascade off its glowing flank",
+      "mustKeep": "SKY from behind, red scarf, OLD WHALE starlight flank, watercolour look",
+      "setting": "outside",
+      "neverShow": "SKY from behind and OLD WHALE rising from the sea",
+      "physics": "scarf streams to frame left, water spray falls slowly",
+      "brief": "KEPT visual breath / water swell (8.90-11.10s, hard cut).",
+      "inFrame": "SKY from behind and OLD WHALE",
+      "stillPrompt": "SKY seen from behind on the cliff, OLD WHALE rising from the glowing sea",
+      "videoPrompt": "0-2.2s: OLD WHALE lifts slowly out of the sea as water and star dust pour off its flank.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.5-s3-whale-rises.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.6",
+      "number": "1.6",
+      "scene": "1",
+      "title": "S4 — Whale eye level",
+      "characters": "SKY, OLD WHALE",
+      "location": "CLIFF",
+      "lighting": "warm golden starlight from OLD WHALE head and concealed lantern",
+      "camera": "Eye-level over SKY shoulder toward OLD WHALE",
+      "cameraMove": "slow drift",
+      "emotion": "tender, curious",
+      "sound": "soft sea wind",
+      "duration": 2.6,
+      "action": "Eye-level over SKY shoulder as the massive glowing OLD WHALE watches her gently.",
+      "lines": [
+        {
+          "speaker": "OLD WHALE",
+          "screen": "voice-over",
+          "line": "What are you hiding, little one?"
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "warm tender grandfatherly question",
+          "strength": "soft"
+        }
+      ],
+      "firstFrame": "Eye-level over SKY shoulder as OLD WHALE hovers gently beside the cliff",
+      "lastFrame": "OLD WHALE watches tenderly as star dust drifts between them",
+      "mustKeep": "SKY red scarf and braid, OLD WHALE glowing starlight head, watercolour look",
+      "setting": "outside",
+      "neverShow": "SKY over the shoulder and OLD WHALE",
+      "physics": "star dust drifts downward, scarf ends flutter",
+      "brief": "KEPT from proof scene (11.10-13.70s, hard cut).",
+      "inFrame": "SKY over the shoulder and OLD WHALE",
+      "stillPrompt": "Eye-level over SKY shoulder toward the massive glowing OLD WHALE",
+      "videoPrompt": "0-2.6s: OLD WHALE hovers softly eye-level watching SKY gently.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.6-s4-whale-eye-level.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.7",
+      "number": "1.7",
+      "scene": "1",
+      "title": "S5 — Sky eyes down",
+      "characters": "SKY",
+      "location": "CLIFF",
+      "lighting": "warm gold lantern glow rising from wrapped scarf onto SKY bowed face",
+      "camera": "Medium close shot of SKY looking down",
+      "cameraMove": "static",
+      "emotion": "ashamed, quiet",
+      "sound": "soft wind",
+      "duration": 2.2,
+      "action": "SKY looks down, ashamed, clutching the hidden cracked lantern tightly to her chest.",
+      "lines": [
+        {
+          "speaker": "SKY",
+          "screen": "voice-over",
+          "line": "It's broken."
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "quietly ashamed, close to tears, holding it in",
+          "strength": "soft"
+        }
+      ],
+      "firstFrame": "SKY looks down hugging the hidden glowing lantern wrapped in her red scarf",
+      "lastFrame": "SKY keeps her eyes lowered holding the lantern tight as hair strands lift",
+      "mustKeep": "SKY face, red scarf, cream star dress, watercolour look",
+      "setting": "outside",
+      "neverShow": "only SKY looking down on the cliff",
+      "physics": "hair strands and scarf flutter gently",
+      "brief": "KEPT from proof scene (13.70-15.90s, hard cut).",
+      "inFrame": "only SKY",
+      "stillPrompt": "SKY looking down ashamed hugging her hidden cracked lantern",
+      "videoPrompt": "0-2.2s: SKY looks down clutching the wrapped lantern to her chest.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.7-s5-sky-eyes-down.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.8",
+      "number": "1.8",
+      "scene": "1",
+      "title": "S6 — Whale blink",
+      "characters": "OLD WHALE",
+      "location": "CLIFF",
+      "lighting": "warm golden starlight eye against translucent deep indigo skin",
+      "camera": "Close-up on OLD WHALE golden starlight eye",
+      "cameraMove": "static",
+      "emotion": "gentle, encouraging, wise",
+      "sound": "soft wind, gentle warm hum",
+      "duration": 2.4,
+      "action": "Close-up on OLD WHALE golden starlight eye blinking slowly and warmly.",
+      "lines": [
+        {
+          "speaker": "OLD WHALE",
+          "line": "Let me see it.",
+          "screen": "on"
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "tender warm encouragement",
+          "strength": "soft"
+        }
+      ],
+      "firstFrame": "Close-up on OLD WHALE glowing golden starlight eye",
+      "lastFrame": "OLD WHALE eye completes a slow warm blink as star sparkles drift",
+      "mustKeep": "OLD WHALE starlight eye and deep indigo texture, watercolour look",
+      "setting": "outside",
+      "neverShow": "close-up on OLD WHALE single golden starlight eye",
+      "physics": "tiny star sparkles drift slowly",
+      "brief": "KEPT from proof scene (15.60-18.00s, 0.3s dissolve in).",
+      "inFrame": "OLD WHALE eye",
+      "stillPrompt": "Close-up of OLD WHALE golden starlight eye",
+      "videoPrompt": "0-2.4s: OLD WHALE golden eye blinks slowly and warmly.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.8-s6-whale-eye-blink.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      },
+      "dialogue": "OLD WHALE: \"Let me see it.\""
+    },
+    {
+      "id": "1.9",
+      "number": "1.9",
+      "scene": "1",
+      "title": "S7 — Lantern forward",
+      "characters": "SKY",
+      "location": "CLIFF",
+      "lighting": "warm amber light swelling outward from the unveiled cracked lantern",
+      "camera": "Medium close shot of SKY lifting the cracked lantern forward",
+      "cameraMove": "slow push in",
+      "emotion": "brave, hopeful, tentative smile",
+      "sound": "warm chime swell, wind",
+      "duration": 3.6,
+      "action": "SKY lifts the cracked lantern forward with a tentative smile as warm light swells.",
+      "lines": [],
+      "lineFeels": [],
+      "firstFrame": "SKY holds the cracked lantern forward with a tentative smile, warm amber light glowing",
+      "lastFrame": "Warm light swells brightly across SKY smiling face and red scarf",
+      "mustKeep": "SKY face, red scarf, cracked lantern, watercolour look",
+      "setting": "outside",
+      "neverShow": "only SKY lifting the cracked lantern forward",
+      "physics": "scarf and hair lift in breeze; warm light blooms",
+      "brief": "KEPT from proof scene (18.00-21.60s, hard cut). Music begins to rise.",
+      "inFrame": "only SKY",
+      "stillPrompt": "SKY lifting the cracked brass lantern forward with a tentative smile",
+      "videoPrompt": "0-3.6s: SKY lifts the cracked lantern forward with a gentle smile as warm golden light brightens.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.9-s7-lantern-light.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.10",
+      "number": "1.10",
+      "scene": "1",
+      "title": "S8 — Light beams burst",
+      "characters": "SKY, OLD WHALE",
+      "location": "CLIFF",
+      "lighting": "bright golden beams bursting through every crack into the indigo night sky",
+      "camera": "Wide-to-medium shot on cliff edge with SKY holding lantern high beside OLD WHALE",
+      "cameraMove": "static",
+      "emotion": "release, wonder",
+      "sound": "wind gusts, bright rising shimmer",
+      "duration": 2.5,
+      "action": "Gold beams burst through every crack of the lantern upward into the night sky; SKY red scarf whips in wind.",
+      "lines": [
+        {
+          "speaker": "OLD WHALE",
+          "screen": "voice-over",
+          "line": "Now look up, little one."
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "warm awe, gentle wonder",
+          "strength": "normal"
+        }
+      ],
+      "firstFrame": "SKY holds cracked lantern high above her head beside OLD WHALE as beams burst out",
+      "lastFrame": "Gold beams flicker and stream upward into the night sky",
+      "mustKeep": "SKY single hand on lantern, red scarf, cream star dress, OLD WHALE, watercolour look",
+      "setting": "outside",
+      "neverShow": "SKY and OLD WHALE on the cliff edge",
+      "physics": "hair and red scarf whip sideways; beams stream upward",
+      "brief": "KEPT shot08.mp4 (21.20-23.70s, 0.4s dissolve from S7).",
+      "inFrame": "SKY and OLD WHALE",
+      "stillPrompt": "SKY on the cliff holding the cracked lantern high as golden beams burst upward beside OLD WHALE",
+      "videoPrompt": "0-2.5s: gold light bursts through every crack of the lantern upward while wind whips SKY hair and scarf beside OLD WHALE.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.10-s8-light-beams.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.11",
+      "number": "1.11",
+      "scene": "1",
+      "title": "S9 — Star path draws",
+      "characters": "OLD WHALE",
+      "location": "CLIFF",
+      "lighting": "glowing golden S-curve star path drawing itself across the deep night sky",
+      "camera": "Wide sky shot above cliff and sea with OLD WHALE gliding through stars",
+      "cameraMove": "static",
+      "emotion": "awe, breathless wonder",
+      "sound": "rising magical chimes, gentle wind",
+      "duration": 2.5,
+      "action": "Star path draws itself in glowing S-curves across the sky above OLD WHALE from SKY cliff lantern.",
+      "lines": [
+        {
+          "speaker": "SKY",
+          "screen": "voice-over",
+          "line": "It's… reaching the stars."
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "soft awe, breathless teenage wonder",
+          "strength": "soft"
+        }
+      ],
+      "firstFrame": "Night sky over sea with OLD WHALE and tiny cliff lantern at bottom left before star path draws",
+      "lastFrame": "Glowing golden S-curve path of linked stars spans the sky above OLD WHALE",
+      "mustKeep": "OLD WHALE, tiny cliff lantern, S-curve star path, watercolour look",
+      "setting": "outside",
+      "neverShow": "OLD WHALE gliding across starry sky above cliff lantern",
+      "physics": "stars twinkle and link sequentially along S-curves",
+      "brief": "KEPT v2 wow shot (23.40-25.90s, 0.3s dissolve from S8).",
+      "inFrame": "OLD WHALE and night sky",
+      "stillPrompt": "Night sky above the sea with OLD WHALE and glowing golden star path",
+      "videoPrompt": "0-2.5s: gold beams shoot up from the cliff lantern and draw a glowing S-curve star path across the sky above OLD WHALE.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.11-s9-star-path-start.jpg",
+      "between": [],
+      "end": "03-stills/scenes/scene-01/1.11-s9-star-path-end.jpg",
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.12",
+      "number": "1.12",
+      "scene": "1",
+      "title": "S10 — Boy lost in fog (FIXED)",
+      "characters": "BOY",
+      "location": "CLIFF",
+      "lighting": "cool diffused blue-grey moonlight through thick ocean fog",
+      "camera": "Locked medium close-up inside weathered wooden rowboat surrounded closely by thick blue-grey sea fog",
+      "cameraMove": "static",
+      "emotion": "quiet loneliness, rising worry",
+      "sound": "quiet water lapping against wooden hull, soft damp sea breeze, faint wooden oar creak",
+      "duration": 3,
+      "action": "Thick banks of cool blue-grey mist drift past while the rowboat rocks softly; BOY keeps both hands gripping the stationary wooden oar handles across his knees while turning his head slowly left then right to peer into the dense fog.",
+      "lines": [
+        {
+          "speaker": "BOY",
+          "screen": "voice-over",
+          "line": "Hello? …Anyone?"
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "quiet, scared, lost in fog",
+          "strength": "soft"
+        }
+      ],
+      "firstFrame": "Closer medium shot of ~8yo BOY in yellow hooded raincoat over grey shirt sitting in rowboat in swirling fog, worried expression, both hands gripping stationary oar handles across his lap",
+      "lastFrame": "BOY turns head into the dense blue-grey mist while keeping both five-fingered hands gripping the stationary oar handles on his lap",
+      "mustKeep": "BOY exact face, freckles, dark curls, wet yellow hooded raincoat, grey shirt, rolled shorts, two five-fingered hands gripping stationary oar handles on lap, cool blue-grey moonlit palette, rough watercolour paper texture",
+      "setting": "outside",
+      "neverShow": "only BOY inside weathered wooden rowboat in cool blue-grey fog",
+      "physics": "damp sea air lifts stray dark curls slightly; small tear trails down freckled cheek; gentle swells rock boat; layered fog swirls past",
+      "brief": "FIXED medium framing + stationary oars (25.60-28.60s, 0.3s dissolve from S9).",
+      "inFrame": "only BOY in rowboat",
+      "stillPrompt": "Medium watercolour illustration of ~8yo BOY lost in fog inside a rowboat with hands gripping stationary oars",
+      "videoPrompt": "STYLE: Hand-painted rough cold-press watercolour storybook animation with visible pigment wash, paper grain, torn white deckle edge, and cool diffused blue-grey moonlight through thick ocean fog matching the first frame.\nBRIEF: Quiet loneliness and rising worry as a small lost boy drifts alone in dense night mist searching for any sign of home.\nCAMERA: Locked medium close-up inside the weathered wooden rowboat surrounded closely by thick blue-grey sea fog.\nACTION: Already moving at frame 1 and continuously moving through the final frame. 0-3.7s: Thick banks of cool blue-grey mist drift steadily past from right to left while the wooden rowboat rocks softly on gentle dark swells; the boy keeps both hands gripping the stationary wooden oar handles resting across his knees the entire time while turning his head slowly toward the left, pausing anxiously, then turning slowly toward the right to peer into the dense fog.\nPHYSICS: Damp sea air lifts stray dark curls slightly; a small glistening tear trails slowly down his freckled cheek; gentle swells rock the weathered boat hull and ripple the dark water behind him; layered fog swirls continuously past his yellow hooded raincoat.\nEYES & LIPS: Clear sharp dark brown eyes with soft moonlight catchlights glancing anxiously left and right; lips stay softly parted in quiet worried breathing.\nHOLD: One continuous unbroken shot keeping the boy's exact face, freckles, dark curls, wet yellow hooded raincoat, grey shirt, rolled shorts, two five-fingered hands gripping the stationary oar handles on his lap, cool blue-grey moonlit palette, and rough watercolour paper texture of the first frame.\nSound: quiet water lapping against wooden hull, soft damp sea breeze, faint wooden oar creak.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.12-s10-boy-fog-medium.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.13",
+      "number": "1.13",
+      "scene": "1",
+      "title": "S11 — Boy looks up",
+      "characters": "BOY",
+      "location": "CLIFF",
+      "lighting": "warm golden starlight illuminating BOY face through the fog",
+      "camera": "Medium close shot of BOY in rowboat",
+      "cameraMove": "static",
+      "emotion": "relief, hope",
+      "sound": "oar splash, soft wind",
+      "duration": 2.8,
+      "action": "BOY gazes up as warm gold starlight illuminates his face, smiles with hope, and pulls his first strong stroke.",
+      "lines": [
+        {
+          "speaker": "BOY",
+          "screen": "voice-over",
+          "line": "A light…"
+        },
+        {
+          "speaker": "OLD WHALE",
+          "screen": "voice-over",
+          "line": "Far out in the fog, someone was waiting for a light just like yours."
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "soft whispered relief, hopeful",
+          "strength": "soft"
+        },
+        {
+          "emotion": "warm loving grandfatherly narration",
+          "strength": "normal"
+        }
+      ],
+      "firstFrame": "BOY sits in rowboat holding oar handles looking up as gold starlight appears in misty sky",
+      "lastFrame": "BOY smiles warmly and pulls a strong oar stroke through the water",
+      "mustKeep": "BOY freckles, curls, yellow raincoat, two hands on oars, watercolour look",
+      "setting": "outside",
+      "neverShow": "only BOY inside wooden rowboat looking up at golden starlight",
+      "physics": "water splashes at oars, fog drifts past",
+      "brief": "KEPT shot11.mp4 (28.30-31.10s, 0.3s dissolve from S10; 2.8s = frames 4..71 of 73f clip at 1.0x).",
+      "inFrame": "only BOY in rowboat",
+      "stillPrompt": "BOY in rowboat looking up as warm gold starlight illuminates his face",
+      "videoPrompt": "0-1.2s: BOY gazes up as warm gold light spreads across his face and he smiles with hope. 1.2-2.8s: he grips the oars and pulls the first strong stroke.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.13-s11-boy-looks-up.jpg",
+      "between": [],
+      "end": null,
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.14",
+      "number": "1.14",
+      "scene": "1",
+      "title": "S13 — Boy ashore waves (FIXED)",
+      "characters": "BOY, SKY",
+      "location": "CLIFF",
+      "lighting": "cool moonlit indigo cove, warm golden starlight reflections on wet sand, tiny glowing cliff lantern above",
+      "camera": "Locked wide cove shot with beached wooden boat at left, wet moonlit sand foreground, rocky cliff with tiny lantern upper right, golden star path overhead",
+      "cameraMove": "static",
+      "emotion": "pure overwhelmed joy, grateful relief",
+      "sound": "natural splashing bare feet in shallow surf, gentle ocean waves rolling onto wet sand, soft coastal breeze",
+      "duration": 3.5,
+      "action": "BOY strides briskly forward out of the shallow foaming tide onto wet moonlit sand, raising his left arm high and sweeping his open five-fingered hand side-to-side in a wide joyful wave up toward the tiny glowing cliff lantern while beaming with radiant relief.",
+      "lines": [
+        {
+          "speaker": "BOY",
+          "screen": "voice-over",
+          "line": "Thank you!"
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "warm joyful distant shout",
+          "strength": "strong"
+        }
+      ],
+      "firstFrame": "BOY beside beached wooden rowboat in shallow surf starting to wave up toward cliff lantern",
+      "lastFrame": "BOY has stepped onto wet moonlit sand raising left arm high waving joyfully, keeping 100% rough wet-on-wet watercolour texture and coarse paper grain",
+      "mustKeep": "100% rough hand-painted watercolour pigment wash, coarse paper grain, torn deckle border, BOY exact freckled face, dark curls, worn yellow raincoat, grey shirt, rolled denim shorts, bare feet, one waving left arm with five fingers, matching cove geography",
+      "setting": "outside",
+      "neverShow": "BOY foreground beside beached boat in shallow cove, tiny SKY with glowing lantern high on cliff",
+      "physics": "shallow foaming waves roll up and recede across reflective wet sand; fine water splashes lift around ankles; breeze ripples yellow raincoat flaps and dark curls",
+      "brief": "FIXED re-engage 2 (30.80-34.30s, 0.3s dissolve from S11) using FL2VA first+last rough watercolour lock.",
+      "inFrame": "BOY in cove foreground, tiny SKY with glowing lantern high on cliff",
+      "stillPrompt": "Watercolour wide cove shot of BOY splashing ashore waving up toward cliff lantern",
+      "videoPrompt": "STYLE: Hand-painted rough cold-press watercolour storybook animation with visible wet-on-wet pigment wash, heavy cold-press paper grain, coarse brushwork, torn white deckle edge, cool moonlit indigo cove, and warm golden starlight reflections matching both the first and last frames.\nBRIEF: Pure overwhelmed joy and grateful relief as the rescued boy reaches safe shore and waves up to his guide on the cliff.\nCAMERA: Locked wide cove shot with the beached wooden boat at left, wet moonlit sand in foreground, rocky cliff with tiny glowing lantern at upper right, and golden star path arcing overhead.\nACTION: Already stepping forward at frame 1 and passing smoothly through the pose of the last frame while still waving continuously at the final frame. 0-1.6s: The boy strides briskly forward out of the shallow foaming tide onto wet moonlit sand, kicking up fine natural sparkling water droplets around his bare feet while his right arm lifts cleanly off the boat rim for balance. 1.6-3.7s: Planting his bare feet on the wet sand, he stretches his left arm high and sweeps his open five-fingered hand side-to-side in a wide joyful wave up toward the tiny glowing cliff lantern, beaming upward with radiant relief as his open yellow raincoat flaps in the night breeze.\nPHYSICS: Shallow foaming waves roll smoothly up and recede across the reflective wet sand; fine water splashes lift and fall naturally around his ankles; sea breeze ripples his wet yellow raincoat flaps and dark curly hair; golden star path and tiny cliff lantern twinkle softly above.\nEYES & LIPS: Clear sharp dark brown eyes with bright golden catchlights looking happily up toward the cliff top; wide steady radiant open smile held naturally and steadily.\nHOLD: One continuous unbroken shot keeping 100% rough hand-painted watercolour pigment wash, coarse paper grain, torn deckle border, the boy's exact freckled face, dark curls, worn yellow raincoat, grey shirt, rolled denim shorts, bare feet, one waving left arm with five fingers, and matching cove geography from first frame through last frame.\nSound: natural splashing bare feet in shallow surf, gentle ocean waves rolling onto wet sand, soft coastal breeze.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.14-s13-boy-wave-start.jpg",
+      "between": [],
+      "end": "03-stills/scenes/scene-01/1.14-s13-boy-wave-end.jpg",
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.15",
+      "number": "1.15",
+      "scene": "1",
+      "title": "S14 — Sky lifts lantern & whale eye opens (FIXED)",
+      "characters": "SKY, OLD WHALE",
+      "location": "CLIFF",
+      "lighting": "radiant warm golden lantern beams against deep indigo starry night sky and glowing golden whale eye",
+      "camera": "Locked medium shot on rocky flower-tufted cliff edge with crescent moon, golden star path overhead, and giant Star Whale right behind SKY",
+      "cameraMove": "static",
+      "emotion": "deep amazed joy through happy tears, warm silent pride",
+      "sound": "gentle coastal night wind, soft ocean waves far below, warm shimmering lantern hum",
+      "duration": 5.5,
+      "action": "SKY slowly raises her cracked brass lantern higher overhead with her outstretched left arm while pressing her right five-fingered hand warmly against her heart, smiling upward through glistening tears as behind her OLD WHALE solid painted deep-indigo head rises gently and its great golden eye widens fully open, crisp, round, and glowing warmly.",
+      "lines": [
+        {
+          "speaker": "SKY",
+          "screen": "voice-over",
+          "line": "My broken lantern… guided him home?"
+        },
+        {
+          "speaker": "OLD WHALE",
+          "screen": "voice-over",
+          "line": "Only your cracks let the light reach the sky."
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "gentle disbelief, amazed, tears of joy",
+          "strength": "soft"
+        },
+        {
+          "emotion": "warm tender grandfatherly wisdom",
+          "strength": "normal"
+        }
+      ],
+      "firstFrame": "SKY holds cracked lantern high smiling through tears, right hand on heart, OLD WHALE beside her",
+      "lastFrame": "SKY lifts lantern higher with radiant beams while OLD WHALE crisp deep-indigo head reveals its wide-open round glowing golden eye",
+      "mustKeep": "100% rough hand-painted watercolour paper texture, torn white deckle border, SKY exact freckled face, cream star dress, red scarf, two five-fingered hands, solid painted deep-indigo whale silhouette with crisp wide-open golden eye, cliff layout",
+      "setting": "outside",
+      "neverShow": "SKY and OLD WHALE crisp head on the flower-tufted cliff edge",
+      "physics": "steady sea wind streams curls root-first, ripples braided tail and long frayed red scarf left, sways cliff grass and daisies, drifts shimmering star dust",
+      "brief": "FIXED climax exchange (34.00-39.50s, 0.3s dissolve from S13) using FL2VA first+last lock.",
+      "inFrame": "SKY and OLD WHALE head",
+      "stillPrompt": "SKY smiling through tears lifting cracked lantern while OLD WHALE golden eye opens wide behind her",
+      "videoPrompt": "STYLE: Hand-painted rough cold-press watercolour storybook animation with visible pigment wash, cold-press paper grain, torn white deckle edge, deep indigo starry night sky, and radiant warm golden lantern beams matching both the first and last frames.\nBRIEF: Deep amazed joy through happy tears as Sky realizes her cracked lantern saved the lost boy, met by the ancient Star Whale's warm silent pride.\nCAMERA: Locked medium shot on the rocky flower-tufted cliff edge at night with the crescent moon and golden star path overhead and the giant Star Whale right behind Sky on the right.\nACTION: Already moving at frame 1 and continuously moving through the final frame. 0-2.6s: Sky slowly raises her cracked brass lantern higher overhead with her outstretched left arm while pressing her right five-fingered hand warmly against her heart, smiling upward through glistening tears as brighter golden rays flare outward through every crack in the lantern glass. 2.6-5.8s: Holding the luminous lantern high, her happy smile deepens as warm light bathes her face, while directly behind her the giant Star Whale's solid painted deep-indigo head rises gently and its great golden eye widens fully open, crisp, round, and glowing warmly as it gazes kindly at her.\nPHYSICS: Steady sea wind streams Sky's dark curly hair root-first with tips lagging, ripples her braided tail and long frayed red scarf left across the indigo sky, sways the golden cliff grass and white daisies, and drifts shimmering star dust softly along the Whale's glowing starlight lines and across the golden star path above.\nEYES & LIPS: Sky has clear sharp warm brown eyes with bright catchlights and a glistening tear track down her cheek, holding a steady radiant happy smile; the Whale has one crisp, clean, solid-outlined wide-open round golden eye with glowing amber iris and bright catchlight.\nHOLD: One continuous unbroken shot keeping 100% rough hand-painted watercolour paper texture, torn white deckle border, Sky's exact freckled face, cream star dress, red scarf, two five-fingered hands, solid painted deep-indigo whale silhouette, and cliff layout from first frame through last frame.\nSound: gentle coastal night wind, soft ocean waves far below, warm shimmering lantern hum.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.15-s14-sky-whale-eye-start.jpg",
+      "between": [],
+      "end": "03-stills/scenes/scene-01/1.15-s14-sky-whale-eye-end.jpg",
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.16",
+      "number": "1.16",
+      "scene": "1",
+      "title": "S12 — Kintsugi bowl (MOVED & FIXED)",
+      "characters": "none",
+      "location": "CLIFF",
+      "lighting": "warm golden candlelight breathing softly along fixed molten-gold kintsugi seams against deep indigo twilight",
+      "camera": "Very slow smooth steady centred push-in directly toward the porcelain bowl",
+      "cameraMove": "slow push in",
+      "emotion": "quiet reverent fable stillness",
+      "sound": "quiet tranquil night room ambience, faint warm shimmer hum, soft air tone",
+      "duration": 3.2,
+      "action": "Antique cracked cream porcelain bowl with painted blue cherry blossoms rests firmly anchored and motionless in one fixed position on dark weathered wooden table during a gentle 6% centred push-in while molten-gold kintsugi seams shimmer and fine golden dust motes float slowly upward.",
+      "lines": [
+        {
+          "speaker": "OLD WHALE",
+          "screen": "voice-over",
+          "line": "In Japan, broken bowls are mended with gold."
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "calm warm fable wisdom",
+          "strength": "soft"
+        }
+      ],
+      "firstFrame": "Antique cracked cream porcelain bowl with painted blue cherry blossoms and glowing gold seams resting anchored on dark wooden table with lantern light behind",
+      "lastFrame": "6% centred push-in on the exact same stationary porcelain bowl with identical blue blossom pattern and warm shimmer along fixed gold seams",
+      "mustKeep": "porcelain bowl stationary in exact fixed angle on wooden plank, identical blue cherry blossom pattern, identical molten-gold seam geometry, rough hand-painted watercolour brushwork",
+      "setting": "inside",
+      "neverShow": "only the stationary kintsugi porcelain bowl on dark wood with blurred background lantern",
+      "physics": "soft golden reflections shift subtly along wooden plank grain; fine golden embers and dust specks float slowly upward; warm light pulses softly along fixed gold seams",
+      "brief": "MOVED after S14 & FIXED (39.20-42.40s, 0.3s dissolve from S14). Card: \"KINTSUGI · JAPAN\". End frame kf12-push6.png wired.",
+      "inFrame": "only the kintsugi bowl on dark wood",
+      "stillPrompt": "Close-up watercolour porcelain kintsugi bowl with glowing gold seams on dark wood",
+      "videoPrompt": "STYLE: Hand-painted rough cold-press watercolour storybook still life with visible pigment wash, textured paper grain, deep indigo twilight background, and warm golden candlelight matching both the first and last frames.\nBRIEF: Quiet reverent fable stillness celebrating the golden beauty of mended cracks.\nCAMERA: Very slow, smooth, steady centred push-in directly toward the porcelain bowl.\nACTION: Already moving at frame 1 and continuously moving through the final frame. 0-3.7s: The antique cracked cream porcelain bowl with painted blue cherry blossoms rests firmly anchored and motionless in one fixed position on the dark weathered wooden table, its exact pattern of glowing molten-gold kintsugi seams shimmering gently as warm amber light breathes and ripples along the gold veins; in the softly blurred upper-left background, the warm brass lantern flame flickers gently while tiny golden dust motes drift slowly upward through the warm air.\nPHYSICS: Soft golden reflections shift subtly along the rough wooden plank grain beneath the bowl; fine golden embers and dust specks float slowly upward in warm rising air currents; warm light pulses softly along the fixed gold seams.\nHOLD: One continuous unbroken still-life shot keeping the porcelain bowl completely stationary in its exact fixed angle on the wood with identical blue blossom pattern, identical gold seam geometry, and rough hand-painted watercolour brushwork from first frame through last frame.\nSound: quiet tranquil night room ambience, faint warm shimmer hum, soft air tone.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.16-s12-kintsugi-bowl-start.jpg",
+      "between": [],
+      "end": "03-stills/scenes/scene-01/1.16-s12-kintsugi-bowl-end.jpg",
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    },
+    {
+      "id": "1.17",
+      "number": "1.17",
+      "scene": "1",
+      "title": "S15 — Payoff wide (+2.0s AO end card)",
+      "characters": "SKY, OLD WHALE, BOY",
+      "location": "CLIFF",
+      "lighting": "warm golden starlight bridge linking cliff lantern to cove under moonlight",
+      "camera": "Wide shot of moonlit cove, cliff above, star bridge, OLD WHALE, BOY by boat",
+      "cameraMove": "slow push in",
+      "emotion": "catharsis, peace, enduring light",
+      "sound": "gentle waves, soft wind, warm resolution fading to quiet across 2s AO end card",
+      "duration": 6,
+      "action": "Gold star bridge stays attached to cliff lantern and pulses serenely while OLD WHALE rises in the sea and BOY looks up from shore. Followed by 2.0s AO star-dust end card over held/darkened tail.",
+      "lines": [
+        {
+          "speaker": "OLD WHALE",
+          "screen": "voice-over",
+          "line": "Don't hide the parts of you that broke. Someone may be finding their way by your light."
+        }
+      ],
+      "lineFeels": [
+        {
+          "emotion": "tender loving cathartic closing wisdom",
+          "strength": "soft"
+        }
+      ],
+      "firstFrame": "Wide moonlit cove with tiny SKY holding lantern on cliff, golden star bridge across sky, OLD WHALE in sea, BOY beside beached boat",
+      "lastFrame": "8% centred push-in on peaceful cove with pulsing star path and OLD WHALE rising serenely",
+      "mustKeep": "solid whale body, star path attached to lantern, tiny BOY and SKY, watercolour look",
+      "setting": "outside",
+      "neverShow": "SKY on cliff, OLD WHALE in sea, BOY beside beached boat in moonlit cove",
+      "physics": "waves lap softly on sand, star dust drifts",
+      "brief": "KEPT v2 shot15.mp4 (42.10-48.10s, 0.3s dissolve from S12) + 2.0s AO end card overlay (48.10-50.10s).",
+      "inFrame": "SKY on cliff, OLD WHALE in sea, BOY on cove shore",
+      "stillPrompt": "Wide watercolour cove at night with SKY lantern on cliff, golden star bridge, OLD WHALE, and BOY on beach",
+      "videoPrompt": "0-6.0s: gold star path stays connected to the lantern and pulses softly, OLD WHALE rises gently with solid body, waves lap shore, very slow smooth push-in.",
+      "videoModel": "wan",
+      "start": "03-stills/scenes/scene-01/1.17-s15-payoff-wide-start.jpg",
+      "between": [],
+      "end": "03-stills/scenes/scene-01/1.17-s15-payoff-wide-end.jpg",
+      "otherStills": [],
+      "takes": [],
+      "picked": null,
+      "audio": [],
+      "steps": {
+        "image": true,
+        "voice": false,
+        "clip": false,
+        "talk": false,
+        "approved": false
+      }
+    }
+  ]
+}
