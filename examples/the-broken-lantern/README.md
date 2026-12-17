@@ -6,6 +6,14 @@
 
 ---
 
+## Finished Short Film Output (50s, 17 Shots)
+
+https://github.com/user-attachments/assets/53ed353e-b328-4207-a4cc-b98bd72859ae
+
+*Animated from the exact Art Bible sheets and 22 Start/End keyframes in this folder (demo motion clips rendered locally with MiniMax H3; this example project defaults to Apache-2.0 **Wan 2.2** so anyone worldwide can re-render locally without regional model restrictions).*
+
+---
+
 ## Open This Project in AnythingO Studio (30 Seconds)
 
 1. Launch AnythingO Studio (`npm start` from the repository root).

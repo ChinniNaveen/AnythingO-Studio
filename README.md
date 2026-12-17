@@ -12,9 +12,11 @@ Licensed under **Apache-2.0**. Built and tested daily on one home **RTX 4070 (12
 
 https://github.com/user-attachments/assets/4a58a8b5-2446-4e34-80c3-eb0501950fb7
 
-### Local Apache-2.0 Wan 2.2 Film Clip — *Banyan Lantern* (10s, rendered on 12 GB VRAM)
+### Example Film Output — *The Broken Lantern* (17-Shot Short, 50s)
 
-https://github.com/user-attachments/assets/d75b371b-35d4-4d97-bf89-ff26b18c6839
+https://github.com/user-attachments/assets/53ed353e-b328-4207-a4cc-b98bd72859ae
+
+*Built inside AnythingO Studio from the locked character sheets, location art bible, and 22 approved Start/End keyframes included in [`examples/the-broken-lantern/`](examples/the-broken-lantern/). Local motion clips in this demo were rendered with MiniMax H3 (note: MiniMax H3's Community License has regional restrictions in the US/UK/EU/KR; AnythingO Studio itself is Apache-2.0 and defaults to Apache-2.0 **Wan 2.2** for globally unrestricted local rendering).*
 
 ---
 
